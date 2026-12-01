@@ -1,10 +1,4 @@
-export type NavigationId =
-    | 'about'
-    | 'skills'
-    | 'experience'
-    | 'projects'
-    | 'education'
-    | 'contact';
+export type NavigationId = 'about' | 'skills' | 'experience' | 'projects' | 'education' | 'contact';
 
 export interface NavigationItem {
     readonly id: NavigationId;

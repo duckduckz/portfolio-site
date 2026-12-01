@@ -1,7 +1,4 @@
-export type SocialPlatform =
-    | 'github'
-    | 'linkedin'
-    | 'email';
+export type SocialPlatform = 'github' | 'linkedin' | 'email';
 
 export interface SocialLink {
     readonly id: SocialPlatform;

@@ -1,9 +1,4 @@
-export type SkillCategoryId =
-    | 'backend'
-    | 'frontend'
-    | 'data'
-    | 'ai'
-    | 'engineering';
+export type SkillCategoryId = 'backend' | 'frontend' | 'data' | 'ai' | 'engineering';
 
 export interface Skill {
     readonly name: string;

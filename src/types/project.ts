@@ -1,27 +1,12 @@
 export type ProjectStatus =
-    | 'planned'
-    | 'in-development'
-    | 'prototype'
-    | 'completed'
-    | 'unconfirmed';
+    'planned' | 'in-development' | 'prototype' | 'completed' | 'unconfirmed';
 
 export type ProjectTechnologyCategory =
-    | 'frontend'
-    | 'backend'
-    | 'database'
-    | 'realtime'
-    | 'ai'
-    | 'infrastructure'
-    | 'testing';
+    'frontend' | 'backend' | 'database' | 'realtime' | 'ai' | 'infrastructure' | 'testing';
 
-export type TechnicalContentStatus =
-    | 'reported'
-    | 'planned'
-    | 'unconfirmed';
+export type TechnicalContentStatus = 'reported' | 'planned' | 'unconfirmed';
 
-export type ProjectLinkKind =
-    | 'github'
-    | 'live';
+export type ProjectLinkKind = 'github' | 'live';
 
 export interface ProjectLink {
     readonly kind: ProjectLinkKind;

@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import App from '@/app/App';
+import { profile } from '@/data/profile';
 import { assets } from '@/lib/assets';
 
 describe('App', () => {
@@ -11,20 +12,37 @@ describe('App', () => {
         expect(
             screen.getByRole('heading', {
                 level: 1,
-                name: 'Yaya Zhang',
+                name: profile.name,
             }),
         ).toBeInTheDocument();
     });
-});
 
-it('renders the developer illustration with accessible text', () => {
-    render(<App />);
+    it('renders the complete professional title', () => {
+        render(<App />);
 
-    const illustration = screen.getByRole('img', {
-        name: 'Developer wearing glasses and working on a laptop with two cats',
+        expect(
+            screen.getByRole('heading', {
+                level: 2,
+                name: profile.jobTitle,
+            }),
+        ).toBeInTheDocument();
     });
 
-    expect(illustration).toBeInTheDocument();
+    it('renders the personal introduction', () => {
+        render(<App />);
 
-    expect(illustration).toHaveAttribute('src', assets.illustrations.heroDeveloper);
+        expect(screen.getByText(profile.introduction)).toBeInTheDocument();
+    });
+
+    it('renders the developer illustration with accessible text', () => {
+        render(<App />);
+
+        const illustration = screen.getByRole('img', {
+            name: profile.heroIllustrationAlt,
+        });
+
+        expect(illustration).toBeInTheDocument();
+
+        expect(illustration).toHaveAttribute('src', assets.illustrations.heroDeveloper);
+    });
 });

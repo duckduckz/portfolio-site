@@ -1,10 +1,6 @@
 export type EducationKind = 'degree-programme' | 'professional-training';
 
-export type EducationStatus =
-    | 'completed'
-    | 'in-progress'
-    | 'previous-study'
-    | 'unconfirmed';
+export type EducationStatus = 'completed' | 'in-progress' | 'previous-study' | 'unconfirmed';
 
 export interface Education {
     readonly id: string;

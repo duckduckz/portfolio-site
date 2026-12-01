@@ -3,11 +3,7 @@ export interface Profile {
 
     readonly jobTitle: string;
 
-    readonly jobTitleParts: readonly [
-        prefix: string,
-        emphasis: string,
-        suffix: string,
-    ];
+    readonly jobTitleParts: readonly [prefix: string, emphasis: string, suffix: string];
 
     readonly introduction: string;
 
