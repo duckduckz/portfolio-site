@@ -31,7 +31,9 @@ describe('App', () => {
     it('renders the personal introduction', () => {
         render(<App />);
 
-        expect(screen.getByText(profile.introduction)).toBeInTheDocument();
+        expect(
+            screen.getByText(profile.introduction),
+        ).toBeInTheDocument();
     });
 
     it('renders the developer illustration with accessible text', () => {
@@ -43,6 +45,9 @@ describe('App', () => {
 
         expect(illustration).toBeInTheDocument();
 
-        expect(illustration).toHaveAttribute('src', assets.illustrations.heroDeveloper);
+        expect(illustration).toHaveAttribute(
+            'src',
+            assets.illustrations.heroDeveloper,
+        );
     });
 });

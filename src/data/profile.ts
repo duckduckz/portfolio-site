@@ -2,7 +2,11 @@ import { assets } from '@/lib/assets';
 
 import type { Profile } from '@/types/profile';
 
-const jobTitleParts = ['Junior', 'Full-Stack', 'Engineer'] as const;
+const jobTitleParts = [
+    'Junior',
+    'Full-Stack',
+    'Engineer',
+] as const;
 
 export const profile: Profile = {
     name: 'Yaya Zhang',
@@ -18,5 +22,6 @@ export const profile: Profile = {
 
     heroIllustration: assets.illustrations.heroDeveloper,
 
-    heroIllustrationAlt: 'Developer wearing glasses and working on a laptop with two cats',
+    heroIllustrationAlt:
+        'Developer wearing glasses and working on a laptop with two cats',
 };
