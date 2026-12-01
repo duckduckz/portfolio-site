@@ -8,6 +8,10 @@ function App() {
             <section className="app-introduction">
                 <h1>Yaya Zhang</h1>
 
+                <h2>Junior Full-Stack Engineer</h2>
+
+                <p>Personal portfolio website.</p>
+
                 <img
                     className="app-illustration"
                     src={assets.illustrations.heroDeveloper}
