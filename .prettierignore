@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# generated builds
+dist/
+dist-ssr/
+
+# generated test reports
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# static assets
+public/assets/
+
+# dependency lock file
+package-lock.json
+
+# temporary files
+*.log
+*.tsbuildinfo
