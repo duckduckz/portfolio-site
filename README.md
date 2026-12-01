@@ -110,7 +110,12 @@ npm run check
 
 The portfolio is currently under development.
 
-The project foundation, illustration assets and automated testing infrastructure are being established before implementing the final website design.
+The frontend foundation, automated testing infrastructure,
+monochrome design system and strongly typed portfolio
+content models have been established.
+
+The next development phase introduces application routing,
+shared navigation, reusable UI components and page layouts.
 
 ## Author
 

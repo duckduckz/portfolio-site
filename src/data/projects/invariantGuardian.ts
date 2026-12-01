@@ -1,0 +1,163 @@
+import { assets } from '@/lib/assets';
+
+import type { Project } from '@/types/project';
+
+export const invariantGuardian: Project = {
+    id: 'invariant-guardian',
+
+    slug: 'invariant-guardian',
+
+    name: 'Invariant Guardian',
+
+    illustration: assets.projects.invariantGuardian,
+
+    illustrationAlt:
+        'Black-and-white illustration representing multi-agent software verification',
+
+    status: 'planned',
+
+    featuredTechnologies: [
+        'LLMs',
+        'AI Agents',
+        'Tool Calling',
+        'Static Analysis',
+    ],
+
+    technologies: [
+        {
+            name: 'LLMs',
+            category: 'ai',
+            status: 'planned',
+        },
+        {
+            name: 'AI Agents',
+            category: 'ai',
+            status: 'planned',
+        },
+        {
+            name: 'Tool Calling',
+            category: 'ai',
+            status: 'planned',
+        },
+        {
+            name: 'Structured Outputs',
+            category: 'ai',
+            status: 'planned',
+        },
+        {
+            name: 'Static Analysis',
+            category: 'backend',
+            status: 'planned',
+        },
+        {
+            name: 'GitHub Integration',
+            category: 'infrastructure',
+            status: 'planned',
+        },
+        {
+            name: 'Automated Validation',
+            category: 'testing',
+            status: 'planned',
+        },
+    ],
+
+    overview:
+        'Invariant Guardian is a planned AI-assisted software verification platform designed to detect global invariant violations and business-rule inconsistencies across backend services, APIs, databases, frontend components and tests. The project focuses on system-wide correctness rather than isolated code correctness.',
+
+    architecture: {
+        status: 'design',
+
+        description:
+            'The proposed verification pipeline combines repository analysis, explicit invariant definitions, specialized verification agents and deterministic validation to identify cross-component inconsistencies.',
+
+        components: [
+            {
+                id: 'repository-analysis',
+                name: 'Repository Analyzer',
+                description:
+                    'Collects relevant source code, configuration and contract information.',
+            },
+            {
+                id: 'invariant-registry',
+                name: 'Invariant Registry',
+                description:
+                    'Stores explicit business rules and system-wide constraints.',
+            },
+            {
+                id: 'verification-agents',
+                name: 'Verification Agents',
+                description:
+                    'Analyze backend, database, API, frontend and test consistency.',
+            },
+            {
+                id: 'validation',
+                name: 'Validation Engine',
+                description:
+                    'Applies deterministic checks and validates structured agent findings.',
+            },
+            {
+                id: 'aggregation',
+                name: 'Finding Aggregator',
+                description:
+                    'Combines evidence and identifies potential global invariant violations.',
+            },
+            {
+                id: 'reporting',
+                name: 'Verification Reports',
+                description:
+                    'Presents findings, supporting evidence and affected components.',
+            },
+        ],
+    },
+
+    implementation: [
+        {
+            id: 'invariant-modeling',
+
+            title: 'Invariant Modeling',
+
+            status: 'planned',
+
+            details: [
+                'Define machine-readable business rules and global system constraints.',
+                'Associate invariants with relevant components and data contracts.',
+            ],
+        },
+        {
+            id: 'agent-verification',
+
+            title: 'Multi-Agent Verification',
+
+            status: 'planned',
+
+            details: [
+                'Analyze software components through specialized verification agents.',
+                'Compare business rules across backend, API, database and frontend implementations.',
+            ],
+        },
+        {
+            id: 'evidence-validation',
+
+            title: 'Evidence and Validation',
+
+            status: 'planned',
+
+            details: [
+                'Require structured findings with supporting source evidence.',
+                'Validate potential violations using deterministic checks where possible.',
+            ],
+        },
+        {
+            id: 'github-integration',
+
+            title: 'GitHub Workflow Integration',
+
+            status: 'planned',
+
+            details: [
+                'Analyze candidate changes within a Git-based development workflow.',
+                'Introduce pull-request verification and structured reports in future versions.',
+            ],
+        },
+    ],
+};
