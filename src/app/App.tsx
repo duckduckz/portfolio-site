@@ -1,19 +1,21 @@
 import { assets } from '@/lib/assets';
 
-import './App.css';
+import styles from './App.module.css';
 
 function App() {
     return (
-        <main className="app">
-            <section className="app-introduction">
-                <h1>Yaya Zhang</h1>
+        <main className={`${styles.app} container`}>
+            <section className={styles.introduction}>
+                <h1 className="type-hero-name">Yaya Zhang</h1>
 
-                <h2>Junior Full-Stack Engineer</h2>
+                <h2 className="type-hero-role">
+                    Junior <span className="type-outline">Full-Stack</span> Engineer
+                </h2>
 
-                <p>Personal portfolio website.</p>
+                <p className="type-body text-secondary">Personal portfolio website.</p>
 
                 <img
-                    className="app-illustration"
+                    className={styles.illustration}
                     src={assets.illustrations.heroDeveloper}
                     alt="Developer wearing glasses and working on a laptop with two cats"
                     width={1600}

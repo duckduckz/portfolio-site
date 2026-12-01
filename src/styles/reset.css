@@ -1,0 +1,70 @@
+/* use predictable element sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* remove default document spacing */
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* preserve browser text scaling */
+html {
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* remove default content margins */
+:where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd) {
+    margin: 0;
+}
+
+/* normalize form control typography */
+:where(button, input, textarea, select) {
+    font: inherit;
+    color: inherit;
+}
+
+/* normalize media elements */
+:where(img, picture, video, canvas) {
+    display: block;
+    max-width: 100%;
+}
+
+:where(img, video) {
+    height: auto;
+}
+
+/* prevent oversized svg elements */
+:where(svg) {
+    max-width: 100%;
+}
+
+/* preserve semantic lists */
+:where(ul, ol) {
+    margin-block: 0;
+    padding-inline-start: 1.5em;
+}
+
+/* normalize tables */
+:where(table) {
+    border-spacing: 0;
+    border-collapse: collapse;
+}
+
+/* normalize horizontal rules */
+:where(hr) {
+    height: 0;
+    margin: 0;
+    border: 0;
+}
+
+/* preserve hidden element behavior */
+[hidden] {
+    display: none !important;
+}

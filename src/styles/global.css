@@ -1,53 +1,71 @@
 :root {
-    font-family: Arial, Helvetica, sans-serif;
-    color: #0a0a0a;
-    background-color: #ffffff;
+    color-scheme: light;
+
+    color: var(--color-text);
+    background-color: var(--color-background);
+
     font-synthesis: none;
     text-rendering: optimizeLegibility;
+
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
+/* establish the document layout */
 html {
-    min-width: 320px;
+    scroll-padding-top: calc(var(--layout-header-height) + var(--space-4));
 }
 
 body {
-    min-width: 320px;
     min-height: 100vh;
-    margin: 0;
+    min-height: 100svh;
 }
 
-h1,
-h2,
-h3,
-p {
-    margin: 0;
+/* allow the application to fill the viewport */
+#root {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+    min-height: 100svh;
 }
 
-button,
-input,
-textarea,
-select {
-    font: inherit;
-}
-
-img,
-svg {
-    display: block;
-    max-width: 100%;
-}
-
+/* preserve recognizable text links */
 a {
     color: inherit;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
 }
 
-#root {
-    min-height: 100vh;
+/* indicate interactive controls */
+:where(button:not(:disabled), select:not(:disabled)) {
+    cursor: pointer;
+}
+
+:where(button:disabled, input:disabled, select:disabled, textarea:disabled) {
+    cursor: not-allowed;
+}
+
+/* provide visible keyboard focus */
+:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+}
+
+/* preserve monochrome text selection */
+::selection {
+    color: var(--color-selection-text);
+    background-color: var(--color-selection);
+}
+
+/* allow long text to wrap naturally */
+:where(p, li, a, dd) {
+    overflow-wrap: break-word;
+}
+
+/* preserve high contrast accessibility */
+@media (forced-colors: active) {
+    :focus-visible {
+        outline-color: Highlight;
+    }
 }
