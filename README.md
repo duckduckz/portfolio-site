@@ -1,73 +1,117 @@
-# React + TypeScript + Vite
+# Portfolio Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal software engineering portfolio showcasing professional experience, technical skills, education and independent software projects.
 
-Currently, two official plugins are available:
+## Technology Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- TypeScript
+- Vite
+- React Router
+- CSS Modules
+- Lucide React
+- React Icons
+- React Resizable Panels
+- Vitest
+- React Testing Library
+- Playwright
 
-## React Compiler
+## Requirements
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 24 LTS
+- npm
+- Git
 
-## Expanding the ESLint configuration
+## Local Development
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Install the project dependencies:
 
-```js
-export default defineConfig([
-    globalIgnores(['dist']),
-    {
-        files: ['**/*.{ts,tsx}'],
-        extends: [
-            // Other configs...
-
-            // Remove tseslint.configs.recommended and replace with this
-            tseslint.configs.recommendedTypeChecked,
-            // Alternatively, use this for stricter rules
-            tseslint.configs.strictTypeChecked,
-            // Optionally, add this for stylistic rules
-            tseslint.configs.stylisticTypeChecked,
-
-            // Other configs...
-        ],
-        languageOptions: {
-            parserOptions: {
-                project: ['./tsconfig.node.json', './tsconfig.app.json'],
-                tsconfigRootDir: import.meta.dirname,
-            },
-            // other options...
-        },
-    },
-]);
+```powershell
+npm ci
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Start the development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
-
-export default defineConfig([
-    globalIgnores(['dist']),
-    {
-        files: ['**/*.{ts,tsx}'],
-        extends: [
-            // Other configs...
-            // Enable lint rules for React
-            reactX.configs['recommended-typescript'],
-            // Enable lint rules for React DOM
-            reactDom.configs.recommended,
-        ],
-        languageOptions: {
-            parserOptions: {
-                project: ['./tsconfig.node.json', './tsconfig.app.json'],
-                tsconfigRootDir: import.meta.dirname,
-            },
-            // other options...
-        },
-    },
-]);
+```powershell
+npm run dev
 ```
+
+Open http://localhost:5173 in your browser.
+
+## Code Quality
+
+```powershell
+npm run format
+npm run lint
+npm run typecheck
+```
+
+## Unit and Component Tests
+
+```powershell
+npm run test
+```
+
+Generate a coverage report:
+
+```powershell
+npm run test:coverage
+```
+
+## End-to-End Tests
+
+Install the required browser binaries:
+
+```powershell
+npx playwright install
+```
+
+Run the browser tests:
+
+```powershell
+npm run test:e2e
+```
+
+View the test report:
+
+```powershell
+npm run test:e2e:report
+```
+
+## Production Build
+
+```powershell
+npm run build
+npm run preview
+```
+
+## Full Quality Check
+
+```powershell
+npm run check
+```
+
+## Project Structure
+
+- `src/app` — application configuration and routing
+- `src/components` — shared components
+- `src/features` — portfolio page implementations
+- `src/data` — portfolio content
+- `src/types` — TypeScript data models
+- `src/styles` — global design system
+- `src/hooks` — reusable React hooks
+- `src/lib` — shared utilities
+- `src/test` — test infrastructure
+- `public/assets` — illustrations and branding
+- `e2e` — browser tests
+- `docs` — project documentation
+
+## Development Status
+
+The portfolio is currently under development.
+
+The project foundation, illustration assets and automated testing infrastructure are being established before implementing the final website design.
+
+## Author
+
+Yaya Zhang
