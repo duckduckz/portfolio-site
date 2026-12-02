@@ -8,6 +8,8 @@ import { profile } from '@/data/profile';
 import { siteMetadata } from '@/data/siteMetadata';
 import { skillCategories } from '@/data/skills';
 import { socialLinks } from '@/data/socialLinks';
+import { engineeringHighlights } from '@/data/highlights';
+import { interests } from '@/data/interests';
 
 const monthPattern = /^\d{4}-(0[1-9]|1[0-2])$/;
 
@@ -15,11 +17,27 @@ describe('Portfolio content', () => {
     it('defines a consistent personal profile', () => {
         expect(profile.name.trim().length).toBeGreaterThan(0);
 
+        expect(profile.jobTitle.trim().length).toBeGreaterThan(0);
+
         expect(profile.introduction.trim().length).toBeGreaterThan(0);
 
-        expect(profile.jobTitle).toBe(profile.jobTitleParts.join(' '));
+        expect(profile.aboutParagraphs).toHaveLength(2);
+
+        for (const paragraph of profile.aboutParagraphs) {
+            expect(paragraph.trim().length).toBeGreaterThan(0);
+        }
+
+        expect(profile.country.trim().length).toBeGreaterThan(0);
+
+        expect(profile.professionalFocus.trim().length).toBeGreaterThan(0);
+
+        expect(profile.technicalInterest.trim().length).toBeGreaterThan(0);
 
         expect(profile.heroIllustrationAlt.trim().length).toBeGreaterThan(0);
+
+        expect(profile.heroIllustrationWidth).toBeGreaterThan(0);
+
+        expect(profile.heroIllustrationHeight).toBeGreaterThan(0);
     });
 
     it('defines the five portfolio navigation destinations', () => {
@@ -173,6 +191,34 @@ describe('Portfolio content', () => {
             expect(origin.protocol).toBe('https:');
 
             expect(origin.origin).toBe(siteMetadata.canonicalOrigin);
+        }
+    });
+
+    it('defines five personal interests', () => {
+        expect(interests).toHaveLength(5);
+
+        const ids = interests.map((interest) => interest.id);
+
+        expect(new Set(ids).size).toBe(ids.length);
+
+        for (const interest of interests) {
+            expect(interest.label.trim().length).toBeGreaterThan(0);
+
+            expect(interest.icon.trim().length).toBeGreaterThan(0);
+        }
+    });
+
+    it('defines four engineering highlights', () => {
+        expect(engineeringHighlights).toHaveLength(4);
+
+        const ids = engineeringHighlights.map((highlight) => highlight.id);
+
+        expect(new Set(ids).size).toBe(ids.length);
+
+        for (const highlight of engineeringHighlights) {
+            expect(highlight.label.trim().length).toBeGreaterThan(0);
+
+            expect(highlight.icon.trim().length).toBeGreaterThan(0);
         }
     });
 });

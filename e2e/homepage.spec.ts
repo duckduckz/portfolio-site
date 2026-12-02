@@ -19,13 +19,19 @@ test.describe('Portfolio homepage', () => {
                 name: 'Junior Full-Stack Engineer',
             }),
         ).toBeVisible();
+
+        await expect(
+            page.getByText(
+                'I build reliable web applications, design backend systems and explore how AI can solve practical problems.',
+            ),
+        ).toBeVisible();
     });
 
     test('loads the developer illustration', async ({ page }) => {
         await page.goto('/');
 
         const illustration = page.getByRole('img', {
-            name: 'Developer wearing glasses and working on a laptop with two cats',
+            name: 'Developer wearing glasses beside a laptop with two cats',
         });
 
         await expect(illustration).toBeVisible();
@@ -39,6 +45,17 @@ test.describe('Portfolio homepage', () => {
                 });
             })
             .toBe(true);
+
+        const dimensionsMatch = await illustration.evaluate((element) => {
+            const image = element as HTMLImageElement;
+
+            return (
+                image.naturalWidth === Number(image.getAttribute('width')) &&
+                image.naturalHeight === Number(image.getAttribute('height'))
+            );
+        });
+
+        expect(dimensionsMatch).toBe(true);
     });
 
     test('loads the portfolio favicon', async ({ page, request }) => {

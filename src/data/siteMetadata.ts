@@ -15,9 +15,9 @@ interface SiteMetadata {
 export const siteMetadata: SiteMetadata = {
     name: profile.name,
 
-    title: `${profile.name} | ${profile.jobTitleParts[1]} ${profile.jobTitleParts[2]}`,
+    title: `${profile.name} | Full-Stack Engineer`,
 
-    description: `Personal portfolio of ${profile.name}, showcasing software engineering skills, professional experience and projects.`,
+    description: `Personal portfolio of ${profile.name}, showcasing full-stack development, backend systems, AI applications and independent software projects.`,
 
     language: 'en',
 };
