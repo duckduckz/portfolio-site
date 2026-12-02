@@ -76,4 +76,49 @@ test.describe('Portfolio design system', () => {
 
         expect(isFontLoaded).toBe(true);
     });
+
+    test('uses solid homepage typography', async ({ page }) => {
+        await page.goto('/');
+
+        const roleHeading = page.getByRole('heading', {
+            level: 2,
+            name: 'Junior Full-Stack Engineer',
+        });
+
+        await expect(roleHeading).toBeVisible();
+
+        await expect(roleHeading).toHaveCSS('font-weight', '800');
+
+        await expect(roleHeading).toHaveCSS('color', 'rgb(10, 10, 10)');
+
+        await expect(page.locator('.type-outline')).toHaveCount(0);
+    });
+
+    test('preserves a pure white document background', async ({ page }) => {
+        await page.goto('/');
+
+        await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+
+        await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    });
+
+    test('disables transition durations for reduced motion', async ({ page }) => {
+        await page.emulateMedia({
+            reducedMotion: 'reduce',
+        });
+
+        await page.goto('/');
+
+        const durations = await page.locator('html').evaluate((element) => {
+            const styles = getComputedStyle(element);
+
+            return [
+                styles.getPropertyValue('--duration-fast').trim(),
+                styles.getPropertyValue('--duration-normal').trim(),
+                styles.getPropertyValue('--duration-slow').trim(),
+            ];
+        });
+
+        expect(durations).toEqual(['0ms', '0ms', '0ms']);
+    });
 });

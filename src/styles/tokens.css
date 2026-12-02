@@ -32,10 +32,17 @@
 
     /* responsive font sizes */
     --font-size-hero-name: clamp(2.75rem, 1.75rem + 4vw, 5rem);
-    --font-size-hero-role: clamp(1.625rem, 1rem + 2.2vw, 2.75rem);
+
+    --font-size-hero-role: clamp(1.625rem, 1rem + 3vw, 3.5rem);
+
     --font-size-page-title: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+
     --font-size-section-title: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+
+    --font-size-panel-title: clamp(1.25rem, 1rem + 0.8vw, 1.875rem);
+
     --font-size-project-title: clamp(1.375rem, 1.125rem + 0.8vw, 1.75rem);
+
     --font-size-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
 
     --font-size-navigation: 1rem;
@@ -74,21 +81,41 @@
 
     /* layout */
     --layout-max-width: 90rem;
+
     --layout-gutter: var(--space-5);
+
     --layout-narrow-width: 45rem;
+
     --layout-header-height: 4.5rem;
+
+    --layout-footer-min-height: 4.375rem;
+
     --layout-section-spacing: var(--space-12);
+
     --layout-column-gap: var(--space-8);
 
     /* borders */
     --border-width: 1px;
+
+    --border-width-emphasis: 2px;
+
     --border-default: var(--border-width) solid var(--color-border);
+
     --border-strong: var(--border-width) solid var(--color-text);
+
+    --border-emphasis: var(--border-width-emphasis) solid var(--color-text);
 
     /* corners */
     --radius-none: 0;
+
     --radius-small: 4px;
+
     --radius-button: 6px;
+
+    --radius-panel: 16px;
+
+    --radius-project-card: 24px;
+
     --radius-pill: 999px;
 
     /* interactive controls */

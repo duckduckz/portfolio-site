@@ -54,9 +54,12 @@ body {
 /* homepage professional title */
 .type-hero-role {
     font-size: var(--font-size-hero-role);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-heading);
-    letter-spacing: var(--letter-spacing-heading);
+
+    font-weight: var(--font-weight-extrabold);
+
+    line-height: var(--line-height-display);
+
+    letter-spacing: var(--letter-spacing-display);
 }
 
 /* page and section headings */
@@ -78,6 +81,17 @@ body {
     font-size: var(--font-size-project-title);
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-heading);
+}
+
+/* project detail panel headings */
+.type-panel-title {
+    font-size: var(--font-size-panel-title);
+
+    font-weight: var(--font-weight-bold);
+
+    line-height: var(--line-height-heading);
+
+    letter-spacing: var(--letter-spacing-heading);
 }
 
 /* body and supporting text */
@@ -111,7 +125,7 @@ body {
     line-height: var(--line-height-compact);
 }
 
-/* outlined typography */
+/* outlined typography
 .type-outline {
     color: var(--color-text);
 }
@@ -121,7 +135,7 @@ body {
         -webkit-text-fill-color: transparent;
         -webkit-text-stroke: 1px currentColor;
     }
-}
+} */
 
 @media (min-width: 1024px) {
     @supports (-webkit-text-stroke: 1px black) {
