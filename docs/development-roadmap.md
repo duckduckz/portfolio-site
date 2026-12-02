@@ -10,7 +10,7 @@
 
 ## V2 design migration
 
-- [ ] Phase 5B: migrate foundation to the updated design
+- [x] Phase 5B: migrate foundation to the updated design
 
 ## Application implementation
 

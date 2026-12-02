@@ -127,9 +127,13 @@ npm run preview
 The frontend foundation, testing infrastructure, monochrome design
 system and strongly typed content models have been established.
 
-The application is currently migrating to the updated portfolio design.
+The foundation has been migrated to the updated five-page portfolio
+design.
 
-The interactive pages and production deployment are planned.
+The next development phase introduces application routing,
+shared navigation, reusable UI components and page layouts.
+
+The interactive pages and production deployment remain planned.
 
 ## Author
 
