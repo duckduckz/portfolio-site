@@ -11,17 +11,11 @@ export const craftPatternAi: Project = {
 
     illustration: assets.projects.craftPatternAi,
 
-    illustrationAlt:
-        'Black-and-white illustration representing AI-assisted craft patterns',
+    illustrationAlt: 'Black-and-white illustration representing AI-assisted craft patterns',
 
     status: 'unconfirmed',
 
-    featuredTechnologies: [
-        'React',
-        'ASP.NET Core',
-        'PostgreSQL',
-        'LLMs',
-    ],
+    featuredTechnologies: ['React', 'ASP.NET Core', 'PostgreSQL', 'LLMs'],
 
     technologies: [
         {
@@ -75,26 +69,22 @@ export const craftPatternAi: Project = {
             {
                 id: 'api',
                 name: 'Application API',
-                description:
-                    'Coordinates requests, validation and pattern-generation workflows.',
+                description: 'Coordinates requests, validation and pattern-generation workflows.',
             },
             {
                 id: 'pattern-engine',
                 name: 'Pattern Calculation Engine',
-                description:
-                    'Applies deterministic calculations and craft-specific rules.',
+                description: 'Applies deterministic calculations and craft-specific rules.',
             },
             {
                 id: 'ai-service',
                 name: 'AI Assistance',
-                description:
-                    'Provides natural-language explanations and contextual guidance.',
+                description: 'Provides natural-language explanations and contextual guidance.',
             },
             {
                 id: 'persistence',
                 name: 'Persistent Storage',
-                description:
-                    'Stores relevant pattern and application data.',
+                description: 'Stores relevant pattern and application data.',
             },
         ],
     },

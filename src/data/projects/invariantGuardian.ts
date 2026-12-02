@@ -11,17 +11,11 @@ export const invariantGuardian: Project = {
 
     illustration: assets.projects.invariantGuardian,
 
-    illustrationAlt:
-        'Black-and-white illustration representing multi-agent software verification',
+    illustrationAlt: 'Black-and-white illustration representing multi-agent software verification',
 
     status: 'planned',
 
-    featuredTechnologies: [
-        'LLMs',
-        'AI Agents',
-        'Tool Calling',
-        'Static Analysis',
-    ],
+    featuredTechnologies: ['LLMs', 'AI Agents', 'Tool Calling', 'Static Analysis'],
 
     technologies: [
         {
@@ -80,14 +74,12 @@ export const invariantGuardian: Project = {
             {
                 id: 'invariant-registry',
                 name: 'Invariant Registry',
-                description:
-                    'Stores explicit business rules and system-wide constraints.',
+                description: 'Stores explicit business rules and system-wide constraints.',
             },
             {
                 id: 'verification-agents',
                 name: 'Verification Agents',
-                description:
-                    'Analyze backend, database, API, frontend and test consistency.',
+                description: 'Analyze backend, database, API, frontend and test consistency.',
             },
             {
                 id: 'validation',
@@ -104,8 +96,7 @@ export const invariantGuardian: Project = {
             {
                 id: 'reporting',
                 name: 'Verification Reports',
-                description:
-                    'Presents findings, supporting evidence and affected components.',
+                description: 'Presents findings, supporting evidence and affected components.',
             },
         ],
     },

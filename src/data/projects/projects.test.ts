@@ -19,41 +19,29 @@ describe('Portfolio projects', () => {
         expect(new Set(slugs).size).toBe(slugs.length);
 
         for (const project of projects) {
-            expect(project.id.trim().length)
-                .toBeGreaterThan(0);
+            expect(project.id.trim().length).toBeGreaterThan(0);
 
-            expect(project.name.trim().length)
-                .toBeGreaterThan(0);
+            expect(project.name.trim().length).toBeGreaterThan(0);
 
-            expect(project.slug).toMatch(
-                /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
-            );
+            expect(project.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 
-            expect(getProjectPath(project.slug)).toBe(
-                `/projects/${project.slug}`,
-            );
+            expect(getProjectPath(project.slug)).toBe(`/projects/${project.slug}`);
         }
     });
 
     it('defines up to four featured technologies from the full stack', () => {
         for (const project of projects) {
-            expect(project.featuredTechnologies.length)
-                .toBeGreaterThan(0);
+            expect(project.featuredTechnologies.length).toBeGreaterThan(0);
 
-            expect(project.featuredTechnologies.length)
-                .toBeLessThanOrEqual(4);
+            expect(project.featuredTechnologies.length).toBeLessThanOrEqual(4);
 
-            const technologyNames = project.technologies.map(
-                (technology) => technology.name,
+            const technologyNames = project.technologies.map((technology) => technology.name);
+
+            expect(new Set(technologyNames).size).toBe(technologyNames.length);
+
+            expect(new Set(project.featuredTechnologies).size).toBe(
+                project.featuredTechnologies.length,
             );
-
-            expect(new Set(technologyNames).size).toBe(
-                technologyNames.length,
-            );
-
-            expect(
-                new Set(project.featuredTechnologies).size,
-            ).toBe(project.featuredTechnologies.length);
 
             for (const technology of project.featuredTechnologies) {
                 expect(technologyNames).toContain(technology);
@@ -62,88 +50,60 @@ describe('Portfolio projects', () => {
     });
 
     it('uses registered illustrations with accessible descriptions', () => {
-        const registeredIllustrations: readonly string[] =
-            Object.values(assets.projects);
+        const registeredIllustrations: readonly string[] = Object.values(assets.projects);
 
         for (const project of projects) {
-            expect(registeredIllustrations).toContain(
-                project.illustration,
-            );
+            expect(registeredIllustrations).toContain(project.illustration);
 
-            expect(project.illustrationAlt.trim().length)
-                .toBeGreaterThan(0);
+            expect(project.illustrationAlt.trim().length).toBeGreaterThan(0);
         }
     });
 
     it('defines complete project detail content', () => {
         for (const project of projects) {
-            expect(project.overview.trim().length)
-                .toBeGreaterThan(0);
+            expect(project.overview.trim().length).toBeGreaterThan(0);
 
-            expect(project.architecture.description.trim().length)
-                .toBeGreaterThan(0);
+            expect(project.architecture.description.trim().length).toBeGreaterThan(0);
 
-            expect(project.architecture.components.length)
-                .toBeGreaterThan(0);
+            expect(project.architecture.components.length).toBeGreaterThan(0);
 
-            expect(project.implementation.length)
-                .toBeGreaterThan(0);
+            expect(project.implementation.length).toBeGreaterThan(0);
 
-            const componentIds =
-                project.architecture.components.map(
-                    (component) => component.id,
-                );
+            const componentIds = project.architecture.components.map((component) => component.id);
 
-            expect(new Set(componentIds).size).toBe(
-                componentIds.length,
-            );
+            expect(new Set(componentIds).size).toBe(componentIds.length);
 
-            const implementationIds =
-                project.implementation.map(
-                    (section) => section.id,
-                );
+            const implementationIds = project.implementation.map((section) => section.id);
 
-            expect(new Set(implementationIds).size).toBe(
-                implementationIds.length,
-            );
+            expect(new Set(implementationIds).size).toBe(implementationIds.length);
 
             for (const component of project.architecture.components) {
-                expect(component.name.trim().length)
-                    .toBeGreaterThan(0);
+                expect(component.name.trim().length).toBeGreaterThan(0);
 
-                expect(component.description.trim().length)
-                    .toBeGreaterThan(0);
+                expect(component.description.trim().length).toBeGreaterThan(0);
             }
 
             for (const section of project.implementation) {
-                expect(section.title.trim().length)
-                    .toBeGreaterThan(0);
+                expect(section.title.trim().length).toBeGreaterThan(0);
 
-                expect(section.details.length)
-                    .toBeGreaterThan(0);
+                expect(section.details.length).toBeGreaterThan(0);
             }
 
             if (project.architecture.image) {
-                expect(project.architecture.image.src.trim().length)
-                    .toBeGreaterThan(0);
+                expect(project.architecture.image.src.trim().length).toBeGreaterThan(0);
 
-                expect(project.architecture.image.alt.trim().length)
-                    .toBeGreaterThan(0);
+                expect(project.architecture.image.alt.trim().length).toBeGreaterThan(0);
             }
         }
     });
 
     it('uses HTTPS for configured external project links', () => {
         for (const project of projects) {
-            const urls = [
-                project.githubUrl,
-                project.liveUrl,
-            ];
+            const urls = [project.githubUrl, project.liveUrl];
 
             for (const url of urls) {
                 if (url) {
-                    expect(new URL(url).protocol)
-                        .toBe('https:');
+                    expect(new URL(url).protocol).toBe('https:');
                 }
             }
         }
@@ -158,8 +118,7 @@ describe('getProjectLinks', () => {
             liveUrl: undefined,
         };
 
-        expect(getProjectLinks(projectWithoutLinks))
-            .toEqual([]);
+        expect(getProjectLinks(projectWithoutLinks)).toEqual([]);
     });
 
     it('returns configured links in the correct order', () => {

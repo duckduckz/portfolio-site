@@ -11,17 +11,11 @@ export const mtgRulesAssistant: Project = {
 
     illustration: assets.projects.mtgRulesAssistant,
 
-    illustrationAlt:
-        'Black-and-white illustration representing a trading-card rules assistant',
+    illustrationAlt: 'Black-and-white illustration representing a trading-card rules assistant',
 
     status: 'unconfirmed',
 
-    featuredTechnologies: [
-        'Python',
-        'FastAPI',
-        'Qdrant',
-        'RAG',
-    ],
+    featuredTechnologies: ['Python', 'FastAPI', 'Qdrant', 'RAG'],
 
     technologies: [
         {
@@ -79,38 +73,32 @@ export const mtgRulesAssistant: Project = {
             {
                 id: 'frontend',
                 name: 'User Interface',
-                description:
-                    'Provides question submission and answer presentation.',
+                description: 'Provides question submission and answer presentation.',
             },
             {
                 id: 'api',
                 name: 'FastAPI Backend',
-                description:
-                    'Coordinates question processing and retrieval workflows.',
+                description: 'Coordinates question processing and retrieval workflows.',
             },
             {
                 id: 'ingestion',
                 name: 'Data Ingestion',
-                description:
-                    'Processes game-rule documents and card information for indexing.',
+                description: 'Processes game-rule documents and card information for indexing.',
             },
             {
                 id: 'vector-store',
                 name: 'Qdrant Vector Database',
-                description:
-                    'Stores vector representations and supports similarity retrieval.',
+                description: 'Stores vector representations and supports similarity retrieval.',
             },
             {
                 id: 'retrieval',
                 name: 'Retrieval Pipeline',
-                description:
-                    'Selects relevant source material for the submitted question.',
+                description: 'Selects relevant source material for the submitted question.',
             },
             {
                 id: 'generation',
                 name: 'Answer Generation',
-                description:
-                    'Uses retrieved context to produce a natural-language answer.',
+                description: 'Uses retrieved context to produce a natural-language answer.',
             },
         ],
     },

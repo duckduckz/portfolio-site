@@ -10,6 +10,7 @@ import { skillCategories } from '@/data/skills';
 import { socialLinks } from '@/data/socialLinks';
 import { engineeringHighlights } from '@/data/highlights';
 import { interests } from '@/data/interests';
+import { projects } from '@/data/projects';
 
 const monthPattern = /^\d{4}-(0[1-9]|1[0-2])$/;
 
@@ -86,23 +87,81 @@ describe('Portfolio content', () => {
         expect(routes.home).not.toBe(routes.about);
     });
 
-    it('defines unique skill categories with valid skills', () => {
-        const categoryIds = skillCategories.map((category) => category.id);
+    it('defines the five skill categories in order', () => {
+        expect(skillCategories.map((category) => category.id)).toEqual([
+            'backend',
+            'frontend',
+            'data',
+            'ai',
+            'engineering',
+        ]);
 
-        expect(new Set(categoryIds).size).toBe(categoryIds.length);
+        expect(skillCategories.map((category) => category.title)).toEqual([
+            'Backend Engineering',
+            'Frontend Development',
+            'Data & Infrastructure',
+            'AI Engineering',
+            'Software Quality',
+        ]);
+    });
+
+    it('defines unique skills with stable identifiers', () => {
+        const allSkillIds: string[] = [];
 
         for (const category of skillCategories) {
-            expect(category.title.trim().length).toBeGreaterThan(0);
+            expect(category.icon.trim().length).toBeGreaterThan(0);
 
             expect(category.skills.length).toBeGreaterThan(0);
 
-            const skillNames = category.skills.map((skill) => skill.name);
+            const names = category.skills.map((skill) => skill.name);
 
-            expect(new Set(skillNames).size).toBe(skillNames.length);
+            expect(new Set(names).size).toBe(names.length);
 
             for (const skill of category.skills) {
+                expect(skill.id).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+
                 expect(skill.name.trim().length).toBeGreaterThan(0);
+
+                allSkillIds.push(skill.id);
             }
+        }
+
+        expect(new Set(allSkillIds).size).toBe(allSkillIds.length);
+    });
+
+    it('defines a compact featured selection for every category', () => {
+        for (const category of skillCategories) {
+            const featuredSkills = category.skills.filter((skill) => skill.featured);
+
+            expect(featuredSkills.length).toBeGreaterThanOrEqual(1);
+
+            expect(featuredSkills.length).toBeLessThanOrEqual(5);
+
+            for (const skill of featuredSkills) {
+                expect(skill.icon).toBeDefined();
+            }
+        }
+    });
+
+    it('references valid and unique related work', () => {
+        const projectSlugs = new Set(projects.map((project) => project.slug));
+
+        for (const category of skillCategories) {
+            const relatedWorkKeys: string[] = [];
+
+            expect(category.relatedWork.length).toBeGreaterThan(0);
+
+            for (const work of category.relatedWork) {
+                if (work.kind === 'project') {
+                    expect(projectSlugs.has(work.projectSlug)).toBe(true);
+
+                    relatedWorkKeys.push(`project:${work.projectSlug}`);
+                } else {
+                    relatedWorkKeys.push('portfolio');
+                }
+            }
+
+            expect(new Set(relatedWorkKeys).size).toBe(relatedWorkKeys.length);
         }
     });
 

@@ -3,64 +3,298 @@ import type { SkillCategory } from '@/types/skill';
 export const skillCategories: readonly SkillCategory[] = [
     {
         id: 'backend',
-        title: 'Backend & APIs',
+
+        title: 'Backend Engineering',
+
+        icon: 'server',
+
         skills: [
-            { name: 'C#' },
-            { name: 'Python' },
-            { name: 'Java' },
-            { name: 'ASP.NET Core' },
-            { name: 'REST APIs' },
-            { name: 'Entity Framework Core' },
-            { name: 'SignalR' },
+            {
+                id: 'csharp',
+                name: 'C#',
+                icon: 'csharp',
+                featured: true,
+            },
+            {
+                id: 'python',
+                name: 'Python',
+                icon: 'python',
+                featured: true,
+            },
+            {
+                id: 'aspnet-core',
+                name: 'ASP.NET Core',
+                icon: 'dotnet',
+                featured: true,
+            },
+            {
+                id: 'rest-apis',
+                name: 'REST APIs',
+                icon: 'api',
+                featured: true,
+            },
+            {
+                id: 'signalr',
+                name: 'SignalR',
+                icon: 'signalr',
+                featured: true,
+            },
+            {
+                id: 'java',
+                name: 'Java',
+                icon: 'java',
+            },
+            {
+                id: 'entity-framework-core',
+                name: 'Entity Framework Core',
+                icon: 'dotnet',
+            },
+        ],
+
+        relatedWork: [
+            {
+                kind: 'project',
+                projectSlug: 'cloudboard-arena',
+            },
         ],
     },
     {
         id: 'frontend',
-        title: 'Frontend',
+
+        title: 'Frontend Development',
+
+        icon: 'browser',
+
         skills: [
-            { name: 'React' },
-            { name: 'TypeScript' },
-            { name: 'JavaScript' },
-            { name: 'HTML' },
-            { name: 'CSS' },
-            { name: 'Vite' },
+            {
+                id: 'react',
+                name: 'React',
+                icon: 'react',
+                featured: true,
+            },
+            {
+                id: 'typescript',
+                name: 'TypeScript',
+                icon: 'typescript',
+                featured: true,
+            },
+            {
+                id: 'css',
+                name: 'CSS',
+                icon: 'css',
+                featured: true,
+            },
+            {
+                id: 'vite',
+                name: 'Vite',
+                icon: 'vite',
+                featured: true,
+            },
+            {
+                id: 'javascript',
+                name: 'JavaScript',
+                icon: 'javascript',
+            },
+            {
+                id: 'html',
+                name: 'HTML',
+                icon: 'html',
+            },
+        ],
+
+        relatedWork: [
+            {
+                kind: 'project',
+                projectSlug: 'cloudboard-arena',
+            },
+            {
+                kind: 'portfolio',
+            },
         ],
     },
     {
         id: 'data',
+
         title: 'Data & Infrastructure',
+
+        icon: 'database',
+
         skills: [
-            { name: 'SQL' },
-            { name: 'PostgreSQL' },
-            { name: 'Azure Data Factory' },
-            { name: 'Azure Databricks' },
-            { name: 'Azure Cosmos DB' },
-            { name: 'Docker' },
-            { name: 'Docker Compose' },
+            {
+                id: 'sql',
+                name: 'SQL',
+                icon: 'sql',
+                featured: true,
+            },
+            {
+                id: 'postgresql',
+                name: 'PostgreSQL',
+                icon: 'postgresql',
+                featured: true,
+            },
+            {
+                id: 'azure',
+                name: 'Azure',
+                icon: 'azure',
+                featured: true,
+            },
+            {
+                id: 'docker',
+                name: 'Docker',
+                icon: 'docker',
+                featured: true,
+            },
+            {
+                id: 'azure-data-factory',
+                name: 'Azure Data Factory',
+                icon: 'azure',
+            },
+            {
+                id: 'azure-databricks',
+                name: 'Azure Databricks',
+                icon: 'azure',
+            },
+            {
+                id: 'azure-cosmos-db',
+                name: 'Azure Cosmos DB',
+                icon: 'azure',
+            },
+            {
+                id: 'docker-compose',
+                name: 'Docker Compose',
+                icon: 'docker',
+            },
+        ],
+
+        relatedWork: [
+            {
+                kind: 'project',
+                projectSlug: 'cloudboard-arena',
+            },
         ],
     },
     {
         id: 'ai',
-        title: 'AI & LLMs',
+
+        title: 'AI Engineering',
+
+        icon: 'brain',
+
         skills: [
-            { name: 'Large Language Models' },
-            { name: 'Retrieval-Augmented Generation' },
-            { name: 'Prompt Engineering' },
-            { name: 'AI Agents' },
-            { name: 'Tool Calling' },
-            { name: 'Structured Outputs' },
+            {
+                id: 'llms',
+                name: 'LLMs',
+                icon: 'llm',
+                featured: true,
+            },
+            {
+                id: 'rag',
+                name: 'RAG',
+                icon: 'rag',
+                featured: true,
+            },
+            {
+                id: 'ai-agents',
+                name: 'AI Agents',
+                icon: 'agent',
+                featured: true,
+            },
+            {
+                id: 'structured-outputs',
+                name: 'Structured Outputs',
+                icon: 'structured-output',
+                featured: true,
+            },
+            {
+                id: 'prompt-engineering',
+                name: 'Prompt Engineering',
+                icon: 'llm',
+            },
+            {
+                id: 'tool-calling',
+                name: 'Tool Calling',
+                icon: 'agent',
+            },
+        ],
+
+        relatedWork: [
+            {
+                kind: 'project',
+                projectSlug: 'mtg-rules-assistant',
+            },
+            {
+                kind: 'project',
+                projectSlug: 'invariant-guardian',
+            },
         ],
     },
     {
         id: 'engineering',
-        title: 'Software Engineering',
+
+        title: 'Software Quality',
+
+        icon: 'layers',
+
         skills: [
-            { name: 'Git' },
-            { name: 'GitHub' },
-            { name: 'Unit Testing' },
-            { name: 'Integration Testing' },
-            { name: 'End-to-End Testing' },
-            { name: 'System Design' },
+            {
+                id: 'git',
+                name: 'Git',
+                icon: 'git',
+                featured: true,
+            },
+            {
+                id: 'xunit',
+                name: 'xUnit',
+                icon: 'xunit',
+                featured: true,
+            },
+            {
+                id: 'vitest',
+                name: 'Vitest',
+                icon: 'vitest',
+                featured: true,
+            },
+            {
+                id: 'playwright',
+                name: 'Playwright',
+                icon: 'playwright',
+                featured: true,
+            },
+            {
+                id: 'github',
+                name: 'GitHub',
+                icon: 'github',
+            },
+            {
+                id: 'unit-testing',
+                name: 'Unit Testing',
+                icon: 'testing',
+            },
+            {
+                id: 'integration-testing',
+                name: 'Integration Testing',
+                icon: 'testing',
+            },
+            {
+                id: 'end-to-end-testing',
+                name: 'End-to-End Testing',
+                icon: 'testing',
+            },
+            {
+                id: 'system-design',
+                name: 'System Design',
+                icon: 'architecture',
+            },
+        ],
+
+        relatedWork: [
+            {
+                kind: 'project',
+                projectSlug: 'cloudboard-arena',
+            },
+            {
+                kind: 'portfolio',
+            },
         ],
     },
 ];
