@@ -1,10 +1,9 @@
 export const routes = {
-    about: '/',
-    skills: '/skills',
-    experience: '/experience',
+    home: '/',
     projects: '/projects',
     projectDetails: '/projects/:slug',
-    education: '/education',
+    skills: '/skills',
+    about: '/about',
     contact: '/contact',
 } as const;
 

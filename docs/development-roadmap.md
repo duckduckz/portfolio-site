@@ -1,0 +1,46 @@
+# Portfolio Development Roadmap
+
+## Completed foundation
+
+- [x] Phase 1: repository and development environment
+- [x] Phase 2: React, TypeScript and Vite initialization
+- [x] Phase 3: architecture and dependencies
+- [x] Phase 4: global design system
+- [x] Phase 5: strongly typed portfolio content
+
+## V2 design migration
+
+- [ ] Phase 5B: migrate foundation to the updated design
+
+## Application implementation
+
+- [ ] Phase 6: routing, navigation and shared layout
+- [ ] Phase 7: Home page
+- [ ] Phase 8: interactive Projects carousel
+- [ ] Phase 9: resizable Project Details page
+- [ ] Phase 10: Skills page and optional constellations
+- [ ] Phase 11: About page
+- [ ] Phase 12: Contact page and resume download
+
+## Quality and optimization
+
+- [ ] Phase 13: responsive design and accessibility
+- [ ] Phase 14: automated testing and visual verification
+- [ ] Phase 15: SEO and performance optimization
+
+## Production deployment
+
+- [ ] Phase 16: Docker production environment
+- [ ] Phase 17: GitHub Actions continuous integration
+- [ ] Phase 18: OVHcloud VPS and domain deployment
+- [ ] Phase 19: automated deployment and maintenance
+
+## Development workflow
+
+Each phase introduces a focused set of changes.
+
+Source code and tests are committed together when practical.
+
+Quality checks must pass before a phase is considered complete.
+
+The portfolio can be released before all showcased projects are deployed.

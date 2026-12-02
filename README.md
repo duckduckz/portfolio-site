@@ -1,8 +1,36 @@
 # Portfolio Website
 
-A personal software engineering portfolio showcasing professional experience, technical skills, education and independent software projects.
+A personal software engineering portfolio showcasing full-stack
+development, backend systems, AI applications and independent
+software projects.
 
-## Technology Stack
+The website uses a monochrome visual identity with hand-drawn
+developer and cat illustrations.
+
+## Planned features
+
+- five independent navigation pages
+- interactive project carousel
+- dynamic project detail routes
+- synchronized resizable project panels
+- categorized technical skills
+- optional interactive skill constellations
+- personal introduction and interests
+- contact message submission
+- downloadable resume
+- responsive and accessible layouts
+
+## Featured projects
+
+- CloudBoard Arena
+- CraftPattern AI
+- MTG Rules Assistant
+- Invariant Guardian
+
+Project descriptions distinguish existing functionality from planned
+or unconfirmed functionality.
+
+## Technology stack
 
 - React
 - TypeScript
@@ -11,7 +39,6 @@ A personal software engineering portfolio showcasing professional experience, te
 - CSS Modules
 - Lucide React
 - React Icons
-- React Resizable Panels
 - Vitest
 - React Testing Library
 - Playwright
@@ -22,9 +49,9 @@ A personal software engineering portfolio showcasing professional experience, te
 - npm
 - Git
 
-## Local Development
+## Local development
 
-Install the project dependencies:
+Install dependencies:
 
 ```powershell
 npm ci
@@ -38,84 +65,71 @@ npm run dev
 
 Open http://localhost:5173 in your browser.
 
-## Code Quality
+## Quality checks
 
 ```powershell
 npm run format
-npm run lint
-npm run typecheck
+npm run check
 ```
 
-## Unit and Component Tests
+## Unit and component tests
 
 ```powershell
 npm run test
-```
-
-Generate a coverage report:
-
-```powershell
 npm run test:coverage
 ```
 
-## End-to-End Tests
+## Browser tests
 
-Install the required browser binaries:
+Install browser binaries:
 
 ```powershell
 npx playwright install
 ```
 
-Run the browser tests:
+Run the tests:
 
 ```powershell
 npm run test:e2e
 ```
 
-View the test report:
+Open the test report:
 
 ```powershell
 npm run test:e2e:report
 ```
 
-## Production Build
+## Production build
 
 ```powershell
 npm run build
 npm run preview
 ```
 
-## Full Quality Check
+## Project structure
 
-```powershell
-npm run check
-```
+- `src/app`: application configuration and routing
+- `src/components`: shared components
+- `src/features`: page implementations
+- `src/data`: portfolio content
+- `src/types`: TypeScript contracts
+- `src/styles`: design system
+- `src/hooks`: reusable React behavior
+- `src/lib`: shared utilities
+- `src/test`: testing infrastructure
+- `public/assets`: illustrations and branding
+- `scripts`: development utilities
+- `e2e`: browser tests
+- `docs`: technical documentation
 
-## Project Structure
+## Development status
 
-- `src/app` — application configuration and routing
-- `src/components` — shared components
-- `src/features` — portfolio page implementations
-- `src/data` — portfolio content
-- `src/types` — TypeScript data models
-- `src/styles` — global design system
-- `src/hooks` — reusable React hooks
-- `src/lib` — shared utilities
-- `src/test` — test infrastructure
-- `public/assets` — illustrations and branding
-- `e2e` — browser tests
-- `docs` — project documentation
+The frontend foundation, testing infrastructure, monochrome design
+system and strongly typed content models have been established.
 
-## Development Status
+The application is currently migrating to the updated portfolio design.
 
-The portfolio is currently under development.
-
-The frontend foundation, automated testing infrastructure,
-monochrome design system and strongly typed portfolio
-content models have been established.
-
-The next development phase introduces application routing,
-shared navigation, reusable UI components and page layouts.
+The interactive pages and production deployment are planned.
 
 ## Author
 

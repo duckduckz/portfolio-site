@@ -2,21 +2,13 @@
 
 ## Overview
 
-The portfolio uses a minimalist, monochrome and editorial visual identity.
+The portfolio uses a minimalist monochrome editorial design with
+hand-drawn developer and cat illustrations.
 
-The design relies on typography, black-and-white illustrations, generous white space and thin dividing lines rather than decorative cards, gradients or shadows.
+The interface combines modern typography, white space, thin dividing
+lines and carefully positioned sketch artwork.
 
-## Design Principles
-
-- Maintain a consistent white background.
-- Use black as the primary text and interactive color.
-- Use neutral gray for supporting information and dividers.
-- Prefer semantic HTML, CSS Grid and Flexbox.
-- Use CSS Modules for component-specific styles.
-- Avoid unnecessary visual containers and decorations.
-- Keep animations subtle and optional.
-
-## Color Palette
+## Color palette
 
 | Token | Value | Purpose |
 |---|---|---|
@@ -24,133 +16,141 @@ The design relies on typography, black-and-white illustrations, generous white s
 | `--color-text` | `#0a0a0a` | Primary text |
 | `--color-text-secondary` | `#525252` | Supporting text |
 | `--color-text-muted` | `#737373` | Muted information |
-| `--color-border` | `#d4d4d4` | Dividers |
+| `--color-border` | `#d4d4d4` | Decorative dividers |
 | `--color-border-strong` | `#a3a3a3` | Strong borders |
 | `--color-primary` | `#0a0a0a` | Primary controls |
 | `--color-on-primary` | `#ffffff` | Primary control text |
 
-Light decorative borders should not be the only visual indicator of an interactive control.
+The page background must remain pure white.
+
+Interactive controls must have sufficient visual contrast.
 
 ## Typography
 
 The primary font is Inter Variable, self-hosted through Fontsource.
 
-Font weights:
+Headings use solid bold typography.
 
-- Regular: 400
-- Medium: 500
-- Semibold: 600
-- Bold: 700
-- Extra bold: 800
+Outlined hero typography is no longer used.
 
-Desktop maximum font sizes:
-
-| Element | Font Size |
+| Element | Desktop maximum size |
 |---|---:|
 | Hero name | 80px |
-| Hero role | 44px |
+| Hero role | 56px |
 | Page title | 64px |
 | Section title | 40px |
+| Panel title | 30px |
 | Project title | 28px |
 | Body text | 18px |
 | Navigation | 16px |
 | Technology tags | 14px |
 
-Large heading sizes are responsive and defined using CSS clamp.
+Large heading sizes use responsive CSS clamp values.
 
-Visual typography classes are separated from semantic HTML heading levels.
-
-Outlined text uses CSS text stroke with a readable fallback.
+Semantic HTML heading levels remain independent from visual typography.
 
 ## Layout
 
-The maximum page container width is 1440px, including horizontal padding.
+The maximum page width is 1440px.
 
-| Viewport | Horizontal Padding | Header Height |
+| Viewport | Horizontal gutter | Header height |
 |---|---:|---:|
 | Mobile | 20px | 72px |
 | Tablet | 32px | 80px |
 | Desktop | 56px | 88px |
 
-Responsive layout changes occur at 768px and 1024px.
+The footer has a minimum height of 70px.
 
-Individual features may introduce content-driven breakpoints when necessary.
+Page layouts must support normal document scrolling when content exceeds
+the available viewport height.
 
-## Spacing
+## Navigation
 
-The spacing system is based primarily on four-pixel increments.
+The navigation order is:
 
-Shared spacing values are defined in tokens.css.
+1. Home
+2. Projects
+3. Skills
+4. About
+5. Contact
 
-Components should reuse spacing tokens rather than introduce arbitrary values unnecessarily.
+The active destination uses bold text and a black underline.
 
-## Components
+The Resume button uses a black background and white text.
 
-Primary buttons use a black background and white text.
+## Page composition
 
-Secondary buttons use a white background and dark border.
+Home uses a split introduction and illustration layout.
 
-Technology tags use compact outlined pill shapes.
+Projects uses a curved carousel with a larger selected card.
 
-Navigation uses text links with a clear active underline.
+Project details use four synchronized resizable panels.
 
-Project entries use grid layouts and thin separators instead of large decorative cards.
+Skills uses categorized rows and an optional interactive constellation.
 
-Skills and experience use semantic lists and structured rows.
+About uses personal information and a focus and interests section.
+
+Contact uses a message form, social information and an illustration.
 
 ## Illustrations
 
 Illustrations use transparent WebP assets.
 
+Each main page has its own developer illustration.
+
+Project illustrations are stored separately from page illustrations.
+
 Branding and architecture diagrams use SVG.
 
-Illustrations must remain responsive and preserve their intrinsic aspect ratio.
+Images must preserve their intrinsic proportions.
 
-Meaningful images must include appropriate alternative text. Decorative images should use empty alternative text.
+Illustrations must not overlap readable text or interactive controls.
+
+Meaningful images require alternative text.
+
+Decorative images use empty alternative text.
+
+## Components
+
+Primary buttons use a black background and white text.
+
+Secondary buttons use a white background and dark borders.
+
+Technology tags use compact outlined pill shapes.
+
+Project carousel cards use thin dark borders and rounded corners.
+
+Other page sections avoid unnecessary card containers.
+
+## Motion
+
+Animations should support interaction rather than distract from content.
+
+Carousel movement uses CSS transforms.
+
+Skill groups may use subtle floating animations.
+
+Resizable panels respond directly to pointer movement.
+
+Reduced-motion preferences must be respected.
 
 ## Accessibility
 
-- Preserve semantic headings and landmarks.
-- Maintain visible keyboard focus.
-- Respect reduced-motion preferences.
-- Respect browser text scaling.
-- Support high-contrast forced-color environments.
-- Avoid horizontal overflow on small screens.
-- Provide accessible names for interactive controls.
-- Preserve meaningful list and table semantics.
+- preserve semantic headings and landmarks
+- provide visible keyboard focus
+- provide accessible names for icon controls
+- provide keyboard alternatives to pointer interactions
+- maintain sufficient text and control contrast
+- avoid unintended horizontal page overflow
+- keep touch targets comfortably accessible
 
-## Animations
+## Visual restrictions
 
-Animations are optional and limited to short transitions and simple entrance effects.
-
-Resizable panels must respond immediately to pointer and keyboard interaction.
-
-Reduced-motion preferences disable optional animations and transitions.
-
-## Stylesheet Organization
-
-| File | Responsibility |
-|---|---|
-| tokens.css | Shared visual values |
-| reset.css | Browser normalization |
-| typography.css | Heading and text styles |
-| global.css | Document-wide appearance and behavior |
-| utilities.css | Shared layout helpers |
-| animations.css | Optional motion and transitions |
-
-Feature-specific styles are defined using CSS Modules colocated with the corresponding React components.
-
-## Testing
-
-Playwright verifies responsive padding, horizontal overflow, font loading and the monochrome color scheme.
-
-Automated accessibility checks are maintained alongside manual keyboard and responsive testing.
-
-## Development Rules
-
-- Use four-space indentation.
-- Keep code comments short and lowercase.
-- Prefer reusable design tokens.
-- Keep page-specific CSS inside the corresponding feature.
-- Avoid adding unnecessary UI dependencies.
-- Verify formatting, linting, type checking and tests before committing.
+- no yellow or cream page backgrounds
+- no decorative gradients
+- no glassmorphism
+- no neon effects
+- no excessive shadows
+- no unnecessary card containers
+- no colorful technology icons
+- no excessive animation
