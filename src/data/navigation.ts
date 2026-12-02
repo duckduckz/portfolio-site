@@ -4,21 +4,9 @@ import type { NavigationItem } from '@/types/navigation';
 
 export const navigationItems: readonly NavigationItem[] = [
     {
-        id: 'about',
-        label: 'About Me',
-        path: routes.about,
-        end: true,
-    },
-    {
-        id: 'skills',
-        label: 'Skills',
-        path: routes.skills,
-        end: true,
-    },
-    {
-        id: 'experience',
-        label: 'Experience',
-        path: routes.experience,
+        id: 'home',
+        label: 'Home',
+        path: routes.home,
         end: true,
     },
     {
@@ -28,14 +16,20 @@ export const navigationItems: readonly NavigationItem[] = [
         end: false,
     },
     {
-        id: 'education',
-        label: 'Education',
-        path: routes.education,
+        id: 'skills',
+        label: 'Skills',
+        path: routes.skills,
+        end: true,
+    },
+    {
+        id: 'about',
+        label: 'About',
+        path: routes.about,
         end: true,
     },
     {
         id: 'contact',
-        label: 'Contact Me',
+        label: 'Contact',
         path: routes.contact,
         end: true,
     },
