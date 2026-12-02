@@ -9,6 +9,8 @@ export const invariantGuardian: Project = {
 
     name: 'Invariant Guardian',
 
+    tagline: 'Planned AI-assisted verification of system-wide software invariants.',
+
     illustration: assets.projects.invariantGuardian,
 
     illustrationAlt: 'Black-and-white illustration representing multi-agent software verification',

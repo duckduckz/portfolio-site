@@ -31,20 +31,33 @@ describe('Portfolio projects', () => {
 
     it('defines up to four featured technologies from the full stack', () => {
         for (const project of projects) {
-            expect(project.featuredTechnologies.length).toBeGreaterThan(0);
+            expect(
+                project.featuredTechnologies.length,
+                `${project.name} must have at least one featured technology`,
+            ).toBeGreaterThan(0);
 
-            expect(project.featuredTechnologies.length).toBeLessThanOrEqual(4);
+            expect(
+                project.featuredTechnologies.length,
+                `${project.name} must have no more than four featured technologies`,
+            ).toBeLessThanOrEqual(4);
 
             const technologyNames = project.technologies.map((technology) => technology.name);
 
-            expect(new Set(technologyNames).size).toBe(technologyNames.length);
+            expect(
+                new Set(technologyNames).size,
+                `${project.name} contains duplicate technologies`,
+            ).toBe(technologyNames.length);
 
-            expect(new Set(project.featuredTechnologies).size).toBe(
-                project.featuredTechnologies.length,
-            );
+            expect(
+                new Set(project.featuredTechnologies).size,
+                `${project.name} contains duplicate featured technologies`,
+            ).toBe(project.featuredTechnologies.length);
 
             for (const technology of project.featuredTechnologies) {
-                expect(technologyNames).toContain(technology);
+                expect(
+                    technologyNames,
+                    `${project.name}: ${technology} is missing from the full technology stack`,
+                ).toContain(technology);
             }
         }
     });
@@ -108,6 +121,20 @@ describe('Portfolio projects', () => {
             }
         }
     });
+
+    it('defines a concise tagline for every project', () => {
+        for (const project of projects) {
+            expect(project.tagline.trim().length).toBeGreaterThan(0);
+
+            expect(project.tagline.length).toBeLessThanOrEqual(120);
+
+            expect(project.tagline.trim()).toBe(project.tagline);
+        }
+    });
+
+    it('uses CloudBoard Arena as the initial project', () => {
+        expect(projects[0]?.slug).toBe('cloudboard-arena');
+    });
 });
 
 describe('getProjectLinks', () => {
@@ -121,7 +148,7 @@ describe('getProjectLinks', () => {
         expect(getProjectLinks(projectWithoutLinks)).toEqual([]);
     });
 
-    it('returns configured links in the correct order', () => {
+    it('returns the live website before the github link', () => {
         const projectWithLinks: Project = {
             ...cloudboardArena,
             githubUrl: 'https://example.com/source',
@@ -130,13 +157,45 @@ describe('getProjectLinks', () => {
 
         expect(getProjectLinks(projectWithLinks)).toEqual([
             {
+                kind: 'live',
+                label: 'Live Website',
+                href: 'https://example.com/application',
+            },
+            {
                 kind: 'github',
                 label: 'GitHub',
                 href: 'https://example.com/source',
             },
+        ]);
+    });
+
+    it('returns only the github link when no live URL exists', () => {
+        const projectWithGithub: Project = {
+            ...cloudboardArena,
+            githubUrl: 'https://example.com/source',
+            liveUrl: undefined,
+        };
+
+        expect(getProjectLinks(projectWithGithub)).toEqual([
+            {
+                kind: 'github',
+                label: 'GitHub',
+                href: 'https://example.com/source',
+            },
+        ]);
+    });
+
+    it('returns only the live link when no github URL exists', () => {
+        const projectWithLiveUrl: Project = {
+            ...cloudboardArena,
+            githubUrl: undefined,
+            liveUrl: 'https://example.com/application',
+        };
+
+        expect(getProjectLinks(projectWithLiveUrl)).toEqual([
             {
                 kind: 'live',
-                label: 'Live Site',
+                label: 'Live Website',
                 href: 'https://example.com/application',
             },
         ]);

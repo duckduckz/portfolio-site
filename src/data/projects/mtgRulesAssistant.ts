@@ -9,13 +9,15 @@ export const mtgRulesAssistant: Project = {
 
     name: 'MTG Rules Assistant',
 
+    tagline: 'Retrieval-augmented assistance for Magic: The Gathering rules.',
+
     illustration: assets.projects.mtgRulesAssistant,
 
     illustrationAlt: 'Black-and-white illustration representing a trading-card rules assistant',
 
     status: 'unconfirmed',
 
-    featuredTechnologies: ['Python', 'FastAPI', 'Qdrant', 'RAG'],
+    featuredTechnologies: ['Python', 'RAG', 'LLMs'],
 
     technologies: [
         {

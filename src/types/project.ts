@@ -63,6 +63,8 @@ export interface Project {
 
     readonly name: string;
 
+    readonly tagline: string;
+
     readonly illustration: string;
 
     readonly illustrationAlt: string;

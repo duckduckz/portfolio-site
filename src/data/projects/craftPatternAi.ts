@@ -9,6 +9,8 @@ export const craftPatternAi: Project = {
 
     name: 'CraftPattern AI',
 
+    tagline: 'AI-assisted craft pattern creation and adaptation.',
+
     illustration: assets.projects.craftPatternAi,
 
     illustrationAlt: 'Black-and-white illustration representing AI-assisted craft patterns',
