@@ -3,10 +3,14 @@ import { expect, test } from '@playwright/test';
 const imagePaths = [
     '/assets/branding/logo.svg',
     '/assets/branding/favicon.svg',
+
     '/assets/illustrations/hero-developer.webp',
-    '/assets/illustrations/experience-developer.webp',
-    '/assets/illustrations/education.webp',
+    '/assets/illustrations/projects-developer.webp',
+    '/assets/illustrations/skills-developer.webp',
+    '/assets/illustrations/about-developer.webp',
     '/assets/illustrations/contact-developer.webp',
+    '/assets/illustrations/project-detail-developer.webp',
+
     '/assets/projects/cloudboard-arena.webp',
     '/assets/projects/craftpattern-ai.webp',
     '/assets/projects/mtg-rules-assistant.webp',
