@@ -28,7 +28,7 @@
     padding-top: 0;
 }
 
-.section:focus:not(:focus-visible) {
+.section:focus {
     outline: none;
 }
 
