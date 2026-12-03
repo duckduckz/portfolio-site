@@ -11,18 +11,6 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 
 import { NotFoundPage } from '@/features/errors/NotFoundPage';
 
-export function ProjectsPlaceholder() {
-    return (
-        <section className="section-spacing">
-            <PageHeading
-                sectionLabel="02 / PROJECTS"
-                title="My Projects."
-                description="A collection of projects that explore full-stack development, AI applications and system design."
-            />
-        </section>
-    );
-}
-
 export function SkillsPlaceholder() {
     return (
         <section className="section-spacing">

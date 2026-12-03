@@ -1,0 +1,51 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding-top: var(--space-4);
+}
+
+.artwork {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: auto;
+
+    min-width: 0;
+
+    pointer-events: none;
+}
+
+.developerIllustration {
+    display: block;
+
+    width: min(80%, 24rem);
+    height: auto;
+
+    object-fit: contain;
+}
+
+@media (min-width: 768px) {
+    .page {
+        gap: var(--space-6);
+    }
+
+    .developerIllustration {
+        width: min(55%, 30rem);
+    }
+}
+
+@media (min-width: 1024px) {
+    .page {
+        gap: var(--space-4);
+    }
+
+    .developerIllustration {
+        width: min(45%, 34rem);
+    }
+}

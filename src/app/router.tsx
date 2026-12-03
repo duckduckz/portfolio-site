@@ -8,11 +8,12 @@ import { HomePage } from '@/features/home/pages/HomePage';
 
 import { NotFoundPage } from '@/features/errors/NotFoundPage';
 
+import { ProjectsPage } from '@/features/projects/pages/ProjectsPage';
+
 import {
     AboutPlaceholder,
     ContactPlaceholder,
     ProjectDetailsPlaceholder,
-    ProjectsPlaceholder,
     SkillsPlaceholder,
 } from '@/features/PlaceholderPages';
 
@@ -22,7 +23,7 @@ export function AppRoutes() {
             <Route element={<RootLayout />}>
                 <Route index element={<HomePage />} />
 
-                <Route path={routes.projects} element={<ProjectsPlaceholder />} />
+                <Route path={routes.projects} element={<ProjectsPage />} />
 
                 <Route path={routes.projectDetails} element={<ProjectDetailsPlaceholder />} />
 

@@ -1,0 +1,337 @@
+.carousel {
+    container-type: inline-size;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+
+    width: 100%;
+    min-width: 0;
+}
+
+.viewport {
+    position: relative;
+
+    min-width: 0;
+
+    isolation: isolate;
+}
+
+/* define the desktop orbit */
+.stage {
+    --center: 50%;
+    --step: 19%;
+    --card-width: clamp(12rem, 26cqi, 21rem);
+    --card-height: clamp(17rem, 28cqi, 23rem);
+    --drag-offset: 0px;
+
+    position: relative;
+
+    height: clamp(21rem, 35cqi, 29rem);
+
+    overflow: hidden;
+
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+}
+
+/* balance the four-project arrangement */
+.carousel[data-count='4'] .stage {
+    --center: 58%;
+    --step: 21%;
+}
+
+.stage[data-dragging='true'] {
+    cursor: grabbing;
+}
+
+/* draw the elliptical track */
+.orbit {
+    position: absolute;
+    top: 10%;
+    right: 3%;
+    bottom: 10%;
+    left: 3%;
+
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+/* position cards using the circular layout */
+.carouselItem {
+    position: absolute;
+
+    top: calc(50% + var(--offset-y));
+
+    left: calc(var(--center) + var(--offset) * var(--step) + var(--drag-offset));
+
+    z-index: var(--item-z-index);
+
+    width: var(--card-width);
+    height: var(--card-height);
+
+    transform: translate(-50%, -50%) rotate(var(--rotation)) scale(var(--scale));
+
+    transition:
+        left 320ms var(--ease-standard),
+        top 320ms var(--ease-standard),
+        transform 320ms var(--ease-standard);
+}
+
+.carouselItem[data-jump='true'],
+.stage[data-dragging='true'] .carouselItem {
+    transition: none;
+}
+
+/* project card */
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+
+    width: 100%;
+    height: 100%;
+
+    padding: var(--space-4);
+
+    border: var(--border-strong);
+    border-radius: var(--radius-project-card);
+
+    color: var(--color-text);
+    background-color: var(--color-background);
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.card:hover {
+    border-color: var(--color-text);
+}
+
+.activeCard {
+    border-width: var(--border-width-emphasis);
+}
+
+.cardArtwork {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+
+    min-width: 0;
+    min-height: 0;
+
+    pointer-events: none;
+}
+
+.projectImage {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.cardContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+
+    flex-shrink: 0;
+
+    min-width: 0;
+}
+
+.projectName {
+    font-size: clamp(1.05rem, 2cqi, 1.75rem);
+    font-weight: var(--font-weight-extrabold);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
+
+    overflow-wrap: anywhere;
+}
+
+.featuredTechnologies {
+    max-width: 100%;
+
+    font-size: clamp(0.75rem, 1.15cqi, 0.95rem);
+    line-height: var(--line-height-compact);
+
+    overflow-wrap: anywhere;
+}
+
+.projectStatus {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-compact);
+}
+
+.exploreLabel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+
+    margin-top: var(--space-1);
+
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.exploreLabel svg {
+    flex-shrink: 0;
+}
+
+/* carousel arrows */
+.arrow {
+    position: absolute;
+    top: 50%;
+
+    z-index: 40;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: clamp(2.75rem, 4.5cqi, 3.5rem);
+    height: clamp(2.75rem, 4.5cqi, 3.5rem);
+
+    padding: 0;
+
+    border: var(--border-strong);
+    border-radius: var(--radius-pill);
+
+    color: var(--color-text);
+    background-color: var(--color-background);
+
+    transform: translateY(-50%);
+}
+
+.arrow:hover:not(:disabled) {
+    color: var(--color-on-primary);
+    background-color: var(--color-primary);
+}
+
+.arrow:disabled {
+    opacity: 0.45;
+}
+
+.previous {
+    left: 0;
+}
+
+.next {
+    right: 0;
+}
+
+/* pagination controls */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.paginationButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--control-height);
+    height: var(--control-height);
+
+    padding: 0;
+
+    border: 0;
+    border-radius: var(--radius-pill);
+
+    background-color: transparent;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+
+    border: var(--border-strong);
+    border-radius: var(--radius-pill);
+
+    background-color: var(--color-background);
+}
+
+.paginationButton[aria-pressed='true'] .dot {
+    background-color: var(--color-primary);
+}
+
+.interactionHint {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-small);
+    text-align: center;
+}
+
+/* show three cards on narrower containers */
+@container (max-width: 799px) {
+    .stage,
+    .carousel[data-count='4'] .stage {
+        --center: 50%;
+        --step: 30%;
+        --card-width: min(35cqi, 19rem);
+        --card-height: 19rem;
+
+        height: 23rem;
+    }
+
+    .carouselItem[data-distance='2'] {
+        display: none;
+    }
+}
+
+/* show one main card with adjacent previews */
+@container (max-width: 599px) {
+    .stage,
+    .carousel[data-count='4'] .stage {
+        --center: 50%;
+        --step: 70%;
+        --card-width: min(76cqi, 19rem);
+        --card-height: 17.5rem;
+
+        height: 21rem;
+    }
+
+    .card {
+        gap: var(--space-2);
+
+        padding: var(--space-3);
+    }
+
+    .projectName {
+        font-size: clamp(1.05rem, 5cqi, 1.5rem);
+    }
+
+    .featuredTechnologies {
+        font-size: 0.75rem;
+    }
+
+    .orbit {
+        right: 0;
+        left: 0;
+    }
+}
+
+/* disable animated positioning when requested */
+@media (prefers-reduced-motion: reduce) {
+    .carouselItem {
+        transition: none;
+    }
+}
