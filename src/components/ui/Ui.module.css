@@ -63,10 +63,15 @@
     opacity: 0.6;
 }
 
+/* shared page heading */
 .pageHeading {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
     gap: var(--space-6);
+
+    width: 100%;
+    min-width: 0;
 
     padding-block: var(--space-6);
 }
@@ -74,27 +79,61 @@
 .headingContent {
     display: flex;
     flex-direction: column;
-    flex: 1;
     gap: var(--space-4);
 
+    width: 100%;
     min-width: 0;
+}
+
+.sectionLabel {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
 }
 
 .headingRow {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-4);
+
+    min-width: 0;
+}
+
+.headingTitle {
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-wrap: break-word;
 }
 
 .headingDescription {
-    max-width: 36rem;
+    min-width: 0;
+    max-width: 30rem;
 
     color: var(--color-text-secondary);
+
     font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
 }
 
 .headingDecoration {
     display: none;
+
+    min-width: 0;
+    max-width: 100%;
+
+    pointer-events: none;
+}
+
+.headingDecoration img {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
 }
 
 .techTag {
@@ -155,32 +194,44 @@
     list-style: none;
 }
 
+/* desktop heading and decoration */
 @media (min-width: 1024px) {
-    .pageHeading {
-        flex-direction: row;
-        align-items: center;
-    }
+    .pageHeading.withDecoration {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, clamp(10rem, 19vw, 19rem));
 
-    .headingRow {
-        flex-direction: row;
-        align-items: center;
-        gap: var(--space-6);
-    }
-
-    .headingRow h1 {
-        flex-shrink: 0;
-        max-width: 55%;
-    }
-
-    .headingDescription {
-        padding-left: var(--space-6);
-
-        border-left: var(--border-strong);
+        column-gap: var(--space-8);
     }
 
     .headingDecoration {
         display: block;
 
-        width: clamp(8rem, 18vw, 20rem);
+        width: 100%;
+
+        align-self: end;
+    }
+}
+
+/* horizontal heading composition on wide screens */
+@media (min-width: 1280px) {
+    .headingRow {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+
+        gap: var(--space-6);
+    }
+
+    .headingTitle {
+        flex: 0 1 auto;
+    }
+
+    .headingDescription {
+        flex: 1 1 13rem;
+
+        padding-left: var(--space-5);
+
+        border-left: var(--border-strong);
     }
 }

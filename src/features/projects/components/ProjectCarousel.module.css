@@ -21,9 +21,9 @@
 /* define the desktop orbit */
 .stage {
     --center: 50%;
-    --step: 19%;
-    --card-width: clamp(12rem, 26cqi, 21rem);
-    --card-height: clamp(17rem, 28cqi, 23rem);
+    --step: 21%;
+    --card-width: clamp(11rem, 21cqi, 19rem);
+    --card-height: clamp(17rem, 26cqi, 22rem);
     --drag-offset: 0px;
 
     position: relative;
@@ -40,7 +40,7 @@
 /* balance the four-project arrangement */
 .carousel[data-count='4'] .stage {
     --center: 58%;
-    --step: 21%;
+    --step: 20%;
 }
 
 .stage[data-dragging='true'] {
