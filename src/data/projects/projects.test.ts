@@ -50,25 +50,17 @@ describe('Portfolio projects', () => {
 
         expect(historyAssistant.liveUrl).toBeUndefined();
 
-        expect(
-            getProjectLinks(historyAssistant),
-        ).toEqual([]);
+        expect(getProjectLinks(historyAssistant)).toEqual([]);
     });
 
     it('defines the HistoryAssistant architecture illustration', () => {
-        expect(
-            historyAssistant.architecture.image?.src,
-        ).toBe(
+        expect(historyAssistant.architecture.image?.src).toBe(
             assets.projectDiagrams.historyAssistant,
         );
 
-        expect(
-            historyAssistant.architecture.image?.alt.trim().length,
-        ).toBeGreaterThan(0);
+        expect(historyAssistant.architecture.image?.alt.trim().length).toBeGreaterThan(0);
 
-        expect(
-            historyAssistant.architecture.status,
-        ).toBe('design');
+        expect(historyAssistant.architecture.status).toBe('design');
     });
 
     it('defines up to four featured technologies from the full stack', () => {
@@ -212,9 +204,7 @@ describe('getProjectLinks', () => {
     });
 
     it('returns no external links for internship projects', () => {
-        expect(
-            getProjectLinks(historyAssistant),
-        ).toEqual([]);
+        expect(getProjectLinks(historyAssistant)).toEqual([]);
     });
 
     it('prevents internship project links from being rendered accidentally', () => {
@@ -226,9 +216,7 @@ describe('getProjectLinks', () => {
             liveUrl: 'https://example.com/application',
         };
 
-        expect(
-            getProjectLinks(internshipProject),
-        ).toEqual([]);
+        expect(getProjectLinks(internshipProject)).toEqual([]);
     });
 
     it('returns only the github link when no live URL exists', () => {

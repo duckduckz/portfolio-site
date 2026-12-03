@@ -112,25 +112,18 @@ describe('SystemArchitecture', () => {
     });
 
     it('renders the HistoryAssistant conceptual architecture', () => {
-        render(
-            <SystemArchitecture project={historyAssistant} />,
-        );
+        render(<SystemArchitecture project={historyAssistant} />);
 
         const diagram = screen.getByRole('img', {
             name: /Conceptual analytics architecture/i,
         });
 
-        expect(diagram).toHaveAttribute(
-            'src',
-            historyAssistant.architecture.image?.src,
+        expect(diagram).toHaveAttribute('src', historyAssistant.architecture.image?.src);
+
+        expect(screen.getByText('Conceptual architecture')).toBeInTheDocument();
+
+        expect(screen.getByText('Architecture notes').closest('details')).not.toHaveAttribute(
+            'open',
         );
-
-        expect(
-            screen.getByText('Conceptual architecture'),
-        ).toBeInTheDocument();
-
-        expect(
-            screen.getByText('Architecture notes').closest('details'),
-        ).not.toHaveAttribute('open');
     });
 });

@@ -8,6 +8,10 @@ import { profile } from '@/data/profile';
 
 import { renderWithRouter } from '@/test/renderWithRouter';
 
+import { getProjectPath } from '@/app/routes';
+
+import { projects } from '@/data/projects';
+
 describe('App', () => {
     it('renders the shared application layout', () => {
         renderWithRouter(<App />);
@@ -56,7 +60,7 @@ describe('App', () => {
         renderWithRouter(<App />);
 
         for (const heading of [
-            'My Projects.',
+            'My Projects',
             'What I Work With.',
             'A little about me.',
             'Contact Me.',
@@ -105,18 +109,13 @@ describe('App', () => {
         },
     );
 
-    it.each([
-        ['/projects/cloudboard-arena', 'CloudBoard Arena'],
-        ['/projects/craftpattern-ai', 'CraftPattern AI'],
-        ['/projects/mtg-rules-assistant', 'MTG Rules Assistant'],
-        ['/projects/invariant-guardian', 'Invariant Guardian'],
-    ])('renders the independent project detail route %s', (path, heading) => {
-        renderWithRouter(<App />, [path]);
+    it.each(projects)('renders the independent project detail route for $name', (project) => {
+        renderWithRouter(<App />, [getProjectPath(project.slug)]);
 
         expect(
             screen.getByRole('heading', {
                 level: 1,
-                name: heading,
+                name: project.name,
             }),
         ).toBeInTheDocument();
 
@@ -146,42 +145,4 @@ describe('App', () => {
             ).toHaveAttribute('href', '/');
         },
     );
-
-    it.each([
-        [
-            '/projects/cloudboard-arena',
-            'CloudBoard Arena',
-        ],
-        [
-            '/projects/history-assistant',
-            'HistoryAssistant',
-        ],
-        [
-            '/projects/craftpattern-ai',
-            'CraftPattern AI',
-        ],
-        [
-            '/projects/mtg-rules-assistant',
-            'MTG Rules Assistant',
-        ],
-        [
-            '/projects/invariant-guardian',
-            'Invariant Guardian',
-        ],
-    ])('renders the independent project detail route %s', (path, heading) => {
-        renderWithRouter(<App />, [path]);
-
-        expect(
-            screen.getByRole('heading', {
-                level: 1,
-                name: heading,
-            }),
-        ).toBeInTheDocument();
-
-        expect(
-            screen.queryByRole('region', {
-                name: 'Home',
-            }),
-        ).not.toBeInTheDocument();
-    });
 });

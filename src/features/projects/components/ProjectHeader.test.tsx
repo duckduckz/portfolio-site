@@ -49,9 +49,7 @@ describe('ProjectHeader', () => {
     });
 
     it('renders the company and internship period', () => {
-        renderWithRouter(
-            <ProjectHeader project={historyAssistant} />,
-        );
+        renderWithRouter(<ProjectHeader project={historyAssistant} />);
 
         expect(
             screen.getByRole('heading', {
@@ -60,15 +58,9 @@ describe('ProjectHeader', () => {
             }),
         ).toBeInTheDocument();
 
-        expect(
-            screen.getByText(
-                'Televic Healthcare · Internship',
-            ),
-        ).toBeInTheDocument();
+        expect(screen.getByText('Televic Healthcare · Internship')).toBeInTheDocument();
 
-        expect(
-            screen.getByText('February – June 2026'),
-        ).toBeInTheDocument();
+        expect(screen.getByText('February – June 2026')).toBeInTheDocument();
 
         expect(
             screen.getByText('Prototype', {
@@ -78,14 +70,10 @@ describe('ProjectHeader', () => {
     });
 
     it('explains why company project links are unavailable', () => {
-        renderWithRouter(
-            <ProjectHeader project={historyAssistant} />,
-        );
+        renderWithRouter(<ProjectHeader project={historyAssistant} />);
 
         expect(
-            screen.getByText(
-                /source code and live demonstration are not publicly shared/i,
-            ),
+            screen.getByText(/source code and live demonstration are not publicly shared/i),
         ).toBeInTheDocument();
 
         expect(
@@ -108,21 +96,11 @@ describe('ProjectHeader', () => {
     });
 
     it('does not display internship information for personal projects', () => {
-        renderWithRouter(
-            <ProjectHeader project={cloudboardArena} />,
-        );
+        renderWithRouter(<ProjectHeader project={cloudboardArena} />);
 
-        expect(
-            screen.queryByText(
-                'Televic Healthcare · Internship',
-            ),
-        ).not.toBeInTheDocument();
+        expect(screen.queryByText('Televic Healthcare · Internship')).not.toBeInTheDocument();
 
-        expect(
-            screen.queryByText(
-                /company project/i,
-            ),
-        ).not.toBeInTheDocument();
+        expect(screen.queryByText(/company project/i)).not.toBeInTheDocument();
     });
 
     it('renders dedicated header artwork when configured', () => {

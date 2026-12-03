@@ -127,17 +127,9 @@ describe('ProjectDetailsPage', () => {
             name: 'Overview',
         });
 
-        expect(
-            within(overview).getByText(
-                historyAssistant.overview,
-            ),
-        ).toBeInTheDocument();
+        expect(within(overview).getByText(historyAssistant.overview)).toBeInTheDocument();
 
-        expect(
-            screen.getByText(
-                'Televic Healthcare · Internship',
-            ),
-        ).toBeInTheDocument();
+        expect(screen.getByText('Televic Healthcare · Internship')).toBeInTheDocument();
     });
 
     it('renders the complete internship technology stack', () => {
@@ -149,12 +141,9 @@ describe('ProjectDetailsPage', () => {
 
         for (const technology of historyAssistant.technologies) {
             expect(
-                within(techStack).getByText(
-                    technology.name,
-                    {
-                        exact: true,
-                    },
-                ),
+                within(techStack).getByText(technology.name, {
+                    exact: true,
+                }),
             ).toBeInTheDocument();
         }
     });
@@ -166,9 +155,7 @@ describe('ProjectDetailsPage', () => {
             name: 'Engineering Focus',
         });
 
-        expect(
-            within(focus).getAllByRole('listitem'),
-        ).toHaveLength(
+        expect(within(focus).getAllByRole('listitem')).toHaveLength(
             historyAssistant.engineeringFocus.length,
         );
 
@@ -201,10 +188,7 @@ describe('ProjectDetailsPage', () => {
             screen.getByRole('link', {
                 name: 'All Projects',
             }),
-        ).toHaveAttribute(
-            'href',
-            sectionPaths.projects,
-        );
+        ).toHaveAttribute('href', sectionPaths.projects);
     });
 
     it('provides a link back to the projects section', () => {
