@@ -56,6 +56,10 @@ export const skillCategories: readonly SkillCategory[] = [
                 kind: 'project',
                 projectSlug: 'cloudboard-arena',
             },
+            {
+                kind: 'project',
+                projectSlug: 'history-assistant',
+            },
         ],
     },
     {
@@ -163,6 +167,11 @@ export const skillCategories: readonly SkillCategory[] = [
                 id: 'docker-compose',
                 name: 'Docker Compose',
                 icon: 'docker',
+            },
+            {
+                id: 'elasticsearch',
+                name: 'Elasticsearch',
+                icon: 'sql',
             },
         ],
 
@@ -284,6 +293,11 @@ export const skillCategories: readonly SkillCategory[] = [
                 id: 'system-design',
                 name: 'System Design',
                 icon: 'architecture',
+            },
+            {
+                id: 'azure-devops',
+                name: 'Azure DevOps',
+                icon: 'azure',
             },
         ],
 
