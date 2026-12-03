@@ -6,8 +6,6 @@ import { getProjectPath } from '@/app/routes';
 
 import type { Project } from '@/types/project';
 
-import { projectStatusLabels } from '../utils/projectStatus';
-
 import styles from './ProjectCarousel.module.css';
 
 interface ProjectCardProps {
@@ -19,8 +17,6 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, isActive, onSelect }: ProjectCardProps) {
-    const showStatus = project.status === 'planned' || project.status === 'unconfirmed';
-
     const content = (
         <>
             <div className={styles.cardArtwork}>
@@ -40,16 +36,10 @@ export function ProjectCard({ project, isActive, onSelect }: ProjectCardProps) {
                 </span>
 
                 {project.internship && (
-                    <span className={styles.projectStatus}>
+                    <span className={styles.internshipContext}>
                         {project.internship.organization}
                         {' · '}
                         Internship
-                    </span>
-                )}
-
-                {showStatus && (
-                    <span className={styles.projectStatus}>
-                        {projectStatusLabels[project.status]}
                     </span>
                 )}
 

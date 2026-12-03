@@ -6,8 +6,6 @@ import type { RelatedWork } from '@/types/skill';
 
 import { findProjectBySlug } from '@/features/projects/utils/findProjectBySlug';
 
-import { projectStatusLabels } from '@/features/projects/utils/projectStatus';
-
 import styles from '../pages/SkillsPage.module.css';
 
 interface RelatedProjectsProps {
@@ -20,8 +18,6 @@ interface RelatedProjectLink {
     readonly label: string;
 
     readonly href: string;
-
-    readonly status?: string;
 }
 
 export function RelatedProjects({ relatedWork }: RelatedProjectsProps) {
@@ -44,16 +40,12 @@ export function RelatedProjects({ relatedWork }: RelatedProjectsProps) {
             continue;
         }
 
-        const showStatus = project.status === 'planned' || project.status === 'unconfirmed';
-
         links.push({
             id: project.id,
 
             label: project.name,
 
             href: getProjectPath(project.slug),
-
-            status: showStatus ? projectStatusLabels[project.status] : undefined,
         });
     }
 
@@ -69,12 +61,6 @@ export function RelatedProjects({ relatedWork }: RelatedProjectsProps) {
                 {links.map((link) => (
                     <li key={link.id} className={styles.relatedItem}>
                         <Link to={link.href}>{link.label}</Link>
-
-                        {link.status && (
-                            <span className={styles.relatedStatus}>
-                                ({link.status.toLowerCase()})
-                            </span>
-                        )}
                     </li>
                 ))}
             </ul>

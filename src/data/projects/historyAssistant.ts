@@ -22,7 +22,7 @@ export const historyAssistant: Project = {
         period: 'February – June 2026',
     },
 
-    status: 'prototype',
+    status: 'completed',
 
     featuredTechnologies: ['Python', 'LLMs', 'Elasticsearch', 'React'],
 

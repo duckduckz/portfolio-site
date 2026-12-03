@@ -41,11 +41,28 @@ describe('ProjectCard', () => {
         expect(screen.queryByRole('link')).not.toBeInTheDocument();
     });
 
-    it('identifies planned projects', () => {
+    it('does not display project status labels', () => {
         renderWithRouter(
-            <ProjectCard project={invariantGuardian} isActive={false} onSelect={vi.fn()} />,
+            <ProjectCard
+                project={{
+                    ...invariantGuardian,
+                    status: 'planned',
+                }}
+                isActive={false}
+                onSelect={vi.fn()}
+            />,
         );
 
-        expect(screen.getByText('Planned')).toBeInTheDocument();
+        expect(
+            screen.getByRole('button', {
+                name: 'Select Invariant Guardian',
+            }),
+        ).toBeInTheDocument();
+
+        expect(
+            screen.queryByText('Planned', {
+                exact: true,
+            }),
+        ).not.toBeInTheDocument();
     });
 });

@@ -2,8 +2,6 @@ import { ChevronDown } from 'lucide-react';
 
 import type { Project } from '@/types/project';
 
-import { technicalStatusLabels } from '../utils/projectStatus';
-
 import styles from '../pages/ProjectDetailsPage.module.css';
 
 interface ImplementationDetailsProps {
@@ -18,12 +16,6 @@ export function ImplementationDetails({ project }: ImplementationDetailsProps) {
                     <summary className={styles.implementationSummary}>
                         <span className={styles.implementationHeading}>
                             <span className={styles.implementationTitle}>{section.title}</span>
-
-                            {section.status !== 'reported' && (
-                                <span className={styles.implementationStatus}>
-                                    {technicalStatusLabels[section.status]}
-                                </span>
-                            )}
                         </span>
 
                         <ChevronDown

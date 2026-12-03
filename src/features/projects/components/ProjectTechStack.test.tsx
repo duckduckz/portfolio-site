@@ -66,8 +66,22 @@ describe('ProjectTechStack', () => {
         expect(within(backend).getByText('SignalR')).toBeInTheDocument();
     });
 
-    it('identifies planned technologies', () => {
-        render(<ProjectTechStack project={cloudboardArena} />);
+    it('renders technologies without status labels', () => {
+        render(
+            <ProjectTechStack
+                project={{
+                    ...cloudboardArena,
+                    technologies: cloudboardArena.technologies.map((technology) =>
+                        technology.name === 'GitHub Actions'
+                            ? {
+                                  ...technology,
+                                  status: 'planned' as const,
+                              }
+                            : technology,
+                    ),
+                }}
+            />,
+        );
 
         const devOps = screen.getByRole('list', {
             name: 'DevOps technologies',
@@ -79,7 +93,7 @@ describe('ProjectTechStack', () => {
 
         expect(technologyItem).not.toBeNull();
 
-        expect(technologyItem).toHaveTextContent('Planned');
+        expect(technologyItem).not.toHaveTextContent('Planned');
     });
 
     it('does not render empty categories', () => {

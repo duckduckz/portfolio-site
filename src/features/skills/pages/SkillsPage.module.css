@@ -159,12 +159,6 @@
     color: var(--color-text-secondary);
 }
 
-.relatedStatus {
-    color: var(--color-text-muted);
-
-    font-size: var(--font-size-caption);
-}
-
 /* skills illustration */
 .artwork {
     display: flex;

@@ -42,7 +42,7 @@ describe('Portfolio projects', () => {
             period: 'February – June 2026',
         });
 
-        expect(historyAssistant.status).toBe('prototype');
+        expect(historyAssistant.status).toBe('completed');
     });
 
     it('does not expose company project URLs', () => {

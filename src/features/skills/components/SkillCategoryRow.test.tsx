@@ -76,14 +76,23 @@ describe('SkillCategoryRow', () => {
         ).toHaveAttribute('href', '/projects/history-assistant');
     });
 
-    it('identifies planned related projects', () => {
+    it('renders related project names without status labels', () => {
         renderCategory(ai);
 
-        const project = screen.getByRole('link', {
-            name: 'Invariant Guardian',
-        });
+        for (const name of [
+            'HistoryAssistant',
+            'MTG Rules Assistant',
+            'CraftPattern AI',
+            'Invariant Guardian',
+        ]) {
+            const project = screen.getByRole('link', {
+                name,
+            });
 
-        expect(project.closest('li')).toHaveTextContent('(planned)');
+            expect(project.closest('li')?.textContent).toBe(name);
+        }
+
+        expect(screen.queryByText(/\((planned|unconfirmed)\)/i)).not.toBeInTheDocument();
     });
 
     it('ignores related projects that do not exist', () => {

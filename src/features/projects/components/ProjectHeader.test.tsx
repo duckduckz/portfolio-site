@@ -32,10 +32,32 @@ describe('ProjectHeader', () => {
         expect(screen.getByText(cloudboardArena.tagline)).toBeInTheDocument();
     });
 
-    it('renders the project development status', () => {
-        renderWithRouter(<ProjectHeader project={cloudboardArena} />);
+    it.each([
+        ['planned', 'Planned'],
+        ['in-development', 'In development'],
+        ['prototype', 'Prototype'],
+        ['completed', 'Completed'],
+        ['unconfirmed', 'Unconfirmed'],
+    ] as const)('does not display the %s project status', (status, label) => {
+        const project: Project = {
+            ...cloudboardArena,
+            status,
+        };
 
-        expect(screen.getByText('In development')).toBeInTheDocument();
+        renderWithRouter(<ProjectHeader project={project} />);
+
+        expect(
+            screen.getByRole('heading', {
+                level: 1,
+                name: project.name,
+            }),
+        ).toBeInTheDocument();
+
+        expect(
+            screen.queryByText(label, {
+                exact: true,
+            }),
+        ).not.toBeInTheDocument();
     });
 
     it('links back to the continuous projects section', () => {
@@ -63,10 +85,10 @@ describe('ProjectHeader', () => {
         expect(screen.getByText('February – June 2026')).toBeInTheDocument();
 
         expect(
-            screen.getByText('Prototype', {
+            screen.queryByText('Prototype', {
                 exact: true,
             }),
-        ).toBeInTheDocument();
+        ).not.toBeInTheDocument();
     });
 
     it('explains why company project links are unavailable', () => {

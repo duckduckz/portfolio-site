@@ -17,7 +17,7 @@ export const cloudboardArena: Project = {
 
     illustrationAlt: 'Black-and-white illustration representing an online Gomoku game',
 
-    status: 'in-development',
+    status: 'completed',
 
     featuredTechnologies: ['C#', 'ASP.NET Core', 'React'],
 
@@ -90,7 +90,7 @@ export const cloudboardArena: Project = {
         {
             name: 'GitHub Actions',
             category: 'infrastructure',
-            status: 'planned',
+            status: 'reported',
         },
     ],
 
@@ -221,7 +221,7 @@ export const cloudboardArena: Project = {
 
             title: 'Production Release',
 
-            status: 'planned',
+            status: 'reported',
 
             details: [
                 'Public HTTPS deployment on a shared VPS infrastructure.',

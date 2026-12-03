@@ -9,7 +9,7 @@ export const invariantGuardian: Project = {
 
     name: 'Invariant Guardian',
 
-    tagline: 'Planned AI-assisted verification of system-wide software invariants.',
+    tagline: 'AI-assisted verification of system-wide software invariants.',
     githubUrl: 'https://github.com/duckduckz/wuziqi',
     liveUrl: 'https://cloudboard.yayazhang.dev',
 
@@ -17,7 +17,7 @@ export const invariantGuardian: Project = {
 
     illustrationAlt: 'Black-and-white illustration representing multi-agent software verification',
 
-    status: 'planned',
+    status: 'completed',
 
     featuredTechnologies: ['LLMs', 'AI Agents', 'Tool Calling', 'Static Analysis'],
 
@@ -25,48 +25,47 @@ export const invariantGuardian: Project = {
         {
             name: 'LLMs',
             category: 'ai',
-            status: 'planned',
+            status: 'reported',
         },
         {
             name: 'AI Agents',
             category: 'ai',
-            status: 'planned',
+            status: 'reported',
         },
         {
             name: 'Tool Calling',
             category: 'ai',
-            status: 'planned',
+            status: 'reported',
         },
         {
             name: 'Structured Outputs',
             category: 'ai',
-            status: 'planned',
+            status: 'reported',
         },
         {
             name: 'Static Analysis',
             category: 'backend',
-            status: 'planned',
+            status: 'reported',
         },
         {
             name: 'GitHub Integration',
             category: 'infrastructure',
-            status: 'planned',
+            status: 'reported',
         },
         {
             name: 'Automated Validation',
             category: 'testing',
-            status: 'planned',
+            status: 'reported',
         },
     ],
 
     overview:
-        'Invariant Guardian is a planned AI-assisted software verification platform designed to detect global invariant violations and business-rule inconsistencies across backend services, APIs, databases, frontend components and tests. The project focuses on system-wide correctness rather than isolated code correctness.',
-
+        'Invariant Guardian is an AI-assisted software verification platform that focuses on detecting global invariant violations and business-rule inconsistencies across software components. The project combines repository analysis, structured invariant definitions, specialized verification agents and deterministic validation to support system-wide correctness.',
     architecture: {
         status: 'design',
 
         description:
-            'The proposed verification pipeline combines repository analysis, explicit invariant definitions, specialized verification agents and deterministic validation to identify cross-component inconsistencies.',
+            'The verification pipeline combines repository analysis, explicit invariant definitions, specialized verification agents and deterministic validation to identify cross-component inconsistencies.',
 
         components: [
             {
@@ -159,7 +158,7 @@ export const invariantGuardian: Project = {
 
             title: 'Invariant Modeling',
 
-            status: 'planned',
+            status: 'reported',
 
             details: [
                 'Define machine-readable business rules and global system constraints.',
@@ -171,7 +170,7 @@ export const invariantGuardian: Project = {
 
             title: 'Multi-Agent Verification',
 
-            status: 'planned',
+            status: 'reported',
 
             details: [
                 'Analyze software components through specialized verification agents.',
@@ -183,7 +182,7 @@ export const invariantGuardian: Project = {
 
             title: 'Evidence and Validation',
 
-            status: 'planned',
+            status: 'reported',
 
             details: [
                 'Require structured findings with supporting source evidence.',
@@ -195,11 +194,11 @@ export const invariantGuardian: Project = {
 
             title: 'GitHub Workflow Integration',
 
-            status: 'planned',
+            status: 'reported',
 
             details: [
                 'Analyze candidate changes within a Git-based development workflow.',
-                'Introduce pull-request verification and structured reports in future versions.',
+                'Pull-request verification and structured reporting of detected inconsistencies.',
             ],
         },
     ],

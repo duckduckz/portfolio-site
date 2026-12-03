@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 
 import { describe, expect, it } from 'vitest';
 
@@ -42,29 +42,36 @@ describe('EngineeringFocus', () => {
         ).not.toBeInTheDocument();
     });
 
-    it('identifies planned engineering features', () => {
-        render(<EngineeringFocus project={invariantGuardian} />);
+    it.each([invariantGuardian, craftPatternAi])(
+        'renders engineering focus without status labels for $name',
+        (project) => {
+            render(
+                <EngineeringFocus
+                    project={{
+                        ...project,
+                        implementation: project.implementation.map((section, index) => ({
+                            ...section,
+                            status: index % 2 === 0 ? 'planned' : 'unconfirmed',
+                        })),
+                    }}
+                />,
+            );
 
-        const items = screen.getAllByRole('listitem');
+            expect(screen.getAllByRole('listitem')).toHaveLength(project.engineeringFocus.length);
 
-        for (const item of items) {
             expect(
-                within(item).getByText('Planned', {
+                screen.queryByText('Planned', {
                     exact: true,
                 }),
-            ).toBeInTheDocument();
-        }
-    });
+            ).not.toBeInTheDocument();
 
-    it('identifies unconfirmed engineering features', () => {
-        render(<EngineeringFocus project={craftPatternAi} />);
-
-        expect(
-            screen.getAllByText('Unconfirmed', {
-                exact: true,
-            }).length,
-        ).toBeGreaterThan(0);
-    });
+            expect(
+                screen.queryByText('Unconfirmed', {
+                    exact: true,
+                }),
+            ).not.toBeInTheDocument();
+        },
+    );
 
     it.each(projects)('renders the correct focus items for $name', (project) => {
         render(<EngineeringFocus project={project} />);

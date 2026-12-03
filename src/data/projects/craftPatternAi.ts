@@ -17,7 +17,7 @@ export const craftPatternAi: Project = {
 
     illustrationAlt: 'Black-and-white illustration representing AI-assisted craft patterns',
 
-    status: 'unconfirmed',
+    status: 'completed',
 
     featuredTechnologies: ['React', 'ASP.NET Core', 'PostgreSQL', 'LLMs'],
 
@@ -25,32 +25,32 @@ export const craftPatternAi: Project = {
         {
             name: 'React',
             category: 'frontend',
-            status: 'unconfirmed',
+            status: 'reported',
         },
         {
             name: 'TypeScript',
             category: 'frontend',
-            status: 'unconfirmed',
+            status: 'reported',
         },
         {
             name: 'C#',
             category: 'backend',
-            status: 'unconfirmed',
+            status: 'reported',
         },
         {
             name: 'ASP.NET Core',
             category: 'backend',
-            status: 'unconfirmed',
+            status: 'reported',
         },
         {
             name: 'PostgreSQL',
             category: 'database',
-            status: 'unconfirmed',
+            status: 'reported',
         },
         {
             name: 'LLMs',
             category: 'ai',
-            status: 'unconfirmed',
+            status: 'reported',
         },
     ],
 
@@ -61,8 +61,7 @@ export const craftPatternAi: Project = {
         status: 'design',
 
         description:
-            'The proposed architecture separates user interaction, deterministic pattern calculations, AI-generated explanations and persistent application data.',
-
+            'The application architecture separates user interaction, deterministic pattern calculations, AI-generated explanations and persistent application data.',
         components: [
             {
                 id: 'frontend',
@@ -135,7 +134,7 @@ export const craftPatternAi: Project = {
 
             title: 'Pattern Calculation',
 
-            status: 'unconfirmed',
+            status: 'reported',
 
             details: [
                 'Structured calculation of craft-pattern parameters.',
@@ -147,7 +146,7 @@ export const craftPatternAi: Project = {
 
             title: 'AI-Assisted Guidance',
 
-            status: 'unconfirmed',
+            status: 'reported',
 
             details: [
                 'Natural-language assistance for interpreting pattern results.',
@@ -159,7 +158,7 @@ export const craftPatternAi: Project = {
 
             title: 'Validation and Consistency',
 
-            status: 'planned',
+            status: 'reported',
 
             details: [
                 'Validation of user-provided pattern parameters.',

@@ -17,7 +17,7 @@ export const mtgRulesAssistant: Project = {
 
     illustrationAlt: 'Black-and-white illustration representing a trading-card rules assistant',
 
-    status: 'unconfirmed',
+    status: 'completed',
 
     featuredTechnologies: ['Python', 'RAG', 'LLMs'],
 
@@ -25,47 +25,47 @@ export const mtgRulesAssistant: Project = {
         {
             name: 'Python',
             category: 'backend',
-            status: 'unconfirmed',
+            status: 'reported',
         },
         {
             name: 'FastAPI',
             category: 'backend',
-            status: 'unconfirmed',
+            status: 'reported',
         },
         {
             name: 'Qdrant',
             category: 'database',
-            status: 'unconfirmed',
+            status: 'reported',
         },
         {
             name: 'RAG',
             category: 'ai',
-            status: 'unconfirmed',
+            status: 'reported',
         },
         {
             name: 'LLMs',
             category: 'ai',
-            status: 'unconfirmed',
+            status: 'reported',
         },
         {
             name: 'Vector Embeddings',
             category: 'ai',
-            status: 'unconfirmed',
+            status: 'reported',
         },
         {
             name: 'React',
             category: 'frontend',
-            status: 'unconfirmed',
+            status: 'reported',
         },
         {
             name: 'TypeScript',
             category: 'frontend',
-            status: 'unconfirmed',
+            status: 'reported',
         },
     ],
 
     overview:
-        'MTG Rules Assistant is a retrieval-augmented question-answering project focused on Magic: The Gathering rules and card interactions. It explores how relevant rule information can be retrieved and supplied to a language model to generate more grounded and useful answers.',
+        'MTG Rules Assistant is a retrieval-augmented question-answering application for Magic: The Gathering rules and card interactions. It retrieves relevant rule information and supplies supporting context to a language model to generate grounded answers. The project focuses on information retrieval, knowledge representation and answer consistency.',
 
     architecture: {
         status: 'design',
@@ -160,7 +160,7 @@ export const mtgRulesAssistant: Project = {
 
             title: 'Data Processing and Indexing',
 
-            status: 'unconfirmed',
+            status: 'reported',
 
             details: [
                 'Processing structured card information and rules documentation.',
@@ -172,7 +172,7 @@ export const mtgRulesAssistant: Project = {
 
             title: 'Retrieval-Augmented Generation',
 
-            status: 'unconfirmed',
+            status: 'reported',
 
             details: [
                 'Retrieving relevant rule information for user questions.',
@@ -184,7 +184,7 @@ export const mtgRulesAssistant: Project = {
 
             title: 'Answer Evaluation',
 
-            status: 'unconfirmed',
+            status: 'reported',
 
             details: [
                 'Evaluating the relevance of retrieved context.',

@@ -6,8 +6,6 @@ import type { Project } from '@/types/project';
 
 import { ButtonLink } from '@/components/ui/ButtonLink';
 
-import { projectStatusLabels } from '../utils/projectStatus';
-
 import { ProjectLinks } from './ProjectLinks';
 
 import styles from '../pages/ProjectDetailsPage.module.css';
@@ -45,17 +43,9 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
 
                     <p className={styles.tagline}>{project.tagline}</p>
 
-                    <div className={styles.projectMeta}>
-                        <p className={styles.projectStatus}>
-                            {projectStatusLabels[project.status]}
-                        </p>
-
-                        {project.internship && (
-                            <span className={styles.internshipPeriod}>
-                                {project.internship.period}
-                            </span>
-                        )}
-                    </div>
+                    {project.internship && (
+                        <p className={styles.internshipPeriod}>{project.internship.period}</p>
+                    )}
 
                     {project.internship ? (
                         <p className={styles.privateProjectNotice}>

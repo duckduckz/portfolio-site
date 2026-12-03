@@ -99,14 +99,32 @@ describe('ImplementationDetails', () => {
         expect(gameLogic.closest('details')).toHaveAttribute('open');
     });
 
-    it('preserves planned implementation labels', () => {
-        render(<ImplementationDetails project={invariantGuardian} />);
+    it('renders implementation sections without status labels', () => {
+        render(
+            <ImplementationDetails
+                project={{
+                    ...invariantGuardian,
+                    implementation: invariantGuardian.implementation.map((section) => ({
+                        ...section,
+                        status: 'planned',
+                    })),
+                }}
+            />,
+        );
+
+        for (const section of invariantGuardian.implementation) {
+            expect(
+                screen.getByText(section.title, {
+                    exact: true,
+                }),
+            ).toBeInTheDocument();
+        }
 
         expect(
-            screen.getAllByText('Planned', {
+            screen.queryByText('Planned', {
                 exact: true,
             }),
-        ).toHaveLength(invariantGuardian.implementation.length);
+        ).not.toBeInTheDocument();
     });
 
     it('does not render the old decorative developer illustration', () => {

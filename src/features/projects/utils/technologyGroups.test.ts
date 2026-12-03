@@ -53,6 +53,10 @@ describe('groupTechnologies', () => {
     });
 
     it('preserves the original technology status', () => {
+        const originalTechnology = cloudboardArena.technologies.find(
+            (technology) => technology.name === 'GitHub Actions',
+        );
+
         const groups = groupTechnologies(cloudboardArena.technologies);
 
         const devOps = groups.find((group) => group.id === 'infrastructure');
@@ -61,7 +65,11 @@ describe('groupTechnologies', () => {
             (technology) => technology.name === 'GitHub Actions',
         );
 
-        expect(githubActions?.status).toBe('planned');
+        expect(originalTechnology).toBeDefined();
+
+        expect(githubActions).toBeDefined();
+
+        expect(githubActions?.status).toBe(originalTechnology?.status);
     });
 
     it('returns groups in a consistent display order', () => {

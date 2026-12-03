@@ -6,8 +6,6 @@ import type { SkillIconId } from '@/types/skill';
 
 import { TechTag } from '@/components/ui/TechTag';
 
-import { technicalStatusLabels } from '../utils/projectStatus';
-
 import { groupTechnologies } from '../utils/technologyGroups';
 
 import styles from '../pages/ProjectDetailsPage.module.css';
@@ -54,12 +52,6 @@ export function ProjectTechStack({ project }: ProjectTechStackProps) {
                                     name={technology.name}
                                     icon={skillIcons.get(technology.name)}
                                 />
-
-                                {technology.status !== 'reported' && (
-                                    <span className={styles.technologyStatus}>
-                                        {technicalStatusLabels[technology.status]}
-                                    </span>
-                                )}
                             </li>
                         ))}
                     </ul>
