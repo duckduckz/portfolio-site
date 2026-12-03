@@ -6,14 +6,15 @@ import { RootLayout } from '@/components/layout/RootLayout';
 
 import { HomePage } from '@/features/home/pages/HomePage';
 
-import { NotFoundPage } from '@/features/errors/NotFoundPage';
-
 import { ProjectsPage } from '@/features/projects/pages/ProjectsPage';
+
+import { ProjectDetailsPage } from '@/features/projects/pages/ProjectDetailsPage';
+
+import { NotFoundPage } from '@/features/errors/NotFoundPage';
 
 import {
     AboutPlaceholder,
     ContactPlaceholder,
-    ProjectDetailsPlaceholder,
     SkillsPlaceholder,
 } from '@/features/PlaceholderPages';
 
@@ -25,7 +26,7 @@ export function AppRoutes() {
 
                 <Route path={routes.projects} element={<ProjectsPage />} />
 
-                <Route path={routes.projectDetails} element={<ProjectDetailsPlaceholder />} />
+                <Route path={routes.projectDetails} element={<ProjectDetailsPage />} />
 
                 <Route path={routes.skills} element={<SkillsPlaceholder />} />
 

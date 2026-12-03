@@ -1,0 +1,59 @@
+/* project detail page composition */
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding-top: var(--space-4);
+}
+
+/* decorative project detail artwork */
+.detailArtwork {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: auto;
+
+    min-width: 0;
+
+    pointer-events: none;
+}
+
+.detailArtwork img {
+    display: block;
+
+    width: min(45%, 12rem);
+    height: auto;
+
+    object-fit: contain;
+}
+
+@media (min-width: 768px) {
+    .page {
+        gap: var(--space-6);
+    }
+
+    .detailArtwork img {
+        width: min(30%, 14rem);
+    }
+}
+
+@media (min-width: 1024px) {
+    .page {
+        gap: var(--space-4);
+    }
+
+    .detailArtwork img {
+        width: min(25%, 15rem);
+    }
+}
+
+@media (min-width: 1440px) {
+    .detailArtwork img {
+        width: min(25%, 17rem);
+    }
+}

@@ -6,8 +6,8 @@ import { routes } from '@/app/routes';
 
 import { navigationItems } from '@/data/navigation';
 import { profile } from '@/data/profile';
-import { projects } from '@/data/projects';
 import { siteMetadata } from '@/data/siteMetadata';
+import { findProjectBySlug } from '@/features/projects/utils/findProjectBySlug';
 
 function getPageTitle(pathname: string): string {
     if (
@@ -31,7 +31,7 @@ function getPageTitle(pathname: string): string {
     );
 
     if (projectMatch) {
-        const project = projects.find((item) => item.slug === projectMatch.params.slug);
+        const project = findProjectBySlug(projectMatch.params.slug ?? '');
 
         if (project) {
             return `${project.name} | ${profile.name}`;
