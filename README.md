@@ -124,16 +124,18 @@ npm run preview
 
 ## Development status
 
-The frontend foundation, testing infrastructure, monochrome design
-system and strongly typed content models have been established.
+The frontend foundation and V2 design migration are complete.
 
-The foundation has been migrated to the updated five-page portfolio
-design.
+The application includes five independent navigation destinations,
+dynamic project routes and a shared responsive header and footer.
 
-The next development phase introduces application routing,
-shared navigation, reusable UI components and page layouts.
+The Home page is implemented with the updated hero illustration,
+professional introduction and engineering highlights.
 
-The interactive pages and production deployment remain planned.
+Projects, Skills, About and Contact currently use temporary page
+implementations.
+
+The next development phase introduces the interactive Projects carousel.
 
 ## Author
 
