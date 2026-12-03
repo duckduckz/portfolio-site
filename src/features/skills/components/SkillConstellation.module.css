@@ -1,0 +1,353 @@
+/* constellation layout */
+.constellation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    width: 100%;
+    min-width: 0;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+
+    min-width: 0;
+}
+
+.instructions {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-small);
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.textButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+
+    min-height: var(--control-height);
+
+    padding: var(--space-1) var(--space-2);
+
+    border: 0;
+
+    color: var(--color-text-secondary);
+    background-color: transparent;
+
+    font-size: var(--font-size-small);
+}
+
+.textButton:hover,
+.textButton[aria-pressed='true'] {
+    color: var(--color-text);
+
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+/* reserve space for draggable skill groups */
+.stage {
+    position: relative;
+
+    isolation: isolate;
+
+    width: 100%;
+    height: 24rem;
+    min-width: 0;
+
+    border-top: var(--border-default);
+    border-bottom: var(--border-default);
+}
+
+/* add a subtle elliptical guide */
+.orbit {
+    position: absolute;
+
+    inset: 12% 5%;
+
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.stage[data-expanded='true'] .orbit {
+    display: none;
+}
+
+/* position each skill group */
+.group {
+    position: absolute;
+
+    top: var(--group-y);
+    left: var(--group-x);
+
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: min(44%, 14rem);
+    height: 5rem;
+
+    padding: var(--space-2);
+
+    border: var(--border-strong);
+    border-radius: var(--radius-small);
+
+    color: var(--color-text);
+    background-color: var(--color-background);
+
+    transform: translate(-50%, -50%);
+
+    transition:
+        left var(--duration-slow) var(--ease-standard),
+        top var(--duration-slow) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard);
+
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+}
+
+.group:hover {
+    background-color: var(--color-surface-hover);
+}
+
+.group[data-dragging='true'] {
+    z-index: 4;
+
+    transition: none;
+
+    cursor: grabbing;
+}
+
+.group[data-selected='true'] {
+    z-index: 3;
+
+    border-width: var(--border-width-emphasis);
+
+    cursor: pointer;
+
+    touch-action: auto;
+}
+
+.groupContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+
+    min-width: 0;
+
+    pointer-events: none;
+
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+.group:nth-of-type(2n) .groupContent {
+    animation-delay: -1s;
+}
+
+.group:nth-of-type(3n) .groupContent {
+    animation-delay: -2s;
+}
+
+.group:hover .groupContent,
+.group:focus-visible .groupContent,
+.stage[data-paused='true'] .groupContent {
+    animation-play-state: paused;
+}
+
+.group[data-selected='true'] .groupContent,
+.group[data-dragging='true'] .groupContent {
+    animation: none;
+}
+
+.groupTitle {
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-compact);
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* draw subtle movement inside the stable group bounds */
+@keyframes gentleFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* hide connecting lines on narrow screens */
+.connections {
+    display: none;
+
+    pointer-events: none;
+}
+
+/* use a readable expanded grid on mobile */
+.stage[data-expanded='true'] {
+    height: auto;
+    min-height: 12rem;
+
+    padding: 7rem var(--space-2) var(--space-5);
+}
+
+.stage[data-expanded='true'] .group {
+    top: 3.5rem;
+}
+
+.nodes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: var(--space-3);
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.skillNode {
+    min-width: 0;
+    max-width: 100%;
+
+    text-align: center;
+}
+
+.skillNode > span {
+    justify-content: center;
+
+    max-width: 100%;
+
+    background-color: var(--color-background);
+}
+
+.selectedWork {
+    display: flex;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding-block: var(--space-3);
+}
+
+/* allow wider technology nodes on small phones */
+@media (max-width: 359px) {
+    .nodes {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .groupTitle {
+        font-size: 0.8125rem;
+    }
+}
+
+/* desktop radial constellation */
+@media (min-width: 900px) {
+    .stage {
+        height: 32rem;
+    }
+
+    .stage[data-expanded='true'] {
+        height: 35rem;
+
+        padding: 0;
+    }
+
+    .group {
+        width: min(25%, 15rem);
+        height: 5.5rem;
+    }
+
+    .groupContent {
+        flex-direction: row;
+    }
+
+    .groupTitle {
+        font-size: 1rem;
+
+        text-align: left;
+    }
+
+    .stage[data-expanded='true'] .group {
+        top: var(--group-y);
+    }
+
+    .connections {
+        position: absolute;
+
+        inset: 0;
+
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        stroke: var(--color-border-strong);
+        stroke-width: 1;
+        stroke-dasharray: 4 5;
+    }
+
+    .nodes {
+        position: absolute;
+
+        inset: 0;
+
+        display: block;
+
+        pointer-events: none;
+    }
+
+    .skillNode {
+        position: absolute;
+
+        top: var(--node-y);
+        left: var(--node-x);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: min(21%, 13rem);
+
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* respect the operating system motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .group {
+        transition: none;
+    }
+
+    .groupContent {
+        animation: none;
+    }
+}

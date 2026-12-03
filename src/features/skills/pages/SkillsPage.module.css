@@ -184,6 +184,63 @@
     object-fit: contain;
 }
 
+/* switch between skills presentations */
+.viewToolbar {
+    display: flex;
+    justify-content: flex-end;
+
+    min-width: 0;
+}
+
+.viewControls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+}
+
+.viewButton {
+    position: relative;
+
+    min-height: var(--control-height);
+
+    padding: var(--space-2) 0;
+
+    border: 0;
+
+    color: var(--color-text-secondary);
+    background-color: transparent;
+
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+
+    cursor: pointer;
+}
+
+.viewButton:hover {
+    color: var(--color-text);
+}
+
+.viewButton[aria-pressed='true'] {
+    color: var(--color-text);
+
+    font-weight: var(--font-weight-semibold);
+}
+
+.viewButton[aria-pressed='true']::after {
+    position: absolute;
+
+    right: 0;
+    bottom: 5px;
+    left: 0;
+
+    height: 2px;
+
+    background-color: var(--color-text);
+
+    content: '';
+}
+
 /* align category titles and technology lists */
 @media (min-width: 768px) {
     .categoryContent {
