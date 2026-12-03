@@ -6,16 +6,13 @@
     min-width: 0;
 }
 
+/* allow sections to follow their content height */
 .section {
     display: flex;
     flex-direction: column;
 
     width: 100%;
     min-width: 0;
-
-    min-height: calc(
-        100svh - var(--portfolio-header-height, var(--layout-header-height)) - var(--space-4)
-    );
 
     padding-block: var(--space-8);
 }
@@ -24,10 +21,16 @@
     border-top: var(--border-default);
 }
 
+/* keep the opening hero at viewport height */
 .homeSection {
+    min-height: calc(
+        100svh - var(--portfolio-header-height, var(--layout-header-height)) - var(--space-4)
+    );
+
     padding-top: 0;
 }
 
+/* remove the outline from programmatically focused sections */
 .section:focus {
     outline: none;
 }

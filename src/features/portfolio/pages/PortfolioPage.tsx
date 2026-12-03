@@ -1,12 +1,9 @@
 import { HomePage } from '@/features/home/pages/HomePage';
 
 import { ProjectsPage } from '@/features/projects/pages/ProjectsPage';
+import { SkillsPage } from '@/features/skills/pages/SkillsPage';
 
-import {
-    AboutPlaceholder,
-    ContactPlaceholder,
-    SkillsPlaceholder,
-} from '@/features/PlaceholderPages';
+import { AboutPlaceholder, ContactPlaceholder } from '@/features/PlaceholderPages';
 
 import styles from './PortfolioPage.module.css';
 
@@ -27,7 +24,7 @@ export function PortfolioPage() {
             </section>
 
             <section id="skills" aria-label="Skills" tabIndex={-1} className={styles.section}>
-                <SkillsPlaceholder />
+                <SkillsPage />
             </section>
 
             <section id="about" aria-label="About" tabIndex={-1} className={styles.section}>

@@ -1,0 +1,244 @@
+/* skills section layout */
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    width: 100%;
+    min-width: 0;
+}
+
+.listLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+
+    min-width: 0;
+}
+
+/* categorized skills list */
+.skillsList {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.categoryRow {
+    min-width: 0;
+
+    padding-block: var(--space-5);
+
+    border-top: var(--border-default);
+}
+
+.categoryContent {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
+
+    min-width: 0;
+}
+
+.categoryIdentity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+
+    min-width: 0;
+}
+
+.categoryIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 2.5rem;
+}
+
+.categoryTitle {
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-heading);
+
+    overflow-wrap: anywhere;
+}
+
+.categoryDetails {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+
+    min-width: 0;
+}
+
+/* technology tags */
+.technologyList {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.technologyList li {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* related project links */
+.relatedWork {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-2);
+
+    min-width: 0;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-body);
+}
+
+.relatedLabel {
+    flex-shrink: 0;
+}
+
+.relatedList {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.relatedItem {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1);
+
+    min-width: 0;
+    max-width: 100%;
+}
+
+.relatedItem a {
+    color: var(--color-text);
+
+    font-weight: var(--font-weight-medium);
+
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    overflow-wrap: anywhere;
+}
+
+.relatedItem a:hover {
+    color: var(--color-text-secondary);
+}
+
+.relatedStatus {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-caption);
+}
+
+/* skills illustration */
+.artwork {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+}
+
+.illustration {
+    display: block;
+
+    width: 100%;
+    max-width: 20rem;
+    height: auto;
+
+    object-fit: contain;
+}
+
+/* align category titles and technology lists */
+@media (min-width: 768px) {
+    .categoryContent {
+        grid-template-columns:
+            minmax(0, 0.85fr)
+            minmax(0, 1.6fr);
+
+        column-gap: var(--space-5);
+    }
+
+    .categoryIdentity {
+        min-height: 2rem;
+    }
+
+    .categoryRow {
+        padding-block: var(--space-6);
+    }
+
+    .illustration {
+        max-width: 24rem;
+    }
+}
+
+/* desktop skills and artwork composition */
+@media (min-width: 1100px) {
+    .page {
+        gap: var(--space-6);
+    }
+
+    .listLayout {
+        grid-template-columns:
+            minmax(0, 2.6fr)
+            minmax(0, 1fr);
+
+        column-gap: var(--space-8);
+    }
+
+    .artwork {
+        align-self: center;
+    }
+
+    .illustration {
+        max-width: 100%;
+    }
+}
+
+/* preserve space for long skill labels */
+@media (min-width: 1440px) {
+    .categoryContent {
+        grid-template-columns:
+            minmax(0, 0.9fr)
+            minmax(0, 1.7fr);
+    }
+
+    .listLayout {
+        column-gap: var(--space-12);
+    }
+}
