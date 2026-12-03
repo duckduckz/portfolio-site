@@ -12,7 +12,9 @@ import styles from './ProjectCarousel.module.css';
 
 interface ProjectCardProps {
     readonly project: Project;
+
     readonly isActive: boolean;
+
     readonly onSelect: () => void;
 }
 
@@ -36,6 +38,14 @@ export function ProjectCard({ project, isActive, onSelect }: ProjectCardProps) {
                 <span className={styles.featuredTechnologies}>
                     {project.featuredTechnologies.join(' · ')}
                 </span>
+
+                {project.internship && (
+                    <span className={styles.projectStatus}>
+                        {project.internship.organization}
+                        {' · '}
+                        Internship
+                    </span>
+                )}
 
                 {showStatus && (
                     <span className={styles.projectStatus}>

@@ -47,6 +47,46 @@
     min-width: 0;
 }
 
+/* internship organization and context */
+.internshipContext {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* project status and internship period */
+.projectMeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+
+    min-width: 0;
+}
+
+.internshipPeriod {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-compact);
+}
+
+/* explain unavailable company project links */
+.privateProjectNotice {
+    max-width: 32rem;
+
+    margin-top: var(--space-1);
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-body);
+}
+
 .projectTitle {
     max-width: 100%;
 

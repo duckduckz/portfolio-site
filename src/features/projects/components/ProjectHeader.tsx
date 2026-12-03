@@ -33,13 +33,38 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
 
             <div className={styles.headerContent}>
                 <div className={styles.headerInformation}>
+                    {project.internship && (
+                        <p className={styles.internshipContext}>
+                            {project.internship.organization}
+                            {' · '}
+                            Internship
+                        </p>
+                    )}
+
                     <h1 className={styles.projectTitle}>{project.name}</h1>
 
                     <p className={styles.tagline}>{project.tagline}</p>
 
-                    <p className={styles.projectStatus}>{projectStatusLabels[project.status]}</p>
+                    <div className={styles.projectMeta}>
+                        <p className={styles.projectStatus}>
+                            {projectStatusLabels[project.status]}
+                        </p>
 
-                    <ProjectLinks project={project} />
+                        {project.internship && (
+                            <span className={styles.internshipPeriod}>
+                                {project.internship.period}
+                            </span>
+                        )}
+                    </div>
+
+                    {project.internship ? (
+                        <p className={styles.privateProjectNotice}>
+                            Company project — source code and live demonstration are not publicly
+                            shared.
+                        </p>
+                    ) : (
+                        <ProjectLinks project={project} />
+                    )}
                 </div>
 
                 <div className={styles.headerArtwork}>

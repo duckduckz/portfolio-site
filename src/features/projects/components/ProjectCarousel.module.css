@@ -335,3 +335,29 @@
         transition: none;
     }
 }
+
+/* balance five visible projects on wide containers */
+@container (min-width: 1000px) {
+    .carousel[data-many='true'] .stage {
+        --center: 50%;
+        --step: 18%;
+        --card-width: clamp(10rem, 17.5cqi, 17rem);
+    }
+
+    .carousel[data-many='true'] .projectName {
+        font-size: clamp(1.05rem, 1.8cqi, 1.5rem);
+    }
+}
+
+/* show three projects on medium containers */
+@container (min-width: 800px) and (max-width: 999px) {
+    .carousel[data-many='true'] .stage {
+        --center: 50%;
+        --step: 28%;
+        --card-width: min(26cqi, 19rem);
+    }
+
+    .carousel[data-many='true'] .carouselItem[data-distance='2'] {
+        display: none;
+    }
+}

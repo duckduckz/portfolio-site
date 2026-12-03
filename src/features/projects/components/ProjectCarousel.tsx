@@ -80,6 +80,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
             aria-label="Project carousel"
             aria-roledescription="carousel"
             data-count={projects.length}
+            data-many={projects.length >= 5}
         >
             <div className={styles.viewport}>
                 <div
