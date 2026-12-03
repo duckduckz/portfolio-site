@@ -4,9 +4,6 @@
 
     flex: 1;
 
-    min-height: 100vh;
-    min-height: 100svh;
-
     padding-block: var(--space-8);
 }
 

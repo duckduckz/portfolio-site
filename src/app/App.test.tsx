@@ -1,14 +1,28 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+
 import { describe, expect, it } from 'vitest';
 
 import App from '@/app/App';
 
 import { profile } from '@/data/profile';
-import { assets } from '@/lib/assets';
+
+import { renderWithRouter } from '@/test/renderWithRouter';
 
 describe('App', () => {
-    it('renders the portfolio owner name', () => {
-        render(<App />);
+    it('renders the shared application layout', () => {
+        renderWithRouter(<App />);
+
+        expect(screen.getByRole('banner')).toBeInTheDocument();
+
+        expect(screen.getByRole('main')).toBeInTheDocument();
+
+        expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+
+        expect(screen.getAllByRole('main')).toHaveLength(1);
+    });
+
+    it('renders the home route', () => {
+        renderWithRouter(<App />, ['/']);
 
         expect(
             screen.getByRole('heading', {
@@ -16,10 +30,6 @@ describe('App', () => {
                 name: profile.name,
             }),
         ).toBeInTheDocument();
-    });
-
-    it('renders the complete professional title', () => {
-        render(<App />);
 
         expect(
             screen.getByRole('heading', {
@@ -29,33 +39,43 @@ describe('App', () => {
         ).toBeInTheDocument();
     });
 
-    it('renders the homepage introduction', () => {
-        render(<App />);
+    it.each([
+        ['/projects', 'My Projects.'],
+        ['/skills', 'What I Work With.'],
+        ['/about', 'A little about me.'],
+        ['/contact', 'Contact Me.'],
+        ['/projects/cloudboard-arena', 'CloudBoard Arena'],
+        ['/projects/craftpattern-ai', 'CraftPattern AI'],
+        ['/projects/mtg-rules-assistant', 'MTG Rules Assistant'],
+        ['/projects/invariant-guardian', 'Invariant Guardian'],
+    ])('renders %s with the expected heading', (path, heading) => {
+        renderWithRouter(<App />, [path]);
 
-        expect(screen.getByText(profile.introduction)).toBeInTheDocument();
+        expect(
+            screen.getByRole('heading', {
+                level: 1,
+                name: heading,
+            }),
+        ).toBeInTheDocument();
     });
 
-    it('renders the developer illustration with accessible text', () => {
-        render(<App />);
+    it.each(['/unknown-route', '/projects/unknown-project'])(
+        'renders the not found page for %s',
+        (path) => {
+            renderWithRouter(<App />, [path]);
 
-        const illustration = screen.getByRole('img', {
-            name: profile.heroIllustrationAlt,
-        });
+            expect(
+                screen.getByRole('heading', {
+                    level: 1,
+                    name: 'Page not found.',
+                }),
+            ).toBeInTheDocument();
 
-        expect(illustration).toBeInTheDocument();
-
-        expect(illustration).toHaveAttribute('src', assets.illustrations.heroDeveloper);
-    });
-
-    it('defines intrinsic hero illustration dimensions', () => {
-        render(<App />);
-
-        const illustration = screen.getByRole('img', {
-            name: profile.heroIllustrationAlt,
-        });
-
-        expect(illustration).toHaveAttribute('width', String(profile.heroIllustrationWidth));
-
-        expect(illustration).toHaveAttribute('height', String(profile.heroIllustrationHeight));
-    });
+            expect(
+                screen.getByRole('link', {
+                    name: 'Back to Home',
+                }),
+            ).toHaveAttribute('href', '/');
+        },
+    );
 });
