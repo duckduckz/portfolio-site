@@ -1,0 +1,153 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 640 440"
+    fill="none"
+>
+    <g
+        stroke="#0a0a0a"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <!-- draw the application window -->
+        <rect
+            x="82"
+            y="38"
+            width="476"
+            height="310"
+            rx="16"
+            fill="#ffffff"
+        />
+
+        <path d="M82 84H558" />
+
+        <circle cx="106" cy="61" r="4" />
+        <circle cx="125" cy="61" r="4" />
+        <circle cx="144" cy="61" r="4" />
+
+        <!-- draw the question and answer bubbles -->
+        <path
+            d="M108 112H276Q290 112 290 126V170Q290 184 276 184H156L128 205V184H108Q96 184 96 170V126Q96 112 108 112Z"
+            fill="#ffffff"
+        />
+
+        <path d="M116 135H264" />
+        <path d="M116 150H246" />
+        <path d="M116 165H219" />
+
+        <rect
+            x="120"
+            y="220"
+            width="170"
+            height="64"
+            rx="12"
+            fill="#f5f5f5"
+        />
+
+        <path d="M140 241H269" />
+        <path d="M140 259H248" />
+
+        <!-- draw the analytics chart -->
+        <path d="M322 200V112" />
+        <path d="M322 200H530" />
+
+        <rect
+            x="340"
+            y="164"
+            width="22"
+            height="36"
+            fill="#d4d4d4"
+        />
+
+        <rect
+            x="378"
+            y="144"
+            width="22"
+            height="56"
+            fill="#ffffff"
+        />
+
+        <rect
+            x="416"
+            y="157"
+            width="22"
+            height="43"
+            fill="#d4d4d4"
+        />
+
+        <rect
+            x="454"
+            y="123"
+            width="22"
+            height="77"
+            fill="#ffffff"
+        />
+
+        <rect
+            x="492"
+            y="135"
+            width="22"
+            height="65"
+            fill="#d4d4d4"
+        />
+
+        <!-- draw the results table -->
+        <rect
+            x="320"
+            y="231"
+            width="211"
+            height="87"
+            rx="6"
+        />
+
+        <path d="M320 260H531" />
+        <path d="M320 289H531" />
+        <path d="M395 231V318" />
+
+        <path d="M333 245H380" />
+        <path d="M408 245H509" />
+        <path d="M333 275H371" />
+        <path d="M408 275H490" />
+        <path d="M333 304H380" />
+        <path d="M408 304H513" />
+
+        <!-- draw the monitor stand -->
+        <path d="M286 348L272 388" />
+        <path d="M354 348L368 388" />
+        <path d="M246 388H394" />
+
+        <!-- draw the database -->
+        <ellipse
+            cx="116"
+            cy="325"
+            rx="59"
+            ry="19"
+            fill="#ffffff"
+        />
+
+        <path
+            d="M57 325V391Q116 429 175 391V325"
+            fill="#ffffff"
+        />
+
+        <ellipse
+            cx="116"
+            cy="325"
+            rx="59"
+            ry="19"
+            fill="#ffffff"
+        />
+
+        <path d="M57 347Q116 383 175 347" />
+        <path d="M57 369Q116 405 175 369" />
+
+        <!-- add small sketch accents -->
+        <path d="M583 99V124M570 111H595" />
+        <path d="M42 166V186M32 176H52" />
+
+        <path
+            d="M51 420Q320 427 589 419"
+            stroke-width="2"
+        />
+    </g>
+</svg>

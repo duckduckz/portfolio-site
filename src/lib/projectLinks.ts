@@ -1,6 +1,15 @@
-import type { Project, ProjectLink } from '@/types/project';
+import type {
+    Project,
+    ProjectLink,
+} from '@/types/project';
 
-export function getProjectLinks(project: Project): readonly ProjectLink[] {
+export function getProjectLinks(
+    project: Project,
+): readonly ProjectLink[] {
+    if (project.internship) {
+        return [];
+    }
+
     const links: ProjectLink[] = [];
 
     if (project.liveUrl) {

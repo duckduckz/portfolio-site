@@ -86,6 +86,12 @@ export interface ProjectHeaderIllustration {
     readonly alt: string;
 }
 
+export interface ProjectInternship {
+    readonly organization: string;
+
+    readonly period: string;
+}
+
 export interface Project {
     readonly id: string;
 
@@ -100,6 +106,8 @@ export interface Project {
     readonly illustrationAlt: string;
 
     readonly headerIllustration?: ProjectHeaderIllustration;
+
+    readonly internship?: ProjectInternship;
 
     readonly status: ProjectStatus;
 
