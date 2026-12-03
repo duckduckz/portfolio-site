@@ -1,0 +1,160 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 720 310"
+    role="img"
+    aria-labelledby="title description"
+>
+    <title id="title">
+        HistoryAssistant conceptual architecture
+    </title>
+
+    <desc id="description">
+        A user question passes through intent and source selection,
+        structured planning, validation, data execution and result
+        presentation.
+    </desc>
+
+    <defs>
+        <marker
+            id="arrow"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto"
+        >
+            <path
+                d="M0 0L10 5L0 10Z"
+                fill="#525252"
+            />
+        </marker>
+    </defs>
+
+    <!-- draw the workflow connections -->
+    <g
+        fill="none"
+        stroke="#525252"
+        stroke-width="1.5"
+        marker-end="url(#arrow)"
+    >
+        <path d="M210 78H265" />
+        <path d="M455 78H510" />
+        <path d="M605 126V185" />
+        <path d="M510 233H455" />
+        <path d="M265 233H210" />
+    </g>
+
+    <!-- draw the architecture nodes -->
+    <g
+        fill="#ffffff"
+        stroke="#0a0a0a"
+        stroke-width="1.5"
+    >
+        <rect
+            x="20"
+            y="30"
+            width="190"
+            height="96"
+            rx="8"
+        />
+
+        <rect
+            x="265"
+            y="30"
+            width="190"
+            height="96"
+            rx="8"
+        />
+
+        <rect
+            x="510"
+            y="30"
+            width="190"
+            height="96"
+            rx="8"
+        />
+
+        <rect
+            x="510"
+            y="185"
+            width="190"
+            height="96"
+            rx="8"
+        />
+
+        <rect
+            x="265"
+            y="185"
+            width="190"
+            height="96"
+            rx="8"
+        />
+
+        <rect
+            x="20"
+            y="185"
+            width="190"
+            height="96"
+            rx="8"
+        />
+    </g>
+
+    <!-- label the architecture nodes -->
+    <g
+        fill="#0a0a0a"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="15"
+    >
+        <text x="115" y="61" font-weight="700">
+            User Question
+        </text>
+        <text x="115" y="83">React / TypeScript</text>
+        <text x="115" y="103" font-size="12">
+            Conversational interface
+        </text>
+
+        <text x="360" y="61" font-weight="700">
+            Intent &amp; Source
+        </text>
+        <text x="360" y="83" font-weight="700">
+            Selection
+        </text>
+        <text x="360" y="103" font-size="12">
+            Question understanding
+        </text>
+
+        <text x="605" y="61" font-weight="700">
+            Structured Planning
+        </text>
+        <text x="605" y="83">Python / LLMs</text>
+        <text x="605" y="103" font-size="12">
+            Analytical operations
+        </text>
+
+        <text x="605" y="216" font-weight="700">
+            Validation &amp; Repair
+        </text>
+        <text x="605" y="238">Rules and constraints</text>
+        <text x="605" y="258" font-size="12">
+            Controlled execution
+        </text>
+
+        <text x="360" y="216" font-weight="700">
+            Data Execution
+        </text>
+        <text x="360" y="238">Elasticsearch</text>
+        <text x="360" y="258" font-size="12">
+            Validated queries
+        </text>
+
+        <text x="115" y="216" font-weight="700">
+            Result Presentation
+        </text>
+        <text x="115" y="238">Answers and charts</text>
+        <text x="115" y="258" font-size="12">
+            Tables and exports
+        </text>
+    </g>
+</svg>

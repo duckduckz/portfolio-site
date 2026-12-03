@@ -47,9 +47,11 @@ describe('assets', () => {
         }
     });
 
-    it('defines all four project illustrations', () => {
+    it('defines all five project illustrations', () => {
         expect(assets.projects).toEqual({
             cloudboardArena: `${assetBasePath}/projects/cloudboard-arena.webp`,
+
+            historyAssistant: `${assetBasePath}/projects/history-assistant.svg`,
 
             craftPatternAi: `${assetBasePath}/projects/craftpattern-ai.webp`,
 
@@ -59,21 +61,21 @@ describe('assets', () => {
         });
     });
 
-    it('uses unique WebP paths for project illustrations', () => {
+    it('uses unique supported image paths for project illustrations', () => {
         const paths = Object.values(assets.projects);
 
-        expect(paths).toHaveLength(4);
+        expect(paths).toHaveLength(5);
 
         expect(new Set(paths).size).toBe(paths.length);
 
         for (const path of paths) {
-            expect(path).toMatch(/\.webp$/);
+            expect(path).toMatch(/\.(webp|svg)$/);
         }
     });
 
-    it('defines the CloudBoard Arena header illustration', () => {
-        expect(assets.projectHeaders.cloudboardArena).toBe(
-            `${assetBasePath}/projects/cloudboard-arena-hero.webp`,
+    it('defines the HistoryAssistant architecture diagram', () => {
+        expect(assets.projectDiagrams.historyAssistant).toBe(
+            `${assetBasePath}/diagrams/history-assistant-architecture.svg`,
         );
     });
 });

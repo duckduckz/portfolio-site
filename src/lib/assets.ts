@@ -26,6 +26,7 @@ export const assets = {
 
     projects: {
         cloudboardArena: `${assetBasePath}/projects/cloudboard-arena.webp`,
+        historyAssistant: `${assetBasePath}/projects/history-assistant.svg`,
 
         craftPatternAi: `${assetBasePath}/projects/craftpattern-ai.webp`,
 
@@ -36,5 +37,9 @@ export const assets = {
 
     projectHeaders: {
         cloudboardArena: `${assetBasePath}/projects/cloudboard-arena-hero.webp`,
+    },
+
+    projectDiagrams: {
+        historyAssistant: `${assetBasePath}/diagrams/history-assistant-architecture.svg`,
     },
 } as const;

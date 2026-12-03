@@ -94,9 +94,7 @@ describe('groupTechnologies', () => {
 
         expect(groupedTechnologies).toHaveLength(project.technologies.length);
 
-        expect(groupedTechnologies).toEqual(
-            expect.arrayContaining([...project.technologies]),
-        );
+        expect(groupedTechnologies).toEqual(expect.arrayContaining([...project.technologies]));
     });
 
     it('does not modify the original technology collection', () => {
