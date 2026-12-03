@@ -95,12 +95,45 @@ The desktop layout supports synchronized horizontal and vertical resizing.
 
 Mobile devices use a vertically stacked layout.
 
-### Skills
+### Skills section
 
-The default skills view uses categorized horizontal rows.
+The Skills section uses the centralized skill category data
+defined in `src/data/skills.ts`.
 
-An optional interactive view presents draggable skill groups and
-expandable technology constellations.
+The default presentation displays featured technologies
+and related project links in semantic category rows.
+
+An optional constellation view exposes the complete
+technology collection.
+
+The constellation uses:
+
+- Local React interaction state.
+- Deterministic normalized coordinates.
+- Pointer events and pointer capture.
+- Bounded drag positions.
+- Overlap correction after dragging.
+- SVG connections and HTML technology labels.
+- CSS-based floating motion.
+- Keyboard selection and reset controls.
+- Reduced-motion support.
+
+Related project references resolve through the centralized
+project collection.
+
+### About section
+
+The About section presents the profile introduction,
+profile facts and personal interests.
+
+All content is obtained from centralized profile and
+interest data.
+
+The section uses responsive CSS Grid and the existing
+monochrome illustration assets.
+
+Both Skills and About are rendered within the continuous
+portfolio at the root route.
 
 ## Contact architecture
 

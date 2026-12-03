@@ -78,6 +78,28 @@ The active destination uses bold text and a black underline.
 
 The Resume button uses a black background and white text.
 
+### Skills section
+
+Use horizontal category rows with thin dividers.
+
+Use monochrome category icons and compact technology tags.
+
+Related projects use understated text links.
+
+The interactive constellation is optional and must not
+replace the default readable skill list.
+
+### About section
+
+Use an editorial composition with personal introduction
+and profile facts on the left and illustration on the right.
+
+The interests strip uses a responsive grid with subtle
+vertical separators on desktop.
+
+Avoid separate background cards, unnecessary animations
+and fixed-height content containers.
+
 ## Page composition
 
 Home uses a split introduction and illustration layout.

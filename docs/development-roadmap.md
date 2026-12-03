@@ -22,8 +22,8 @@
 - [x] Phase 9B: continuous scrolling portfolio
 - [x] Phase 9C: editorial Project Details redesign
 - [x] Phase 9D: HistoryAssistant internship project
-- [ ] Phase 10: Skills section and interactive constellations
-- [ ] Phase 11: About section
+- [x] Phase 10: Skills section and interactive constellation
+- [x] Phase 11: About section
 - [ ] Phase 12: Contact section and resume download
 
 ## Quality and optimization
