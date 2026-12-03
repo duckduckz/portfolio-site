@@ -228,4 +228,18 @@ describe('getProjectLinks', () => {
             }
         }
     });
+
+    it('uses registered header illustrations when configured', () => {
+        const registeredHeaders: readonly string[] = Object.values(assets.projectHeaders);
+
+        for (const project of projects) {
+            if (!project.headerIllustration) {
+                continue;
+            }
+
+            expect(registeredHeaders).toContain(project.headerIllustration.src);
+
+            expect(project.headerIllustration.alt.trim().length).toBeGreaterThan(0);
+        }
+    });
 });

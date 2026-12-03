@@ -70,4 +70,10 @@ describe('assets', () => {
             expect(path).toMatch(/\.webp$/);
         }
     });
+
+    it('defines the CloudBoard Arena header illustration', () => {
+        expect(assets.projectHeaders.cloudboardArena).toBe(
+            `${assetBasePath}/projects/cloudboard-arena-hero.webp`,
+        );
+    });
 });

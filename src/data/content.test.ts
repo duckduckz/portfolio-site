@@ -18,7 +18,6 @@ describe('Portfolio content', () => {
     it('defines a consistent personal profile', () => {
         expect(profile.name.trim().length).toBeGreaterThan(0);
 
-
         expect(profile.introduction.trim().length).toBeGreaterThan(0);
 
         expect(profile.aboutParagraphs).toHaveLength(2);

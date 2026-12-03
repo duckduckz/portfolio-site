@@ -33,4 +33,8 @@ export const assets = {
 
         invariantGuardian: `${assetBasePath}/projects/invariant-guardian.webp`,
     },
+
+    projectHeaders: {
+        cloudboardArena: `${assetBasePath}/projects/cloudboard-arena-hero.webp`,
+    },
 } as const;
