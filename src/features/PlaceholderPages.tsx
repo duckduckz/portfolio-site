@@ -7,7 +7,7 @@ export function SkillsPlaceholder() {
                 sectionLabel="03 / SKILLS"
                 title="What I Work With."
                 headingLevel={2}
-                description="Technologies and tools I use to build reliable, scalable and user-friendly applications."
+                description=""
             />
         </div>
     );
@@ -28,7 +28,7 @@ export function ContactPlaceholder() {
                 sectionLabel="05 / CONTACT"
                 title="Contact Me."
                 headingLevel={2}
-                description="Feel free to reach out for collaboration, opportunities or just a technical discussion."
+                description=""
             />
         </div>
     );

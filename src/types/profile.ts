@@ -1,7 +1,7 @@
 export interface Profile {
     readonly name: string;
 
-    readonly jobTitle: string;
+    // readonly jobTitle: string;
 
     readonly introduction: string;
 

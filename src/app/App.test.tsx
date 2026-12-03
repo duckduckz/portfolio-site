@@ -56,7 +56,6 @@ describe('App', () => {
         renderWithRouter(<App />);
 
         for (const heading of [
-            profile.jobTitle,
             'My Projects.',
             'What I Work With.',
             'A little about me.',

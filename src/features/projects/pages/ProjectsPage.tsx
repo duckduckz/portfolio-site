@@ -15,7 +15,7 @@ export function ProjectsPage() {
                 sectionLabel="02 / PROJECTS"
                 title="My Projects."
                 headingLevel={2}
-                description="A collection of projects that explore full-stack development, AI applications and system design."
+                description=""
                 decoration={{
                     src: assets.decorations.mountainLandscape,
                     width: 640,
@@ -25,17 +25,6 @@ export function ProjectsPage() {
 
             <ProjectCarousel projects={projects} />
 
-            <div className={styles.artwork} aria-hidden="true">
-                <img
-                    src={assets.illustrations.projectsDeveloper}
-                    alt=""
-                    width={1200}
-                    height={802}
-                    loading="lazy"
-                    draggable={false}
-                    className={styles.developerIllustration}
-                />
-            </div>
         </div>
     );
 }

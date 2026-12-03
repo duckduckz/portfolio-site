@@ -5,8 +5,6 @@ import type { Profile } from '@/types/profile';
 export const profile: Profile = {
     name: 'Yaya Zhang',
 
-    jobTitle: 'Junior Full-Stack Engineer',
-
     introduction:
         'I build reliable web applications, design backend systems and explore how AI can solve practical problems.',
 

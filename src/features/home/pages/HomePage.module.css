@@ -40,13 +40,6 @@
     letter-spacing: 0.02em;
 }
 
-.headings {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-
-    min-width: 0;
-}
 
 .name {
     font-size: clamp(2.75rem, 4.7vw, 5rem);
@@ -54,21 +47,6 @@
     overflow-wrap: anywhere;
 }
 
-.nameCursor {
-    display: none;
-
-    margin-left: var(--space-2);
-
-    font-weight: var(--font-weight-regular);
-}
-
-.role {
-    max-width: 100%;
-
-    font-size: clamp(1.625rem, 3.2vw, 3.5rem);
-
-    overflow-wrap: anywhere;
-}
 
 .description {
     max-width: 36rem;
@@ -76,20 +54,44 @@
     line-height: var(--line-height-body);
 }
 
-/* hero actions */
+/* hero links */
+.heroLinks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+
+    min-width: 0;
+
+    margin-top: var(--space-2);
+}
+
+/* primary navigation actions */
 .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-4);
 
-    margin-top: var(--space-3);
+    min-width: 0;
 }
 
 .actions a:first-child {
     min-height: 3.25rem;
 
     padding-inline: var(--space-5);
+}
+
+/* professional social links */
+.heroSocialLinks {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+}
+
+.heroSocialLinks ul {
+    gap: var(--space-3);
 }
 
 /* hero illustration */
@@ -204,9 +206,6 @@
         gap: var(--space-6);
     }
 
-    .nameCursor {
-        display: inline-block;
-    }
 
     .heroArtwork {
         justify-content: center;
@@ -262,12 +261,10 @@
         gap: var(--space-6);
     }
 
-    .headings {
+    .heroLinks {
         gap: var(--space-4);
-    }
 
-    .actions {
-        margin-top: var(--space-5);
+        margin-top: var(--space-3);
     }
 
     .actions a:first-child {
@@ -307,7 +304,7 @@
     }
 
     .introduction {
-        gap: var(--space-8);
+        gap: var(--space-6);
     }
 
     .description {

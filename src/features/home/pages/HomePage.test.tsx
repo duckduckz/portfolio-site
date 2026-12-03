@@ -13,6 +13,8 @@ import { renderWithRouter } from '@/test/renderWithRouter';
 
 import { HomePage } from './HomePage';
 
+import { socialLinks } from '@/data/socialLinks';
+
 describe('HomePage', () => {
     it('renders the home section label', () => {
         renderWithRouter(<HomePage />);
@@ -37,15 +39,36 @@ describe('HomePage', () => {
         ).toHaveLength(1);
     });
 
-    it('renders the complete professional title', () => {
+
+    it('renders the name without a decorative cursor', () => {
         renderWithRouter(<HomePage />);
 
+        const heading = screen.getByRole('heading', {
+            level: 1,
+            name: profile.name,
+        });
+
+        expect(heading.textContent?.trim()).toBe(profile.name);
+    });
+
+    it('renders all configured professional social links', () => {
+        renderWithRouter(<HomePage />);
+
+        const socialList = screen.getByRole('list', {
+            name: 'Social links',
+        });
+
         expect(
-            screen.getByRole('heading', {
-                level: 2,
-                name: profile.jobTitle,
-            }),
-        ).toBeInTheDocument();
+            within(socialList).getAllByRole('link'),
+        ).toHaveLength(socialLinks.length);
+
+        for (const link of socialLinks) {
+            expect(
+                within(socialList).getByRole('link', {
+                    name: link.label,
+                }),
+            ).toHaveAttribute('href', link.href);
+        }
     });
 
     it('renders the personal introduction', () => {

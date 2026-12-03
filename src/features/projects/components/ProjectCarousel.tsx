@@ -167,7 +167,6 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                 {activeProject.name}, project {activeIndex + 1} of {projects.length}
             </p>
 
-            <p className={styles.interactionHint}>Drag to explore · Select a project</p>
         </section>
     );
 }
