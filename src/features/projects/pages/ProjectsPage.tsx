@@ -13,7 +13,7 @@ export function ProjectsPage() {
         <div className={styles.page}>
             <PageHeading
                 sectionLabel="02 / PROJECTS"
-                title="My Projects."
+                title="My Projects"
                 headingLevel={2}
                 description=""
                 decoration={{

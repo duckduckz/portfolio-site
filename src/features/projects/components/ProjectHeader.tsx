@@ -2,8 +2,6 @@ import { ArrowLeft } from 'lucide-react';
 
 import { sectionPaths } from '@/app/routes';
 
-import { assets } from '@/lib/assets';
-
 import type { Project } from '@/types/project';
 
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -19,33 +17,40 @@ interface ProjectHeaderProps {
 }
 
 export function ProjectHeader({ project }: ProjectHeaderProps) {
+    const illustration = project.headerIllustration ?? {
+        src: project.illustration,
+        alt: project.illustrationAlt,
+    };
+
     return (
         <header className={styles.projectHeader}>
-            <div>
+            <div className={styles.backLink}>
                 <ButtonLink to={sectionPaths.projects} variant="text">
-                    <ArrowLeft size={20} aria-hidden="true" />
+                    <ArrowLeft size={18} aria-hidden="true" />
                     All Projects
                 </ButtonLink>
             </div>
 
             <div className={styles.headerContent}>
-                <h1 className={styles.projectTitle}>{project.name}</h1>
-
                 <div className={styles.headerInformation}>
+                    <h1 className={styles.projectTitle}>{project.name}</h1>
+
                     <p className={styles.tagline}>{project.tagline}</p>
 
-                    <p className={styles.status}>{projectStatusLabels[project.status]}</p>
+                    <p className={styles.projectStatus}>{projectStatusLabels[project.status]}</p>
 
                     <ProjectLinks project={project} />
                 </div>
 
-                <img
-                    src={assets.decorations.mountainLandscape}
-                    alt=""
-                    width={640}
-                    height={200}
-                    className={styles.mountainDecoration}
-                />
+                <div className={styles.headerArtwork}>
+                    <img
+                        src={illustration.src}
+                        alt={illustration.alt}
+                        className={styles.headerIllustration}
+                        fetchPriority="high"
+                        draggable={false}
+                    />
+                </div>
             </div>
         </header>
     );

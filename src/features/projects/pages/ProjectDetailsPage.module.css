@@ -1,73 +1,119 @@
-/* project detail page composition */
+/* project page layout */
 .page {
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
+    gap: var(--space-6);
 
-    flex: 1;
-
+    width: 100%;
     min-width: 0;
 
     padding-top: var(--space-4);
+    padding-bottom: var(--space-12);
 }
 
-/* decorative project detail artwork */
-/* decorative illustration inside the implementation panel */
-.detailArtwork {
-    display: block;
+/* project header */
+.projectHeader {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
 
-    width: min(40%, 9rem);
-    height: auto;
+    min-width: 0;
 
-    margin-top: var(--space-2);
-    margin-left: auto;
+    padding-bottom: var(--space-6);
 
-    object-fit: contain;
+    border-bottom: var(--border-default);
+}
+
+.backLink {
+    display: flex;
+    align-items: center;
+}
+
+.headerContent {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-6);
+
+    min-width: 0;
+}
+
+.headerInformation {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+
+    min-width: 0;
+}
+
+.projectTitle {
+    max-width: 100%;
+
+    font-size: clamp(2.25rem, 3.8vw, 3.5rem);
+    font-weight: var(--font-weight-extrabold);
+    line-height: var(--line-height-display);
+    letter-spacing: var(--letter-spacing-display);
+
+    overflow-wrap: break-word;
+}
+
+.tagline {
+    color: var(--color-text-secondary);
+
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: var(--line-height-compact);
+}
+
+.projectStatus {
+    display: inline-flex;
+    align-items: center;
+
+    padding: var(--space-1) var(--space-2);
+
+    border-radius: var(--radius-small);
+
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface-hover);
+
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-compact);
+}
+
+/* project-specific header artwork */
+.headerArtwork {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 25rem;
+    min-width: 0;
+
+    aspect-ratio: 565 / 214;
+
+    margin-inline: auto;
 
     pointer-events: none;
 }
 
-.detailArtwork img {
+.headerIllustration {
     display: block;
 
-    width: min(45%, 12rem);
-    height: auto;
+    width: 100%;
+    height: 100%;
 
     object-fit: contain;
 }
 
-@media (min-width: 768px) {
-    .page {
-        gap: var(--space-6);
-    }
-
-    .detailArtwork img {
-        width: min(30%, 14rem);
-    }
-}
-
-@media (min-width: 1024px) {
-    .page {
-        gap: var(--space-4);
-    }
-
-    .detailArtwork img {
-        width: min(25%, 15rem);
-    }
-}
-
-@media (min-width: 1440px) {
-    .detailArtwork img {
-        width: min(25%, 17rem);
-    }
-}
-
-/* external project links */
+/* external project actions */
 .projectLinks {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3);
+
+    margin-top: var(--space-1);
 }
 
 .projectLink {
@@ -78,7 +124,7 @@
 
     min-height: var(--control-height);
 
-    padding: var(--space-2) var(--space-4);
+    padding: var(--space-2) var(--space-5);
 
     border: var(--border-strong);
     border-radius: var(--radius-button);
@@ -88,8 +134,17 @@
 
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-compact);
 
     text-decoration: none;
+
+    transition:
+        background-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard);
+}
+
+.projectLink svg {
+    flex-shrink: 0;
 }
 
 .projectLink:hover {
@@ -105,84 +160,118 @@
     background-color: var(--color-primary-hover);
 }
 
-/* project header */
-.projectHeader {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-
-    min-width: 0;
-}
-
-.headerContent {
+/* main editorial content */
+.contentLayout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-8);
 
     width: 100%;
     min-width: 0;
 }
 
-.projectTitle {
-    min-width: 0;
-
-    font-size: clamp(2rem, 3.5vw, 3.5rem);
-    font-weight: var(--font-weight-extrabold);
-    line-height: var(--line-height-display);
-
-    overflow-wrap: break-word;
-}
-
-.headerInformation {
+.primaryContent {
     display: flex;
     flex-direction: column;
+
+    min-width: 0;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding-top: var(--space-6);
+
+    border-top: var(--border-default);
+}
+
+/* shared detail sections */
+.detailSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    min-width: 0;
+
+    padding-bottom: var(--space-6);
+}
+
+.detailSection + .detailSection {
+    padding-top: var(--space-6);
+
+    border-top: var(--border-default);
+}
+
+.detailSection:last-child {
+    padding-bottom: 0;
+}
+
+.sectionHeading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+
+    min-width: 0;
+
+    font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
+}
+
+.sectionNumber {
+    flex-shrink: 0;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.85em;
+    font-weight: var(--font-weight-regular);
+    letter-spacing: var(--letter-spacing-normal);
+}
+
+.sectionContent {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* project overview */
+.overviewText {
+    max-width: 70ch;
+
+    color: var(--color-text);
+
+    font-size: 1rem;
+    line-height: var(--line-height-body);
+}
+
+/* system architecture */
+.architecture {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+
+    min-width: 0;
+}
+
+.architectureFigure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: var(--space-2);
 
     min-width: 0;
 }
 
-.tagline {
-    color: var(--color-text-secondary);
-
-    font-size: var(--font-size-body);
-}
-
-.status {
-    color: var(--color-text-secondary);
-
-    font-size: var(--font-size-small);
-}
-
-.mountainDecoration {
-    display: none;
-
-    width: 100%;
-    max-width: 16rem;
-    height: auto;
-
-    object-fit: contain;
-
-    pointer-events: none;
-}
-
-/* project overview */
-.overview {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-
-    min-width: 0;
-}
-
-.overviewText {
-    line-height: var(--line-height-body);
-}
-
-.overviewIllustration {
+.architectureDiagram {
     display: block;
 
-    width: min(100%, 20rem);
+    width: 100%;
+    max-width: 46rem;
     height: auto;
 
     margin-inline: auto;
@@ -190,7 +279,72 @@
     object-fit: contain;
 }
 
-/* technology groups */
+.architectureCaption {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-compact);
+}
+
+.architectureComponents {
+    min-width: 0;
+
+    font-size: var(--font-size-small);
+}
+
+.architectureComponents summary {
+    width: fit-content;
+    max-width: 100%;
+
+    padding-block: var(--space-2);
+
+    color: var(--color-text-secondary);
+
+    font-weight: var(--font-weight-medium);
+
+    cursor: pointer;
+}
+
+.architectureComponents summary:hover {
+    color: var(--color-text);
+
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.architectureNotes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    padding-top: var(--space-3);
+}
+
+.architectureDescription {
+    color: var(--color-text-secondary);
+
+    line-height: var(--line-height-body);
+}
+
+.componentList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.componentList li {
+    padding-left: var(--space-1);
+}
+
+.componentList p {
+    margin-top: var(--space-1);
+
+    color: var(--color-text-secondary);
+
+    line-height: var(--line-height-body);
+}
+
+/* categorized technology stack */
 .techStack {
     display: flex;
     flex-direction: column;
@@ -200,22 +354,31 @@
 }
 
 .technologyGroup {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
     gap: var(--space-2);
 
     min-width: 0;
 }
 
 .groupHeading {
+    padding-top: var(--space-1);
+
+    color: var(--color-text-secondary);
+
     font-size: var(--font-size-small);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-compact);
 }
 
 .technologyList {
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-start;
     gap: var(--space-2);
+
+    min-width: 0;
 
     margin: 0;
     padding: 0;
@@ -223,120 +386,317 @@
     list-style: none;
 }
 
-.technologyList li {
+.technologyItem {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+
     min-width: 0;
     max-width: 100%;
 }
 
-/* architecture content */
-.architecture {
+/* soften technology tags only on project details */
+.technologyItem > span:first-child {
+    gap: var(--space-1);
+
+    padding: var(--space-1) var(--space-2);
+
+    border-color: var(--color-border-strong);
+
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-regular);
+}
+
+.technologyItem svg {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+}
+
+.technologyStatus {
+    padding-inline: var(--space-2);
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-compact);
+}
+
+/* engineering focus */
+.focusList {
     display: flex;
     flex-direction: column;
+    gap: var(--space-4);
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.focusItem {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    align-items: start;
     gap: var(--space-3);
 
     min-width: 0;
 }
 
-.architectureDiagram {
-    display: block;
+.focusIcon {
+    flex-shrink: 0;
 
-    width: 100%;
-    max-width: 100%;
-    height: auto;
+    margin-top: 2px;
 
-    object-fit: contain;
+    color: var(--color-text);
 }
 
-.architectureDescription {
-    font-size: var(--font-size-small);
-    line-height: var(--line-height-body);
+.focusContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+
+    min-width: 0;
 }
 
-.architectureComponents summary {
+.focusTitle {
+    font-size: 0.9375rem;
     font-weight: var(--font-weight-semibold);
-
-    cursor: pointer;
+    line-height: var(--line-height-compact);
 }
 
-.componentList {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-
-    margin-top: var(--space-3);
+.focusDescription {
+    color: var(--color-text-secondary);
 
     font-size: var(--font-size-small);
+    line-height: 1.5;
 }
 
-/* implementation content */
-.implementation {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-
-    min-width: 0;
-}
-
-.implementationSections {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-
-    min-width: 0;
-}
-
-.implementationSection {
-    padding-block: var(--space-2);
-
-    border-bottom: var(--border-default);
-}
-
-.implementationSection summary {
-    cursor: pointer;
-}
-
-.implementationTitle {
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-semibold);
-}
-
-.implementationStatus {
-    margin-left: var(--space-2);
-
+.focusStatus {
     color: var(--color-text-muted);
 
     font-size: var(--font-size-caption);
 }
 
+/* implementation accordion */
+.implementationSections {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+.implementationSection {
+    min-width: 0;
+
+    border-bottom: var(--border-default);
+}
+
+.implementationSummary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+
+    min-height: var(--control-height);
+
+    padding-block: var(--space-3);
+
+    list-style: none;
+
+    cursor: pointer;
+}
+
+/* hide the default disclosure marker */
+.implementationSummary::-webkit-details-marker {
+    display: none;
+}
+
+.implementationSummary::marker {
+    content: '';
+}
+
+.implementationHeading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+
+    min-width: 0;
+}
+
+.implementationTitle {
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-compact);
+}
+
+.implementationSummary:hover .implementationTitle {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.implementationStatus {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-caption);
+}
+
+.implementationChevron {
+    flex-shrink: 0;
+
+    color: var(--color-text-secondary);
+
+    transition: transform var(--duration-normal) var(--ease-standard);
+}
+
+.implementationSection[open] .implementationChevron {
+    transform: rotate(180deg);
+}
+
 .implementationPoints {
-    margin-top: var(--space-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+
+    padding-top: var(--space-1);
+    padding-bottom: var(--space-4);
+
+    color: var(--color-text-secondary);
 
     font-size: var(--font-size-small);
     line-height: var(--line-height-body);
 }
 
-.implementationPoints li + li {
-    margin-top: var(--space-2);
+/* align technology groups on larger mobile screens */
+@media (min-width: 480px) {
+    .technologyGroup {
+        grid-template-columns: 5rem minmax(0, 1fr);
+
+        column-gap: var(--space-3);
+    }
 }
 
-/* desktop project header */
+/* tablet spacing */
+@media (min-width: 768px) {
+    .page {
+        gap: var(--space-8);
+
+        padding-bottom: var(--space-16);
+    }
+
+    .projectHeader {
+        padding-bottom: var(--space-8);
+    }
+
+    .headerContent {
+        grid-template-columns:
+            minmax(0, 1.2fr)
+            minmax(0, 1fr);
+
+        column-gap: var(--space-8);
+    }
+
+    .headerArtwork {
+        width: 100%;
+        max-width: 30rem;
+
+        margin-inline: 0;
+        margin-left: auto;
+    }
+
+    .detailSection {
+        padding-bottom: var(--space-8);
+    }
+
+    .detailSection + .detailSection {
+        padding-top: var(--space-8);
+    }
+
+    .detailSection:last-child {
+        padding-bottom: 0;
+    }
+}
+
+/* desktop editorial columns */
 @media (min-width: 1024px) {
     .headerContent {
         grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 0.8fr)
-            minmax(0, 16rem);
+            minmax(0, 1.15fr)
+            minmax(0, 1fr);
 
-        gap: var(--space-6);
+        column-gap: var(--space-12);
     }
 
-    .headerInformation {
-        padding-left: var(--space-5);
+    .headerArtwork {
+        max-width: 34rem;
+    }
 
+    .contentLayout {
+        grid-template-columns:
+            minmax(0, 1.6fr)
+            minmax(0, 1fr);
+
+        align-items: stretch;
+        column-gap: var(--space-6);
+    }
+
+    .sidebar {
+        padding-top: 0;
+        padding-left: var(--space-6);
+
+        border-top: 0;
         border-left: var(--border-default);
     }
 
-    .mountainDecoration {
-        display: block;
+    .technologyGroup {
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+
+        column-gap: var(--space-2);
+    }
+
+    .techStack {
+        gap: var(--space-3);
+    }
+
+    .focusList {
+        gap: var(--space-5);
+    }
+}
+
+/* wide desktop spacing */
+@media (min-width: 1280px) {
+    .contentLayout {
+        column-gap: var(--space-8);
+    }
+
+    .sidebar {
+        padding-left: var(--space-8);
+    }
+
+    .technologyGroup {
+        grid-template-columns: 5.25rem minmax(0, 1fr);
+
+        column-gap: var(--space-3);
+    }
+
+    .headerInformation {
+        gap: var(--space-3);
+    }
+
+    .overviewText {
+        font-size: 1.0625rem;
+    }
+}
+
+/* respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .implementationChevron,
+    .projectLink {
+        transition: none;
     }
 }

@@ -1,4 +1,4 @@
-import { assets } from '@/lib/assets';
+import { ChevronDown } from 'lucide-react';
 
 import type { Project } from '@/types/project';
 
@@ -12,36 +12,35 @@ interface ImplementationDetailsProps {
 
 export function ImplementationDetails({ project }: ImplementationDetailsProps) {
     return (
-        <div className={styles.implementation}>
-            <div className={styles.implementationSections}>
-                {project.implementation.map((section) => (
-                    <details key={section.id} className={styles.implementationSection}>
-                        <summary>
+        <div className={styles.implementationSections}>
+            {project.implementation.map((section) => (
+                <details key={section.id} className={styles.implementationSection}>
+                    <summary className={styles.implementationSummary}>
+                        <span className={styles.implementationHeading}>
                             <span className={styles.implementationTitle}>{section.title}</span>
 
-                            <span className={styles.implementationStatus}>
-                                {technicalStatusLabels[section.status]}
-                            </span>
-                        </summary>
+                            {section.status !== 'reported' && (
+                                <span className={styles.implementationStatus}>
+                                    {technicalStatusLabels[section.status]}
+                                </span>
+                            )}
+                        </span>
 
-                        <ul className={styles.implementationPoints}>
-                            {section.details.map((detail) => (
-                                <li key={detail}>{detail}</li>
-                            ))}
-                        </ul>
-                    </details>
-                ))}
-            </div>
+                        <ChevronDown
+                            size={18}
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                            className={styles.implementationChevron}
+                        />
+                    </summary>
 
-            <img
-                src={assets.illustrations.projectDetailDeveloper}
-                alt=""
-                width={800}
-                height={586}
-                loading="lazy"
-                draggable={false}
-                className={styles.detailArtwork}
-            />
+                    <ul className={styles.implementationPoints}>
+                        {section.details.map((detail) => (
+                            <li key={detail}>{detail}</li>
+                        ))}
+                    </ul>
+                </details>
+            ))}
         </div>
     );
 }

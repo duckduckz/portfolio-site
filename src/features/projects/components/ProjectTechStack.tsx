@@ -1,10 +1,14 @@
 import { skillCategories } from '@/data/skills';
 
-import type { Project, TechnicalContentStatus } from '@/types/project';
+import type { Project } from '@/types/project';
 
 import type { SkillIconId } from '@/types/skill';
 
 import { TechTag } from '@/components/ui/TechTag';
+
+import { technicalStatusLabels } from '../utils/projectStatus';
+
+import { groupTechnologies } from '../utils/technologyGroups';
 
 import styles from '../pages/ProjectDetailsPage.module.css';
 
@@ -22,53 +26,45 @@ for (const category of skillCategories) {
     }
 }
 
-const technologyGroups: readonly {
-    readonly status: TechnicalContentStatus;
-    readonly label: string;
-}[] = [
-    {
-        status: 'reported',
-        label: 'Reported technologies',
-    },
-    {
-        status: 'planned',
-        label: 'Planned technologies',
-    },
-    {
-        status: 'unconfirmed',
-        label: 'Unconfirmed technologies',
-    },
-];
+// provide icons for technologies outside the main skills collection
+skillIcons.set('Tailwind CSS', 'css');
+
+skillIcons.set('GitHub Actions', 'github');
+
+skillIcons.set('FastAPI', 'api');
+
+skillIcons.set('Qdrant', 'sql');
 
 export function ProjectTechStack({ project }: ProjectTechStackProps) {
+    const groups = groupTechnologies(project.technologies);
+
     return (
         <div className={styles.techStack}>
-            {technologyGroups.map((group) => {
-                const technologies = project.technologies.filter(
-                    (technology) => technology.status === group.status,
-                );
+            {groups.map((group) => (
+                <div key={group.id} className={styles.technologyGroup}>
+                    <h3 className={styles.groupHeading}>{group.label}</h3>
 
-                if (technologies.length === 0) {
-                    return null;
-                }
+                    <ul
+                        className={styles.technologyList}
+                        aria-label={`${group.label} technologies`}
+                    >
+                        {group.technologies.map((technology) => (
+                            <li key={technology.name} className={styles.technologyItem}>
+                                <TechTag
+                                    name={technology.name}
+                                    icon={skillIcons.get(technology.name)}
+                                />
 
-                return (
-                    <div key={group.status} className={styles.technologyGroup}>
-                        <h3 className={styles.groupHeading}>{group.label}</h3>
-
-                        <ul className={styles.technologyList}>
-                            {technologies.map((technology) => (
-                                <li key={technology.name}>
-                                    <TechTag
-                                        name={technology.name}
-                                        icon={skillIcons.get(technology.name)}
-                                    />
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                );
-            })}
+                                {technology.status !== 'reported' && (
+                                    <span className={styles.technologyStatus}>
+                                        {technicalStatusLabels[technology.status]}
+                                    </span>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
         </div>
     );
 }

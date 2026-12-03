@@ -94,41 +94,51 @@ function CloudBoardArchitectureDiagram() {
 export function SystemArchitecture({ project }: SystemArchitectureProps) {
     const architecture = project.architecture;
 
+    const hasDiagram = Boolean(architecture.image) || project.slug === 'cloudboard-arena';
+
+    const statusLabel =
+        architecture.status === 'verified' ? 'Verified architecture' : 'Conceptual architecture';
+
     return (
         <div className={styles.architecture}>
-            <p className={styles.status}>
-                {architecture.status === 'verified'
-                    ? 'Verified architecture'
-                    : 'Conceptual architecture'}
-            </p>
+            {hasDiagram && (
+                <figure className={styles.architectureFigure}>
+                    {architecture.image ? (
+                        <img
+                            src={architecture.image.src}
+                            alt={architecture.image.alt}
+                            className={styles.architectureDiagram}
+                            loading="lazy"
+                        />
+                    ) : (
+                        <CloudBoardArchitectureDiagram />
+                    )}
 
-            {architecture.image ? (
-                <img
-                    src={architecture.image.src}
-                    alt={architecture.image.alt}
-                    className={styles.architectureDiagram}
-                />
-            ) : project.slug === 'cloudboard-arena' ? (
-                <CloudBoardArchitectureDiagram />
-            ) : null}
+                    <figcaption className={styles.architectureCaption}>{statusLabel}</figcaption>
+                </figure>
+            )}
 
-            <p className={styles.architectureDescription}>{architecture.description}</p>
+            {!hasDiagram && <p className={styles.architectureCaption}>{statusLabel}</p>}
 
             <details
                 className={styles.architectureComponents}
-                open={!architecture.image && project.slug !== 'cloudboard-arena' ? true : undefined}
+                open={!hasDiagram ? true : undefined}
             >
-                <summary>Architecture components</summary>
+                <summary>Architecture notes</summary>
 
-                <ul className={styles.componentList}>
-                    {architecture.components.map((component) => (
-                        <li key={component.id}>
-                            <strong>{component.name}</strong>
+                <div className={styles.architectureNotes}>
+                    <p className={styles.architectureDescription}>{architecture.description}</p>
 
-                            <p>{component.description}</p>
-                        </li>
-                    ))}
-                </ul>
+                    <ul className={styles.componentList}>
+                        {architecture.components.map((component) => (
+                            <li key={component.id}>
+                                <strong>{component.name}</strong>
+
+                                <p>{component.description}</p>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </details>
         </div>
     );
