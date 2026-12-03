@@ -11,24 +11,31 @@ projects and contact information.
 The frontend remains independent from the applications showcased in the
 portfolio.
 
-## Application routes
+## Application routing
 
-| Route | Page |
-|---|---|
-| `/` | Home |
-| `/projects` | Projects |
-| `/projects/:slug` | Project details |
-| `/skills` | Skills |
-| `/about` | About |
-| `/contact` | Contact |
-| `*` | Not found |
+The portfolio uses a continuous scrolling layout containing five
+main sections:
 
-The website contains five main navigation destinations.
+- Home
+- Projects
+- Skills
+- About
+- Contact
 
-All individual project details reuse the same dynamic page component.
+The main portfolio is served at `/`.
 
-Professional experience and education are presented through the public
-resume rather than separate website pages.
+Each section is accessible through a URL fragment such as
+`/#projects` or `/#skills`.
+
+The sticky navigation highlights the currently visible section.
+Selecting a navigation link scrolls to the corresponding section.
+
+Project details remain independently accessible through
+`/projects/:slug`.
+
+Legacy main-page paths redirect to their corresponding sections.
+
+The shared header and footer are owned by RootLayout.
 
 ## Architecture approach
 

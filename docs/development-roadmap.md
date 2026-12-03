@@ -17,10 +17,11 @@
 - [x] Phase 6: routing, navigation and shared layout
 - [x] Phase 7: Home page
 - [x] Phase 8: interactive Projects carousel
-- [ ] Phase 9: resizable Project Details page
-- [ ] Phase 10: Skills page and optional constellations
-- [ ] Phase 11: About page
-- [ ] Phase 12: Contact page and resume download
+- [x] Phase 9: resizable Project Details page
+- [x] Phase 9B: continuous portfolio layout and scroll navigation
+- [ ] Phase 10: Skills section and interactive constellations
+- [ ] Phase 11: About section
+- [ ] Phase 12: Contact section and resume download
 
 ## Quality and optimization
 
