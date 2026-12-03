@@ -12,6 +12,8 @@ import type { Project } from '@/types/project';
 
 import { SystemArchitecture } from './SystemArchitecture';
 
+import { historyAssistant } from '@/data/projects/historyAssistant';
+
 describe('SystemArchitecture', () => {
     it('renders the CloudBoard Arena architecture diagram', () => {
         render(<SystemArchitecture project={cloudboardArena} />);
@@ -107,5 +109,28 @@ describe('SystemArchitecture', () => {
         render(<SystemArchitecture project={project} />);
 
         expect(screen.getByText('Verified architecture')).toBeInTheDocument();
+    });
+
+    it('renders the HistoryAssistant conceptual architecture', () => {
+        render(
+            <SystemArchitecture project={historyAssistant} />,
+        );
+
+        const diagram = screen.getByRole('img', {
+            name: /Conceptual analytics architecture/i,
+        });
+
+        expect(diagram).toHaveAttribute(
+            'src',
+            historyAssistant.architecture.image?.src,
+        );
+
+        expect(
+            screen.getByText('Conceptual architecture'),
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByText('Architecture notes').closest('details'),
+        ).not.toHaveAttribute('open');
     });
 });

@@ -16,6 +16,8 @@ import type { Project } from '@/types/project';
 
 import { ProjectHeader } from './ProjectHeader';
 
+import { historyAssistant } from '@/data/projects/historyAssistant';
+
 describe('ProjectHeader', () => {
     it('renders the project name and tagline', () => {
         renderWithRouter(<ProjectHeader project={cloudboardArena} />);
@@ -44,6 +46,83 @@ describe('ProjectHeader', () => {
                 name: 'All Projects',
             }),
         ).toHaveAttribute('href', sectionPaths.projects);
+    });
+
+    it('renders the company and internship period', () => {
+        renderWithRouter(
+            <ProjectHeader project={historyAssistant} />,
+        );
+
+        expect(
+            screen.getByRole('heading', {
+                level: 1,
+                name: 'HistoryAssistant',
+            }),
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByText(
+                'Televic Healthcare · Internship',
+            ),
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByText('February – June 2026'),
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByText('Prototype', {
+                exact: true,
+            }),
+        ).toBeInTheDocument();
+    });
+
+    it('explains why company project links are unavailable', () => {
+        renderWithRouter(
+            <ProjectHeader project={historyAssistant} />,
+        );
+
+        expect(
+            screen.getByText(
+                /source code and live demonstration are not publicly shared/i,
+            ),
+        ).toBeInTheDocument();
+
+        expect(
+            screen.queryByRole('link', {
+                name: 'GitHub',
+            }),
+        ).not.toBeInTheDocument();
+
+        expect(
+            screen.queryByRole('link', {
+                name: 'Live Website',
+            }),
+        ).not.toBeInTheDocument();
+
+        expect(
+            screen.queryByRole('group', {
+                name: 'External project links',
+            }),
+        ).not.toBeInTheDocument();
+    });
+
+    it('does not display internship information for personal projects', () => {
+        renderWithRouter(
+            <ProjectHeader project={cloudboardArena} />,
+        );
+
+        expect(
+            screen.queryByText(
+                'Televic Healthcare · Internship',
+            ),
+        ).not.toBeInTheDocument();
+
+        expect(
+            screen.queryByText(
+                /company project/i,
+            ),
+        ).not.toBeInTheDocument();
     });
 
     it('renders dedicated header artwork when configured', () => {

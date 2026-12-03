@@ -24,7 +24,9 @@ describe('ProjectCarousel', () => {
     it('selects the next project', async () => {
         const user = userEvent.setup();
 
-        renderWithRouter(<ProjectCarousel projects={projects} />);
+        renderWithRouter(
+            <ProjectCarousel projects={projects} />,
+        );
 
         await user.click(
             screen.getByRole('button', {
@@ -34,7 +36,7 @@ describe('ProjectCarousel', () => {
 
         expect(
             screen.getByRole('link', {
-                name: 'Explore project: CraftPattern AI',
+                name: 'Explore project: HistoryAssistant',
             }),
         ).toBeInTheDocument();
     });
@@ -80,19 +82,19 @@ describe('ProjectCarousel', () => {
     it('supports keyboard selection and maintains focus', async () => {
         const user = userEvent.setup();
 
-        renderWithRouter(<ProjectCarousel projects={projects} />);
+        renderWithRouter(
+            <ProjectCarousel projects={projects} />,
+        );
 
-        screen
-            .getByRole('link', {
-                name: 'Explore project: CloudBoard Arena',
-            })
-            .focus();
+        screen.getByRole('link', {
+            name: 'Explore project: CloudBoard Arena',
+        }).focus();
 
         await user.keyboard('{ArrowRight}');
 
         expect(
             screen.getByRole('link', {
-                name: 'Explore project: CraftPattern AI',
+                name: 'Explore project: HistoryAssistant',
             }),
         ).toHaveFocus();
     });
@@ -101,5 +103,61 @@ describe('ProjectCarousel', () => {
         renderWithRouter(<ProjectCarousel projects={[]} />);
 
         expect(screen.getByText('No projects are available yet.')).toBeInTheDocument();
+    });
+
+    it('provides pagination for every registered project', () => {
+        renderWithRouter(
+            <ProjectCarousel projects={projects} />,
+        );
+
+        const paginationButtons = screen.getAllByRole(
+            'button',
+            {
+                name: /^Show /,
+            },
+        );
+
+        expect(paginationButtons).toHaveLength(
+            projects.length,
+        );
+
+        for (const project of projects) {
+            expect(
+                screen.getByRole('button', {
+                    name: `Show ${project.name}`,
+                }),
+            ).toBeInTheDocument();
+        }
+    });
+
+    it('displays the internship context on the selected project card', async () => {
+        const user = userEvent.setup();
+
+        renderWithRouter(
+            <ProjectCarousel projects={projects} />,
+        );
+
+        await user.click(
+            screen.getByRole('button', {
+                name: 'Show HistoryAssistant',
+            }),
+        );
+
+        const projectLink = screen.getByRole('link', {
+            name: 'Explore project: HistoryAssistant',
+        });
+
+        expect(projectLink).toHaveAttribute(
+            'href',
+            '/projects/history-assistant',
+        );
+
+        expect(projectLink).toHaveTextContent(
+            'Televic Healthcare',
+        );
+
+        expect(projectLink).toHaveTextContent(
+            'Internship',
+        );
     });
 });

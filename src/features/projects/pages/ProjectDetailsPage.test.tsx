@@ -15,6 +15,7 @@ import { getProjectLinks } from '@/lib/projectLinks';
 import { renderWithRouter } from '@/test/renderWithRouter';
 
 import { ProjectDetailsPage } from './ProjectDetailsPage';
+import { historyAssistant } from '@/data/projects/historyAssistant';
 
 function renderProjectPage(slug: string) {
     return renderWithRouter(
@@ -117,6 +118,93 @@ describe('ProjectDetailsPage', () => {
         expect(within(overview).getByText(cloudboardArena.overview)).toBeInTheDocument();
 
         expect(within(overview).queryByRole('img')).not.toBeInTheDocument();
+    });
+
+    it('renders the complete internship project overview', () => {
+        renderProjectPage('history-assistant');
+
+        const overview = screen.getByRole('region', {
+            name: 'Overview',
+        });
+
+        expect(
+            within(overview).getByText(
+                historyAssistant.overview,
+            ),
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByText(
+                'Televic Healthcare · Internship',
+            ),
+        ).toBeInTheDocument();
+    });
+
+    it('renders the complete internship technology stack', () => {
+        renderProjectPage('history-assistant');
+
+        const techStack = screen.getByRole('region', {
+            name: /^Tech Stack$/,
+        });
+
+        for (const technology of historyAssistant.technologies) {
+            expect(
+                within(techStack).getByText(
+                    technology.name,
+                    {
+                        exact: true,
+                    },
+                ),
+            ).toBeInTheDocument();
+        }
+    });
+
+    it('renders the internship engineering focus', () => {
+        renderProjectPage('history-assistant');
+
+        const focus = screen.getByRole('region', {
+            name: 'Engineering Focus',
+        });
+
+        expect(
+            within(focus).getAllByRole('listitem'),
+        ).toHaveLength(
+            historyAssistant.engineeringFocus.length,
+        );
+
+        for (const item of historyAssistant.engineeringFocus) {
+            expect(
+                within(focus).getByRole('heading', {
+                    level: 3,
+                    name: item.title,
+                }),
+            ).toBeInTheDocument();
+        }
+    });
+
+    it('does not display external company project links', () => {
+        renderProjectPage('history-assistant');
+
+        expect(
+            screen.queryByRole('link', {
+                name: 'GitHub',
+            }),
+        ).not.toBeInTheDocument();
+
+        expect(
+            screen.queryByRole('link', {
+                name: 'Live Website',
+            }),
+        ).not.toBeInTheDocument();
+
+        expect(
+            screen.getByRole('link', {
+                name: 'All Projects',
+            }),
+        ).toHaveAttribute(
+            'href',
+            sectionPaths.projects,
+        );
     });
 
     it('provides a link back to the projects section', () => {

@@ -7,6 +7,7 @@ import { assets } from '@/lib/assets';
 import { getProjectLinks } from '@/lib/projectLinks';
 
 import type { Project } from '@/types/project';
+import { historyAssistant } from '@/data/projects/historyAssistant';
 
 describe('Portfolio projects', () => {
     it('defines unique project identifiers and valid slugs', () => {
@@ -27,6 +28,47 @@ describe('Portfolio projects', () => {
 
             expect(getProjectPath(project.slug)).toBe(`/projects/${project.slug}`);
         }
+    });
+
+    it('includes HistoryAssistant as the second portfolio project', () => {
+        expect(projects[1]?.slug).toBe('history-assistant');
+
+        expect(projects).toContain(historyAssistant);
+    });
+
+    it('defines the HistoryAssistant internship information', () => {
+        expect(historyAssistant.internship).toEqual({
+            organization: 'Televic Healthcare',
+            period: 'February – June 2026',
+        });
+
+        expect(historyAssistant.status).toBe('prototype');
+    });
+
+    it('does not expose company project URLs', () => {
+        expect(historyAssistant.githubUrl).toBeUndefined();
+
+        expect(historyAssistant.liveUrl).toBeUndefined();
+
+        expect(
+            getProjectLinks(historyAssistant),
+        ).toEqual([]);
+    });
+
+    it('defines the HistoryAssistant architecture illustration', () => {
+        expect(
+            historyAssistant.architecture.image?.src,
+        ).toBe(
+            assets.projectDiagrams.historyAssistant,
+        );
+
+        expect(
+            historyAssistant.architecture.image?.alt.trim().length,
+        ).toBeGreaterThan(0);
+
+        expect(
+            historyAssistant.architecture.status,
+        ).toBe('design');
     });
 
     it('defines up to four featured technologies from the full stack', () => {
@@ -167,6 +209,26 @@ describe('getProjectLinks', () => {
                 href: 'https://example.com/source',
             },
         ]);
+    });
+
+    it('returns no external links for internship projects', () => {
+        expect(
+            getProjectLinks(historyAssistant),
+        ).toEqual([]);
+    });
+
+    it('prevents internship project links from being rendered accidentally', () => {
+        const internshipProject: Project = {
+            ...historyAssistant,
+
+            githubUrl: 'https://example.com/source',
+
+            liveUrl: 'https://example.com/application',
+        };
+
+        expect(
+            getProjectLinks(internshipProject),
+        ).toEqual([]);
     });
 
     it('returns only the github link when no live URL exists', () => {

@@ -146,4 +146,42 @@ describe('App', () => {
             ).toHaveAttribute('href', '/');
         },
     );
+
+    it.each([
+        [
+            '/projects/cloudboard-arena',
+            'CloudBoard Arena',
+        ],
+        [
+            '/projects/history-assistant',
+            'HistoryAssistant',
+        ],
+        [
+            '/projects/craftpattern-ai',
+            'CraftPattern AI',
+        ],
+        [
+            '/projects/mtg-rules-assistant',
+            'MTG Rules Assistant',
+        ],
+        [
+            '/projects/invariant-guardian',
+            'Invariant Guardian',
+        ],
+    ])('renders the independent project detail route %s', (path, heading) => {
+        renderWithRouter(<App />, [path]);
+
+        expect(
+            screen.getByRole('heading', {
+                level: 1,
+                name: heading,
+            }),
+        ).toBeInTheDocument();
+
+        expect(
+            screen.queryByRole('region', {
+                name: 'Home',
+            }),
+        ).not.toBeInTheDocument();
+    });
 });
