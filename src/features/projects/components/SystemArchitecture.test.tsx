@@ -1,0 +1,111 @@
+import { render, screen } from '@testing-library/react';
+
+import userEvent from '@testing-library/user-event';
+
+import { describe, expect, it } from 'vitest';
+
+import { cloudboardArena } from '@/data/projects/cloudboardArena';
+
+import { invariantGuardian } from '@/data/projects/invariantGuardian';
+
+import type { Project } from '@/types/project';
+
+import { SystemArchitecture } from './SystemArchitecture';
+
+describe('SystemArchitecture', () => {
+    it('renders the CloudBoard Arena architecture diagram', () => {
+        render(<SystemArchitecture project={cloudboardArena} />);
+
+        expect(
+            screen.getByRole('img', {
+                name: /Conceptual CloudBoard Arena architecture/i,
+            }),
+        ).toBeInTheDocument();
+    });
+
+    it('identifies conceptual architecture', () => {
+        render(<SystemArchitecture project={cloudboardArena} />);
+
+        expect(screen.getByText('Conceptual architecture')).toBeInTheDocument();
+    });
+
+    it('keeps architecture notes collapsed when a diagram exists', () => {
+        render(<SystemArchitecture project={cloudboardArena} />);
+
+        const notes = screen.getByText('Architecture notes');
+
+        expect(notes.closest('details')).not.toHaveAttribute('open');
+    });
+
+    it('expands architecture notes when selected', async () => {
+        const user = userEvent.setup();
+
+        render(<SystemArchitecture project={cloudboardArena} />);
+
+        const notes = screen.getByText('Architecture notes');
+
+        await user.click(notes);
+
+        expect(notes.closest('details')).toHaveAttribute('open');
+
+        expect(screen.getByText(cloudboardArena.architecture.description)).toBeVisible();
+    });
+
+    it('displays architecture notes when no diagram exists', () => {
+        render(<SystemArchitecture project={invariantGuardian} />);
+
+        const notes = screen.getByText('Architecture notes');
+
+        expect(notes.closest('details')).toHaveAttribute('open');
+
+        expect(screen.getByText(invariantGuardian.architecture.description)).toBeVisible();
+
+        for (const component of invariantGuardian.architecture.components) {
+            expect(
+                screen.getByText(component.name, {
+                    exact: true,
+                }),
+            ).toBeVisible();
+        }
+    });
+
+    it('renders a configured architecture image', () => {
+        const project: Project = {
+            ...cloudboardArena,
+
+            architecture: {
+                ...cloudboardArena.architecture,
+
+                image: {
+                    src: '/assets/diagrams/example.svg',
+
+                    alt: 'Example system architecture',
+                },
+            },
+        };
+
+        render(<SystemArchitecture project={project} />);
+
+        expect(
+            screen.getByRole('img', {
+                name: 'Example system architecture',
+            }),
+        ).toHaveAttribute('src', project.architecture.image?.src);
+    });
+
+    it('identifies verified architecture when configured', () => {
+        const project: Project = {
+            ...cloudboardArena,
+
+            architecture: {
+                ...cloudboardArena.architecture,
+
+                status: 'verified',
+            },
+        };
+
+        render(<SystemArchitecture project={project} />);
+
+        expect(screen.getByText('Verified architecture')).toBeInTheDocument();
+    });
+});

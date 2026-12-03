@@ -1,8 +1,4 @@
-import {
-    describe,
-    expect,
-    it,
-} from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { projects } from '@/data/projects';
 
@@ -10,54 +6,138 @@ import { cloudboardArena } from '@/data/projects/cloudboardArena';
 
 import { invariantGuardian } from '@/data/projects/invariantGuardian';
 
-import {
-    getTechnologyGroup,
-    groupTechnologies,
-} from './technologyGroups';
+import type { ProjectTechnology } from '@/types/project';
 
-describe('getTechnologyGroup', () => {
-    it('places frontend technologies in the frontend group', () => {
-        expect(
-            getTechnologyGroup({
-                name: 'React',
-                category: 'frontend',
-                status: 'reported',
-            }),
-        ).toBe('frontend');
-    });
-
-    it('places styling technologies in their own group', () => {
-        expect(
-            getTechnologyGroup({
-                name: 'Tailwind CSS',
-                category: 'frontend',
-                status: 'reported',
-            }),
-        ).toBe('styling');
-    });
-
-    it('groups real-time technologies with backend technologies', () => {
-        expect(
-            getTechnologyGroup({
-                name: 'SignalR',
-                category: 'realtime',
-                status: 'reported',
-            }),
-        ).toBe('backend');
-    });
-
-    it('preserves database technologies', () => {
-        expect(
-            getTechnologyGroup({
-                name: 'PostgreSQL',
-                category: 'database',
-                status: 'reported',
-            }),
-        ).toBe('database');
-    });
-});
+import { getTechnologyGroup, groupTechnologies } from './technologyGroups';
 
 describe('groupTechnologies', () => {
     it('returns an empty collection when no technologies exist', () => {
         expect(groupTechnologies([])).toEqual([]);
     });
+
+    it('groups frontend technologies together', () => {
+        const groups = groupTechnologies(cloudboardArena.technologies);
+
+        const frontend = groups.find((group) => group.id === 'frontend');
+
+        expect(frontend?.technologies.map((technology) => technology.name)).toEqual([
+            'React',
+            'TypeScript',
+            'Vite',
+        ]);
+    });
+
+    it('places styling technologies in a separate group', () => {
+        const groups = groupTechnologies(cloudboardArena.technologies);
+
+        const styling = groups.find((group) => group.id === 'styling');
+
+        expect(styling?.label).toBe('Styling');
+
+        expect(styling?.technologies.map((technology) => technology.name)).toEqual([
+            'Tailwind CSS',
+        ]);
+    });
+
+    it('groups real-time technologies with backend technologies', () => {
+        const groups = groupTechnologies(cloudboardArena.technologies);
+
+        const backend = groups.find((group) => group.id === 'backend');
+
+        expect(backend?.technologies.map((technology) => technology.name)).toEqual([
+            'C#',
+            'ASP.NET Core',
+            'Entity Framework Core',
+            'SignalR',
+        ]);
+    });
+
+    it('preserves the original technology status', () => {
+        const groups = groupTechnologies(cloudboardArena.technologies);
+
+        const devOps = groups.find((group) => group.id === 'infrastructure');
+
+        const githubActions = devOps?.technologies.find(
+            (technology) => technology.name === 'GitHub Actions',
+        );
+
+        expect(githubActions?.status).toBe('planned');
+    });
+
+    it('returns groups in a consistent display order', () => {
+        const groups = groupTechnologies(cloudboardArena.technologies);
+
+        expect(groups.map((group) => group.id)).toEqual([
+            'frontend',
+            'styling',
+            'backend',
+            'database',
+            'infrastructure',
+            'testing',
+        ]);
+    });
+
+    it('does not render empty technology groups', () => {
+        const groups = groupTechnologies(invariantGuardian.technologies);
+
+        expect(groups.some((group) => group.id === 'frontend')).toBe(false);
+
+        expect(groups.some((group) => group.id === 'database')).toBe(false);
+
+        expect(groups.every((group) => group.technologies.length > 0)).toBe(true);
+    });
+
+    it.each(projects)('preserves every technology for $name', (project) => {
+        const groups = groupTechnologies(project.technologies);
+
+        const groupedTechnologies = groups.flatMap((group) => group.technologies);
+
+        expect(groupedTechnologies).toHaveLength(project.technologies.length);
+
+        expect(groupedTechnologies).toEqual(
+            expect.arrayContaining([...project.technologies]),
+        );
+    });
+
+    it('does not modify the original technology collection', () => {
+        const originalTechnologies = cloudboardArena.technologies.map((technology) => ({
+            ...technology,
+        }));
+
+        groupTechnologies(cloudboardArena.technologies);
+
+        expect(cloudboardArena.technologies).toEqual(originalTechnologies);
+    });
+});
+
+describe('getTechnologyGroup', () => {
+    it('maps real-time technologies to the backend group', () => {
+        const technology: ProjectTechnology = {
+            name: 'SignalR',
+            category: 'realtime',
+            status: 'reported',
+        };
+
+        expect(getTechnologyGroup(technology)).toBe('backend');
+    });
+
+    it('maps frontend styling technologies to the styling group', () => {
+        const technology: ProjectTechnology = {
+            name: 'Tailwind CSS',
+            category: 'frontend',
+            status: 'reported',
+        };
+
+        expect(getTechnologyGroup(technology)).toBe('styling');
+    });
+
+    it('preserves ordinary technology categories', () => {
+        const technology: ProjectTechnology = {
+            name: 'PostgreSQL',
+            category: 'database',
+            status: 'reported',
+        };
+
+        expect(getTechnologyGroup(technology)).toBe('database');
+    });
+});

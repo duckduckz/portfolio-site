@@ -43,14 +43,15 @@ describe('ProjectDetailsPage', () => {
         expect(screen.getByText(cloudboardArena.tagline)).toBeInTheDocument();
     });
 
-    it('renders all four technical sections', () => {
+    it('renders all five editorial content sections', () => {
         renderProjectPage('cloudboard-arena');
 
         for (const heading of [
-            'Project Overview',
-            'Tech Stack',
+            'Overview',
             'System Architecture',
             'Implementation Details',
+            'Tech Stack',
+            'Engineering Focus',
         ]) {
             expect(
                 screen.getByRole('heading', {
@@ -59,6 +60,63 @@ describe('ProjectDetailsPage', () => {
                 }),
             ).toBeInTheDocument();
         }
+    });
+
+    it('renders the numbered primary content sections', () => {
+        renderProjectPage('cloudboard-arena');
+
+        const overview = screen.getByRole('heading', {
+            level: 2,
+            name: 'Overview',
+        });
+
+        const architecture = screen.getByRole('heading', {
+            level: 2,
+            name: 'System Architecture',
+        });
+
+        const implementation = screen.getByRole('heading', {
+            level: 2,
+            name: 'Implementation Details',
+        });
+
+        expect(overview).toHaveTextContent('01');
+
+        expect(architecture).toHaveTextContent('02');
+
+        expect(implementation).toHaveTextContent('03');
+    });
+
+    it('renders technology information in the sidebar', () => {
+        renderProjectPage('cloudboard-arena');
+
+        const sidebar = screen.getByRole('complementary', {
+            name: 'Project technical information',
+        });
+
+        expect(
+            within(sidebar).getByRole('region', {
+                name: 'Tech Stack',
+            }),
+        ).toBeInTheDocument();
+
+        expect(
+            within(sidebar).getByRole('region', {
+                name: 'Engineering Focus',
+            }),
+        ).toBeInTheDocument();
+    });
+
+    it('renders the complete project overview', () => {
+        renderProjectPage('cloudboard-arena');
+
+        const overview = screen.getByRole('region', {
+            name: 'Overview',
+        });
+
+        expect(within(overview).getByText(cloudboardArena.overview)).toBeInTheDocument();
+
+        expect(within(overview).queryByRole('img')).not.toBeInTheDocument();
     });
 
     it('provides a link back to the projects section', () => {
@@ -70,6 +128,7 @@ describe('ProjectDetailsPage', () => {
             }),
         ).toHaveAttribute('href', sectionPaths.projects);
     });
+
     it('renders every technology in the full technology stack', () => {
         renderProjectPage('cloudboard-arena');
 
@@ -79,10 +138,31 @@ describe('ProjectDetailsPage', () => {
 
         for (const technology of cloudboardArena.technologies) {
             expect(
-                within(techStack).getAllByText(technology.name, {
+                within(techStack).getByText(technology.name, {
                     exact: true,
-                }).length,
-            ).toBeGreaterThan(0);
+                }),
+            ).toBeInTheDocument();
+        }
+    });
+
+    it('renders the engineering focus items', () => {
+        renderProjectPage('cloudboard-arena');
+
+        const focus = screen.getByRole('region', {
+            name: 'Engineering Focus',
+        });
+
+        expect(within(focus).getAllByRole('listitem')).toHaveLength(
+            cloudboardArena.engineeringFocus.length,
+        );
+
+        for (const item of cloudboardArena.engineeringFocus) {
+            expect(
+                within(focus).getByRole('heading', {
+                    level: 3,
+                    name: item.title,
+                }),
+            ).toBeInTheDocument();
         }
     });
 
@@ -104,6 +184,20 @@ describe('ProjectDetailsPage', () => {
                 expect(renderedLink).not.toBeInTheDocument();
             }
         }
+    });
+
+    it('does not render the old resizable workspace', () => {
+        renderProjectPage('cloudboard-arena');
+
+        expect(screen.queryByTestId('project-panel-grid')).not.toBeInTheDocument();
+
+        expect(
+            screen.queryByRole('button', {
+                name: 'Reset layout',
+            }),
+        ).not.toBeInTheDocument();
+
+        expect(screen.queryByText('Drag the dividers to resize panels.')).not.toBeInTheDocument();
     });
 
     it('renders not found for an invalid project slug', () => {
