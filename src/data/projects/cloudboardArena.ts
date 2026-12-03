@@ -10,6 +10,7 @@ export const cloudboardArena: Project = {
     name: 'CloudBoard Arena',
 
     tagline: 'Real-time multiplayer Gomoku platform.',
+    liveUrl: 'https://cloudboard.yayazhang.dev',
 
     illustration: assets.projects.cloudboardArena,
 
