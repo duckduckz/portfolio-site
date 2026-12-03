@@ -125,18 +125,6 @@ body {
     line-height: var(--line-height-compact);
 }
 
-/* outlined typography
-.type-outline {
-    color: var(--color-text);
-}
-
-@supports (-webkit-text-stroke: 1px black) {
-    .type-outline {
-        -webkit-text-fill-color: transparent;
-        -webkit-text-stroke: 1px currentColor;
-    }
-} */
-
 @media (min-width: 1024px) {
     @supports (-webkit-text-stroke: 1px black) {
         .type-outline {
