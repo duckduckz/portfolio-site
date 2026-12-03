@@ -18,7 +18,10 @@
 - [x] Phase 7: Home page
 - [x] Phase 8: interactive Projects carousel
 - [x] Phase 9: resizable Project Details page
-- [x] Phase 9B: continuous portfolio layout and scroll navigation
+- [x] Phase 9: initial Project Details implementation
+- [x] Phase 9B: continuous scrolling portfolio
+- [x] Phase 9C: editorial Project Details redesign
+- [x] Phase 9D: HistoryAssistant internship project
 - [ ] Phase 10: Skills section and interactive constellations
 - [ ] Phase 11: About section
 - [ ] Phase 12: Contact section and resume download

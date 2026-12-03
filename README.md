@@ -22,13 +22,20 @@ developer and cat illustrations.
 
 ## Featured projects
 
-- CloudBoard Arena
-- CraftPattern AI
-- MTG Rules Assistant
-- Invariant Guardian
+| Project | Description |
+| --- | --- |
+| CloudBoard Arena | Real-time multiplayer Gomoku platform |
+| HistoryAssistant | AI-assisted healthcare analytics internship project |
+| CraftPattern AI | AI-assisted craft pattern application |
+| MTG Rules Assistant | Retrieval-augmented game rules assistant |
+| Invariant Guardian | AI-assisted software consistency verification |
 
-Project descriptions distinguish existing functionality from planned
-or unconfirmed functionality.
+HistoryAssistant was developed during an internship at
+Televic Healthcare.
+
+Its portfolio entry presents a generalized overview of the
+project and my technical contributions. Company source code,
+internal data and live demonstrations are not publicly shared.
 
 ## Technology stack
 
