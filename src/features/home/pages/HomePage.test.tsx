@@ -39,7 +39,6 @@ describe('HomePage', () => {
         ).toHaveLength(1);
     });
 
-
     it('renders the name without a decorative cursor', () => {
         renderWithRouter(<HomePage />);
 
@@ -58,9 +57,7 @@ describe('HomePage', () => {
             name: 'Social links',
         });
 
-        expect(
-            within(socialList).getAllByRole('link'),
-        ).toHaveLength(socialLinks.length);
+        expect(within(socialList).getAllByRole('link')).toHaveLength(socialLinks.length);
 
         for (const link of socialLinks) {
             expect(

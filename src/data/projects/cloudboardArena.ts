@@ -229,4 +229,62 @@ export const cloudboardArena: Project = {
             ],
         },
     ],
+
+    engineeringFocus: [
+        {
+            id: 'real-time-gameplay',
+
+            title: 'Real-time gameplay',
+
+            description: 'Consistent game-state synchronization through SignalR.',
+
+            icon: 'gameplay',
+
+            implementationId: 'multiplayer',
+        },
+        {
+            id: 'room-management',
+
+            title: 'Room management',
+
+            description: 'Room-based multiplayer sessions and player coordination.',
+
+            icon: 'layers',
+
+            implementationId: 'multiplayer',
+        },
+        {
+            id: 'competitive-rankings',
+
+            title: 'Rankings',
+
+            description: 'Player statistics, game results and competitive rankings.',
+
+            icon: 'rankings',
+
+            implementationId: 'social',
+        },
+        {
+            id: 'account-security',
+
+            title: 'Authentication',
+
+            description: 'JWT authentication, refresh tokens and protected operations.',
+
+            icon: 'security',
+
+            implementationId: 'authentication',
+        },
+        {
+            id: 'containerized-environments',
+
+            title: 'Dockerized deployment',
+
+            description: 'Separate containerized development, testing and production environments.',
+
+            icon: 'deployment',
+
+            implementationId: 'testing',
+        },
+    ],
 };

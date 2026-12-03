@@ -200,4 +200,32 @@ describe('getProjectLinks', () => {
             },
         ]);
     });
+
+    it('defines valid engineering focus items for every project', () => {
+        for (const project of projects) {
+            expect(
+                project.engineeringFocus.length,
+                `${project.name} must define engineering focus items`,
+            ).toBeGreaterThan(0);
+
+            const ids = project.engineeringFocus.map((item) => item.id);
+
+            expect(new Set(ids).size).toBe(ids.length);
+
+            const implementationIds = project.implementation.map((section) => section.id);
+
+            for (const item of project.engineeringFocus) {
+                expect(item.id.trim().length).toBeGreaterThan(0);
+
+                expect(item.title.trim().length).toBeGreaterThan(0);
+
+                expect(item.description.trim().length).toBeGreaterThan(0);
+
+                expect(
+                    implementationIds,
+                    `${project.name}: invalid implementation reference for ${item.title}`,
+                ).toContain(item.implementationId);
+            }
+        }
+    });
 });

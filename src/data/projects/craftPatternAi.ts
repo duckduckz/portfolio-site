@@ -91,6 +91,42 @@ export const craftPatternAi: Project = {
         ],
     },
 
+    engineeringFocus: [
+        {
+            id: 'pattern-calculations',
+
+            title: 'Pattern calculations',
+
+            description: 'Deterministic calculations for structured craft patterns.',
+
+            icon: 'code',
+
+            implementationId: 'pattern-generation',
+        },
+        {
+            id: 'ai-guidance',
+
+            title: 'AI-assisted guidance',
+
+            description: 'Contextual explanations based on structured pattern information.',
+
+            icon: 'ai',
+
+            implementationId: 'ai-assistance',
+        },
+        {
+            id: 'pattern-validation',
+
+            title: 'Validation and consistency',
+
+            description: 'Consistency checks between pattern calculations and AI explanations.',
+
+            icon: 'validation',
+
+            implementationId: 'validation',
+        },
+    ],
+
     implementation: [
         {
             id: 'pattern-generation',

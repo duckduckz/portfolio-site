@@ -103,6 +103,54 @@ export const invariantGuardian: Project = {
         ],
     },
 
+    engineeringFocus: [
+        {
+            id: 'global-invariants',
+
+            title: 'System-wide invariants',
+
+            description: 'Machine-readable business rules and cross-component constraints.',
+
+            icon: 'layers',
+
+            implementationId: 'invariant-modeling',
+        },
+        {
+            id: 'agent-verification',
+
+            title: 'Multi-agent verification',
+
+            description: 'Specialized agents for analyzing software component consistency.',
+
+            icon: 'ai',
+
+            implementationId: 'agent-verification',
+        },
+        {
+            id: 'evidence-validation',
+
+            title: 'Evidence-based validation',
+
+            description:
+                'Structured findings supported by source evidence and deterministic checks.',
+
+            icon: 'validation',
+
+            implementationId: 'evidence-validation',
+        },
+        {
+            id: 'development-workflow',
+
+            title: 'Development integration',
+
+            description: 'Integration of verification into Git-based development workflows.',
+
+            icon: 'code',
+
+            implementationId: 'github-integration',
+        },
+    ],
+
     implementation: [
         {
             id: 'invariant-modeling',

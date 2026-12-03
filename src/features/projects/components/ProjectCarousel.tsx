@@ -166,7 +166,6 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
             <p className="visually-hidden" aria-live="polite" aria-atomic="true">
                 {activeProject.name}, project {activeIndex + 1} of {projects.length}
             </p>
-
         </section>
     );
 }

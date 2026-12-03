@@ -24,7 +24,6 @@ export function ProjectsPage() {
             />
 
             <ProjectCarousel projects={projects} />
-
         </div>
     );
 }

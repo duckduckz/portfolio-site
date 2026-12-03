@@ -12,14 +12,9 @@ import styles from '../pages/HomePage.module.css';
 export function HeroIntroduction() {
     return (
         <div className={styles.introduction}>
-            <p className={`type-label ${styles.sectionLabel}`}>
-                01 / HOME
-            </p>
+            <p className={`type-label ${styles.sectionLabel}`}>01 / HOME</p>
 
-            <h1
-                id="home-name"
-                className={`type-hero-name ${styles.name}`}
-            >
+            <h1 id="home-name" className={`type-hero-name ${styles.name}`}>
                 {profile.name}
             </h1>
 
@@ -31,17 +26,10 @@ export function HeroIntroduction() {
                 <div className={styles.actions}>
                     <ButtonLink to={sectionPaths.projects}>
                         Explore my work
-
-                        <ArrowUpRight
-                            size={22}
-                            aria-hidden="true"
-                        />
+                        <ArrowUpRight size={22} aria-hidden="true" />
                     </ButtonLink>
 
-                    <ButtonLink
-                        to={sectionPaths.about}
-                        variant="text"
-                    >
+                    <ButtonLink to={sectionPaths.about} variant="text">
                         About me
                     </ButtonLink>
                 </div>

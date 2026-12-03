@@ -105,6 +105,53 @@ export const mtgRulesAssistant: Project = {
         ],
     },
 
+    engineeringFocus: [
+        {
+            id: 'document-indexing',
+
+            title: 'Data indexing',
+
+            description: 'Preparation of game rules and card information for retrieval.',
+
+            icon: 'database',
+
+            implementationId: 'data-processing',
+        },
+        {
+            id: 'context-retrieval',
+
+            title: 'Context retrieval',
+
+            description: 'Retrieval of relevant rule information before answer generation.',
+
+            icon: 'search',
+
+            implementationId: 'retrieval',
+        },
+        {
+            id: 'grounded-generation',
+
+            title: 'Grounded AI responses',
+
+            description: 'Language-model responses supported by retrieved context.',
+
+            icon: 'ai',
+
+            implementationId: 'retrieval',
+        },
+        {
+            id: 'answer-quality',
+
+            title: 'Answer evaluation',
+
+            description: 'Assessment of retrieved context and answer consistency.',
+
+            icon: 'validation',
+
+            implementationId: 'evaluation',
+        },
+    ],
+
     implementation: [
         {
             id: 'data-processing',

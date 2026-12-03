@@ -40,13 +40,11 @@
     letter-spacing: 0.02em;
 }
 
-
 .name {
     font-size: clamp(2.75rem, 4.7vw, 5rem);
 
     overflow-wrap: anywhere;
 }
-
 
 .description {
     max-width: 36rem;
@@ -205,7 +203,6 @@
     .introduction {
         gap: var(--space-6);
     }
-
 
     .heroArtwork {
         justify-content: center;

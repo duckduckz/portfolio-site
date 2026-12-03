@@ -56,6 +56,36 @@ export interface ImplementationSection {
     readonly details: readonly string[];
 }
 
+export type EngineeringFocusIcon =
+    | 'gameplay'
+    | 'layers'
+    | 'rankings'
+    | 'security'
+    | 'deployment'
+    | 'ai'
+    | 'database'
+    | 'search'
+    | 'code'
+    | 'validation';
+
+export interface EngineeringFocusItem {
+    readonly id: string;
+
+    readonly title: string;
+
+    readonly description: string;
+
+    readonly icon: EngineeringFocusIcon;
+
+    readonly implementationId: string;
+}
+
+export interface ProjectHeaderIllustration {
+    readonly src: string;
+
+    readonly alt: string;
+}
+
 export interface Project {
     readonly id: string;
 
@@ -69,6 +99,8 @@ export interface Project {
 
     readonly illustrationAlt: string;
 
+    readonly headerIllustration?: ProjectHeaderIllustration;
+
     readonly status: ProjectStatus;
 
     readonly featuredTechnologies: readonly string[];
@@ -78,6 +110,8 @@ export interface Project {
     readonly overview: string;
 
     readonly architecture: ArchitectureDiagram;
+
+    readonly engineeringFocus: readonly EngineeringFocusItem[];
 
     readonly implementation: readonly ImplementationSection[];
 
