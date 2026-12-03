@@ -14,7 +14,7 @@
 
 ## Application implementation
 
-- [ ] Phase 6: routing, navigation and shared layout
+- [x] Phase 6: routing, navigation and shared layout
 - [ ] Phase 7: Home page
 - [ ] Phase 8: interactive Projects carousel
 - [ ] Phase 9: resizable Project Details page
