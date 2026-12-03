@@ -17,7 +17,7 @@ export const cloudboardArena: Project = {
 
     status: 'in-development',
 
-    featuredTechnologies: ['React', 'ASP.NET Core', 'PostgreSQL', 'SignalR'],
+    featuredTechnologies: ['C#', 'ASP.NET Core', 'React'],
 
     technologies: [
         {

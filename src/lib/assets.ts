@@ -6,6 +6,10 @@ export const assets = {
         favicon: `${assetBasePath}/branding/favicon.svg`,
     },
 
+    decorations: {
+        mountainLandscape: `${assetBasePath}/decorations/mountain-landscape.svg`,
+    },
+
     illustrations: {
         heroDeveloper: `${assetBasePath}/illustrations/hero-developer.webp`,
 

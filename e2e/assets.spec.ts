@@ -15,6 +15,8 @@ const imagePaths = [
     '/assets/projects/craftpattern-ai.webp',
     '/assets/projects/mtg-rules-assistant.webp',
     '/assets/projects/invariant-guardian.webp',
+
+    '/assets/decorations/mountain-landscape.svg',
 ];
 
 test.describe('Portfolio assets', () => {

@@ -13,6 +13,12 @@ describe('assets', () => {
         });
     });
 
+    it('defines the shared mountain decoration', () => {
+        expect(assets.decorations.mountainLandscape).toBe(
+            `${import.meta.env.BASE_URL}assets/decorations/mountain-landscape.svg`,
+        );
+    });
+
     it('defines all six page illustrations', () => {
         expect(assets.illustrations).toEqual({
             heroDeveloper: `${assetBasePath}/illustrations/hero-developer.webp`,
