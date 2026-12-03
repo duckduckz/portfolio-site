@@ -112,6 +112,10 @@ export const skillCategories: readonly SkillCategory[] = [
                 projectSlug: 'cloudboard-arena',
             },
             {
+                kind: 'project',
+                projectSlug: 'history-assistant',
+            },
+            {
                 kind: 'portfolio',
             },
         ],
@@ -172,6 +176,7 @@ export const skillCategories: readonly SkillCategory[] = [
                 id: 'elasticsearch',
                 name: 'Elasticsearch',
                 icon: 'sql',
+                featured: true,
             },
         ],
 
@@ -179,6 +184,10 @@ export const skillCategories: readonly SkillCategory[] = [
             {
                 kind: 'project',
                 projectSlug: 'cloudboard-arena',
+            },
+            {
+                kind: 'project',
+                projectSlug: 'history-assistant',
             },
         ],
     },
@@ -229,7 +238,15 @@ export const skillCategories: readonly SkillCategory[] = [
         relatedWork: [
             {
                 kind: 'project',
+                projectSlug: 'history-assistant',
+            },
+            {
+                kind: 'project',
                 projectSlug: 'mtg-rules-assistant',
+            },
+            {
+                kind: 'project',
+                projectSlug: 'craftpattern-ai',
             },
             {
                 kind: 'project',
@@ -298,6 +315,7 @@ export const skillCategories: readonly SkillCategory[] = [
                 id: 'azure-devops',
                 name: 'Azure DevOps',
                 icon: 'azure',
+                featured: true,
             },
         ],
 
@@ -305,6 +323,10 @@ export const skillCategories: readonly SkillCategory[] = [
             {
                 kind: 'project',
                 projectSlug: 'cloudboard-arena',
+            },
+            {
+                kind: 'project',
+                projectSlug: 'history-assistant',
             },
             {
                 kind: 'portfolio',
