@@ -12,6 +12,10 @@ import { getProjectPath } from '@/app/routes';
 
 import { projects } from '@/data/projects';
 
+import { skillCategories } from '@/data/skills';
+
+import { interests } from '@/data/interests';
+
 describe('App', () => {
     it('renders the shared application layout', () => {
         renderWithRouter(<App />);
@@ -89,7 +93,7 @@ describe('App', () => {
             expect(
                 screen.getByRole('heading', {
                     level: 2,
-                    name: 'My Projects.',
+                    name: 'My Projects',
                 }),
             ).toBeInTheDocument();
         },
@@ -145,4 +149,55 @@ describe('App', () => {
             ).toHaveAttribute('href', '/');
         },
     );
+
+    it('renders the complete skills section', () => {
+        renderWithRouter(<App />);
+
+        const skills = screen.getByRole('region', {
+            name: 'Skills',
+        });
+
+        for (const category of skillCategories) {
+            expect(
+                within(skills).getByRole('heading', {
+                    level: 3,
+                    name: category.title,
+                }),
+            ).toBeInTheDocument();
+        }
+    });
+
+    it('renders the complete about section', () => {
+        renderWithRouter(<App />);
+
+        const about = screen.getByRole('region', {
+            name: 'About',
+        });
+
+        for (const paragraph of profile.aboutParagraphs) {
+            expect(within(about).getByText(paragraph)).toBeInTheDocument();
+        }
+
+        for (const interest of interests) {
+            expect(within(about).getByText(interest.label)).toBeInTheDocument();
+        }
+    });
+
+    it('connects skills to the internship project', () => {
+        renderWithRouter(<App />);
+
+        const skills = screen.getByRole('region', {
+            name: 'Skills',
+        });
+
+        const backend = within(skills).getByRole('region', {
+            name: 'Backend Engineering',
+        });
+
+        expect(
+            within(backend).getByRole('link', {
+                name: 'HistoryAssistant',
+            }),
+        ).toHaveAttribute('href', '/projects/history-assistant');
+    });
 });

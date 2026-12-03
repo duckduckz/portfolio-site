@@ -9,9 +9,9 @@ export const profile: Profile = {
         'I build reliable web applications, design backend systems and explore how AI can solve practical problems.',
 
     aboutParagraphs: [
-        'I’m a software developer based in Belgium, interested in building reliable applications, designing backend systems and exploring how artificial intelligence can solve practical problems.',
+        'I’m a software developer based in Belgium. I enjoy building reliable applications, designing backend systems and making complex technical problems easier to understand.',
 
-        'I enjoy understanding systems beyond the interface, from databases and architecture to testing and deployment.',
+        'Through personal projects and my internship at Televic Healthcare, I’ve explored real-time systems, data analytics and applied AI. I care about how software works beyond the interface, from data models and architecture to testing and deployment.',
     ],
 
     country: 'Belgium',

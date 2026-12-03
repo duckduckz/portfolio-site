@@ -1,0 +1,290 @@
+/* about section layout */
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+
+    width: 100%;
+    min-width: 0;
+}
+
+.aboutLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+
+    min-width: 0;
+}
+
+.aboutContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+
+    min-width: 0;
+}
+
+/* personal introduction */
+.introduction {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+
+    min-width: 0;
+}
+
+.paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+
+    max-width: 38rem;
+    min-width: 0;
+}
+
+.paragraph {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+}
+
+/* profile facts */
+.profileFacts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    min-width: 0;
+
+    margin: 0;
+}
+
+.profileFact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+
+    min-width: 0;
+
+    padding-block: var(--space-3);
+}
+
+.profileFact + .profileFact {
+    border-top: var(--border-default);
+}
+
+.factValue {
+    order: -1;
+
+    color: var(--color-text);
+
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-heading);
+
+    overflow-wrap: anywhere;
+}
+
+.factLabel {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-compact);
+}
+
+/* about illustration */
+.artwork {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+}
+
+.illustration {
+    display: block;
+
+    width: 100%;
+    max-width: 42rem;
+    height: auto;
+
+    object-fit: contain;
+}
+
+/* focus and interests */
+.interestsSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+
+    min-width: 0;
+
+    padding-top: var(--space-6);
+
+    border-top: var(--border-default);
+}
+
+.interestsHeading {
+    font-size: clamp(1.5rem, 1.25rem + 0.75vw, 2rem);
+
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
+}
+
+.interestsList {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.interest {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-3);
+
+    min-width: 0;
+
+    padding: var(--space-5) var(--space-3);
+
+    text-align: center;
+}
+
+.interestIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-height: 2.5rem;
+
+    color: var(--color-text);
+}
+
+.interestLabel {
+    color: var(--color-text);
+
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-compact);
+
+    overflow-wrap: anywhere;
+}
+
+/* compact interest grid for mobile */
+@media (min-width: 360px) {
+    .interestsList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* align profile facts when space permits */
+@media (min-width: 480px) {
+    .profileFacts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        margin-block: var(--space-3);
+    }
+
+    .profileFact {
+        padding: var(--space-2) var(--space-4);
+    }
+
+    .profileFact:first-child {
+        padding-left: 0;
+    }
+
+    .profileFact:last-child {
+        padding-right: 0;
+    }
+
+    .profileFact + .profileFact {
+        border-top: 0;
+        border-left: var(--border-default);
+    }
+}
+
+/* tablet spacing */
+@media (min-width: 768px) {
+    .page {
+        gap: var(--space-10);
+    }
+
+    .aboutContent {
+        gap: var(--space-8);
+    }
+
+    .interestsList {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .interest {
+        padding: var(--space-6);
+    }
+}
+
+/* desktop about composition */
+@media (min-width: 1024px) {
+    .aboutLayout {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+
+        column-gap: var(--space-10);
+    }
+
+    .artwork {
+        justify-content: flex-end;
+    }
+
+    .illustration {
+        max-width: none;
+    }
+
+    .interestsSection {
+        padding-top: var(--space-8);
+    }
+
+    .interestsList {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .interest {
+        padding-block: var(--space-3);
+        padding-inline: var(--space-4);
+    }
+
+    .interest + .interest {
+        border-left: var(--border-default);
+    }
+
+    .interestLabel {
+        font-size: 1rem;
+    }
+}
+
+/* wider desktop spacing */
+@media (min-width: 1440px) {
+    .aboutLayout {
+        column-gap: var(--space-16);
+    }
+
+    .page {
+        gap: var(--space-12);
+    }
+
+    .paragraphs {
+        gap: var(--space-6);
+    }
+}
