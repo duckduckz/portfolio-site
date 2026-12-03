@@ -10,6 +10,8 @@ export const mtgRulesAssistant: Project = {
     name: 'MTG Rules Assistant',
 
     tagline: 'Retrieval-augmented assistance for Magic: The Gathering rules.',
+    githubUrl: 'https://github.com/duckduckz/wuziqi',
+    liveUrl: 'https://cloudboard.yayazhang.dev',
 
     illustration: assets.projects.mtgRulesAssistant,
 

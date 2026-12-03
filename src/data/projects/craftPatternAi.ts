@@ -10,6 +10,8 @@ export const craftPatternAi: Project = {
     name: 'CraftPattern AI',
 
     tagline: 'AI-assisted craft pattern creation and adaptation.',
+    githubUrl: 'https://github.com/duckduckz/wuziqi',
+    liveUrl: 'https://cloudboard.yayazhang.dev',
 
     illustration: assets.projects.craftPatternAi,
 
