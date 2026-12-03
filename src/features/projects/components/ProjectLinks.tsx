@@ -1,14 +1,13 @@
 import { ArrowUpRight } from 'lucide-react';
 
-import { FaGithub } from 'react-icons/fa';
-
-import type { Project } from '@/types/project';
+import { ExternalLink } from '@/components/ui/ExternalLink';
 
 import { getProjectLinks } from '@/lib/projectLinks';
 
-import { ExternalLink } from '@/components/ui/ExternalLink';
+import type { Project } from '@/types/project';
 
 import styles from '../pages/ProjectDetailsPage.module.css';
+import { FaGithub } from 'react-icons/fa';
 
 interface ProjectLinksProps {
     readonly project: Project;
@@ -23,21 +22,23 @@ export function ProjectLinks({ project }: ProjectLinksProps) {
 
     return (
         <div className={styles.projectLinks} role="group" aria-label="External project links">
-            {links.map((link) => (
-                <ExternalLink
-                    key={link.kind}
-                    href={link.href}
-                    className={`${styles.externalLink} ${
-                        link.kind === 'live' ? styles.liveLink : styles.githubLink
-                    }`}
-                >
-                    {link.kind === 'github' && <FaGithub size={20} aria-hidden="true" />}
+            {links.map((link) => {
+                const Icon = link.kind === 'github' ? FaGithub : ArrowUpRight;
 
-                    <span>{link.label}</span>
+                return (
+                    <ExternalLink
+                        key={link.kind}
+                        href={link.href}
+                        className={`${styles.projectLink} ${
+                            link.kind === 'live' ? styles.primaryProjectLink : ''
+                        }`}
+                    >
+                        {link.label}
 
-                    <ArrowUpRight size={18} aria-hidden="true" />
-                </ExternalLink>
-            ))}
+                        <Icon size={18} aria-hidden="true" />
+                    </ExternalLink>
+                );
+            })}
         </div>
     );
 }
