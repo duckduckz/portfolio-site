@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { profile } from '@/data/profile';
 import { engineeringHighlights } from '@/data/highlights';
 
-import { routes } from '@/app/routes';
+import { sectionPaths } from '@/app/routes';
 
 import { assets } from '@/lib/assets';
 
@@ -54,24 +54,24 @@ describe('HomePage', () => {
         expect(screen.getByText(profile.introduction)).toBeInTheDocument();
     });
 
-    it('links to the projects page', () => {
+    it('links to the projects section', () => {
         renderWithRouter(<HomePage />);
 
         expect(
             screen.getByRole('link', {
                 name: 'Explore my work',
             }),
-        ).toHaveAttribute('href', routes.projects);
+        ).toHaveAttribute('href', sectionPaths.projects);
     });
 
-    it('links to the about page', () => {
+    it('links to the about section', () => {
         renderWithRouter(<HomePage />);
 
         expect(
             screen.getByRole('link', {
                 name: 'About me',
             }),
-        ).toHaveAttribute('href', routes.about);
+        ).toHaveAttribute('href', sectionPaths.about);
     });
 
     it('renders the registered hero illustration', () => {

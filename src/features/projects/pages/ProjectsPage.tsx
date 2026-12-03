@@ -14,6 +14,7 @@ export function ProjectsPage() {
             <PageHeading
                 sectionLabel="02 / PROJECTS"
                 title="My Projects."
+                headingLevel={2}
                 description="A collection of projects that explore full-stack development, AI applications and system design."
                 decoration={{
                     src: assets.decorations.mountainLandscape,

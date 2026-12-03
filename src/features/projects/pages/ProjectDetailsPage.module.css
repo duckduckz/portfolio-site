@@ -12,13 +12,17 @@
 }
 
 /* decorative project detail artwork */
+/* decorative illustration inside the implementation panel */
 .detailArtwork {
-    display: flex;
-    justify-content: flex-end;
+    display: block;
 
-    margin-top: auto;
+    width: min(40%, 9rem);
+    height: auto;
 
-    min-width: 0;
+    margin-top: var(--space-2);
+    margin-left: auto;
+
+    object-fit: contain;
 
     pointer-events: none;
 }
@@ -99,4 +103,240 @@
 
 .primaryProjectLink:hover {
     background-color: var(--color-primary-hover);
+}
+
+/* project header */
+.projectHeader {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    min-width: 0;
+}
+
+.headerContent {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+
+    width: 100%;
+    min-width: 0;
+}
+
+.projectTitle {
+    min-width: 0;
+
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    font-weight: var(--font-weight-extrabold);
+    line-height: var(--line-height-display);
+
+    overflow-wrap: break-word;
+}
+
+.headerInformation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+
+    min-width: 0;
+}
+
+.tagline {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-body);
+}
+
+.status {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-small);
+}
+
+.mountainDecoration {
+    display: none;
+
+    width: 100%;
+    max-width: 16rem;
+    height: auto;
+
+    object-fit: contain;
+
+    pointer-events: none;
+}
+
+/* project overview */
+.overview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    min-width: 0;
+}
+
+.overviewText {
+    line-height: var(--line-height-body);
+}
+
+.overviewIllustration {
+    display: block;
+
+    width: min(100%, 20rem);
+    height: auto;
+
+    margin-inline: auto;
+
+    object-fit: contain;
+}
+
+/* technology groups */
+.techStack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    min-width: 0;
+}
+
+.technologyGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+
+    min-width: 0;
+}
+
+.groupHeading {
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+}
+
+.technologyList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.technologyList li {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* architecture content */
+.architecture {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+
+    min-width: 0;
+}
+
+.architectureDiagram {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
+}
+
+.architectureDescription {
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-body);
+}
+
+.architectureComponents summary {
+    font-weight: var(--font-weight-semibold);
+
+    cursor: pointer;
+}
+
+.componentList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+
+    margin-top: var(--space-3);
+
+    font-size: var(--font-size-small);
+}
+
+/* implementation content */
+.implementation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+
+    min-width: 0;
+}
+
+.implementationSections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+
+    min-width: 0;
+}
+
+.implementationSection {
+    padding-block: var(--space-2);
+
+    border-bottom: var(--border-default);
+}
+
+.implementationSection summary {
+    cursor: pointer;
+}
+
+.implementationTitle {
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+}
+
+.implementationStatus {
+    margin-left: var(--space-2);
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-caption);
+}
+
+.implementationPoints {
+    margin-top: var(--space-2);
+
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-body);
+}
+
+.implementationPoints li + li {
+    margin-top: var(--space-2);
+}
+
+/* desktop project header */
+@media (min-width: 1024px) {
+    .headerContent {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 0.8fr)
+            minmax(0, 16rem);
+
+        gap: var(--space-6);
+    }
+
+    .headerInformation {
+        padding-left: var(--space-5);
+
+        border-left: var(--border-default);
+    }
+
+    .mountainDecoration {
+        display: block;
+    }
 }

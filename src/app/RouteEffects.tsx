@@ -2,23 +2,15 @@ import { useEffect, useRef } from 'react';
 
 import { matchPath, useLocation } from 'react-router';
 
-import { routes } from '@/app/routes';
+import { getSectionId, routes } from '@/app/routes';
 
-import { navigationItems } from '@/data/navigation';
 import { profile } from '@/data/profile';
 import { siteMetadata } from '@/data/siteMetadata';
+
 import { findProjectBySlug } from '@/features/projects/utils/findProjectBySlug';
 
 function getPageTitle(pathname: string): string {
-    if (
-        matchPath(
-            {
-                path: routes.home,
-                end: true,
-            },
-            pathname,
-        )
-    ) {
+    if (pathname === routes.home) {
         return siteMetadata.title;
     }
 
@@ -36,51 +28,71 @@ function getPageTitle(pathname: string): string {
         if (project) {
             return `${project.name} | ${profile.name}`;
         }
-
-        return `Page not found | ${profile.name}`;
-    }
-
-    const navigationItem = navigationItems.find((item) =>
-        matchPath(
-            {
-                path: item.path,
-                end: true,
-            },
-            pathname,
-        ),
-    );
-
-    if (navigationItem) {
-        return `${navigationItem.label} | ${profile.name}`;
     }
 
     return `Page not found | ${profile.name}`;
 }
 
 export function RouteEffects() {
-    const { pathname } = useLocation();
+    const { pathname, hash, key } = useLocation();
 
-    const previousPathname = useRef(pathname);
+    const previousLocationKey = useRef<string | null>(null);
+
+    useEffect(() => {
+        const previousRestoration = window.history.scrollRestoration;
+
+        window.history.scrollRestoration = 'manual';
+
+        return () => {
+            window.history.scrollRestoration = previousRestoration;
+        };
+    }, []);
 
     useEffect(() => {
         document.title = getPageTitle(pathname);
 
-        if (previousPathname.current === pathname) {
-            return;
-        }
+        const frameId = window.requestAnimationFrame(() => {
+            const isNavigation =
+                previousLocationKey.current !== null && previousLocationKey.current !== key;
 
-        previousPathname.current = pathname;
+            previousLocationKey.current = key;
 
-        window.scrollTo({
-            top: 0,
-            left: 0,
-            behavior: 'auto',
+            const sectionId = pathname === routes.home ? getSectionId(hash) : undefined;
+
+            if (sectionId) {
+                const section = document.getElementById(sectionId);
+
+                if (section) {
+                    section.focus({
+                        preventScroll: true,
+                    });
+
+                    section.scrollIntoView({
+                        behavior: 'instant',
+                        block: 'start',
+                    });
+
+                    return;
+                }
+            }
+
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: 'instant',
+            });
+
+            if (isNavigation) {
+                document.getElementById('main-content')?.focus({
+                    preventScroll: true,
+                });
+            }
         });
 
-        document.getElementById('main-content')?.focus({
-            preventScroll: true,
-        });
-    }, [pathname]);
+        return () => {
+            window.cancelAnimationFrame(frameId);
+        };
+    }, [pathname, hash, key]);
 
     return null;
 }

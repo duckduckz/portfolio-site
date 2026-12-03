@@ -1,6 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 
-import { routes } from '@/app/routes';
+import { sectionPaths } from '@/app/routes';
 
 import { assets } from '@/lib/assets';
 
@@ -22,7 +22,7 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
     return (
         <header className={styles.projectHeader}>
             <div>
-                <ButtonLink to={routes.projects} variant="text">
+                <ButtonLink to={sectionPaths.projects} variant="text">
                     <ArrowLeft size={20} aria-hidden="true" />
                     All Projects
                 </ButtonLink>

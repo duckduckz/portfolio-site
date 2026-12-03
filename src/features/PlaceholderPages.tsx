@@ -2,32 +2,34 @@ import { PageHeading } from '@/components/ui/PageHeading';
 
 export function SkillsPlaceholder() {
     return (
-        <section className="section-spacing">
+        <div>
             <PageHeading
                 sectionLabel="03 / SKILLS"
                 title="What I Work With."
+                headingLevel={2}
                 description="Technologies and tools I use to build reliable, scalable and user-friendly applications."
             />
-        </section>
+        </div>
     );
 }
 
 export function AboutPlaceholder() {
     return (
-        <section className="section-spacing">
-            <PageHeading sectionLabel="04 / ABOUT" title="A little about me." />
-        </section>
+        <div>
+            <PageHeading sectionLabel="04 / ABOUT" title="A little about me." headingLevel={2} />
+        </div>
     );
 }
 
 export function ContactPlaceholder() {
     return (
-        <section className="section-spacing">
+        <div>
             <PageHeading
                 sectionLabel="05 / CONTACT"
                 title="Contact Me."
+                headingLevel={2}
                 description="Feel free to reach out for collaboration, opportunities or just a technical discussion."
             />
-        </section>
+        </div>
     );
 }

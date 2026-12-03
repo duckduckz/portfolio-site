@@ -4,7 +4,7 @@ import { Route, Routes } from 'react-router';
 
 import { describe, expect, it } from 'vitest';
 
-import { routes } from '@/app/routes';
+import { routes, sectionPaths } from '@/app/routes';
 
 import { projects } from '@/data/projects';
 
@@ -61,16 +61,15 @@ describe('ProjectDetailsPage', () => {
         }
     });
 
-    it('provides a link back to the projects page', () => {
+    it('provides a link back to the projects section', () => {
         renderProjectPage('cloudboard-arena');
 
         expect(
             screen.getByRole('link', {
                 name: 'All Projects',
             }),
-        ).toHaveAttribute('href', routes.projects);
+        ).toHaveAttribute('href', sectionPaths.projects);
     });
-
     it('renders every technology in the full technology stack', () => {
         renderProjectPage('cloudboard-arena');
 

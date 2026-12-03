@@ -4,28 +4,36 @@ import type { KeyboardEvent } from 'react';
 
 import { Menu, X } from 'lucide-react';
 
+import type { NavigationId } from '@/types/navigation';
+
 import { Navigation } from './Navigation';
 
 import styles from './Header.module.css';
 
-export function MobileNavigation() {
+interface MobileNavigationProps {
+    readonly activeSection?: NavigationId | null;
+}
+
+export function MobileNavigation({ activeSection }: MobileNavigationProps) {
     const [isOpen, setIsOpen] = useState(false);
 
     const menuId = useId();
 
     const toggleRef = useRef<HTMLButtonElement>(null);
 
-    function closeMenu() {
+    function closeMenu(restoreFocus = false) {
         setIsOpen(false);
 
-        toggleRef.current?.focus();
+        if (restoreFocus) {
+            toggleRef.current?.focus();
+        }
     }
 
     function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
         if (event.key === 'Escape' && isOpen) {
             event.preventDefault();
 
-            closeMenu();
+            closeMenu(true);
         }
     }
 
@@ -48,7 +56,7 @@ export function MobileNavigation() {
             </button>
 
             <div id={menuId} className={styles.mobilePanel} hidden={!isOpen}>
-                <Navigation vertical onNavigate={closeMenu} />
+                <Navigation vertical activeSection={activeSection} onNavigate={() => closeMenu()} />
             </div>
         </div>
     );

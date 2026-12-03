@@ -11,9 +11,11 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* establish the document layout */
+/* keep section headings below the sticky header */
 html {
-    scroll-padding-top: calc(var(--layout-header-height) + var(--space-4));
+    scroll-padding-top: calc(
+        var(--portfolio-header-height, var(--layout-header-height)) + var(--space-4)
+    );
 }
 
 body {

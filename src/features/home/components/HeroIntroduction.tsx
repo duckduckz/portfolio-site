@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 
-import { routes } from '@/app/routes';
+import { sectionPaths } from '@/app/routes';
 
 import { profile } from '@/data/profile';
 
@@ -30,12 +30,12 @@ export function HeroIntroduction() {
             </p>
 
             <div className={styles.actions}>
-                <ButtonLink to={routes.projects}>
+                <ButtonLink to={sectionPaths.projects}>
                     Explore my work
                     <ArrowUpRight size={22} aria-hidden="true" />
                 </ButtonLink>
 
-                <ButtonLink to={routes.about} variant="text">
+                <ButtonLink to={sectionPaths.about} variant="text">
                     About me
                 </ButtonLink>
             </div>

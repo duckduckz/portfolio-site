@@ -1,7 +1,5 @@
 import { useParams } from 'react-router';
 
-import { assets } from '@/lib/assets';
-
 import { NotFoundPage } from '@/features/errors/NotFoundPage';
 
 import { ProjectHeader } from '../components/ProjectHeader';
@@ -42,17 +40,6 @@ export function ProjectDetailsPage() {
                 architecture={<SystemArchitecture project={project} />}
                 implementation={<ImplementationDetails project={project} />}
             />
-
-            <div className={styles.detailArtwork} aria-hidden="true">
-                <img
-                    src={assets.illustrations.projectDetailDeveloper}
-                    alt=""
-                    width={800}
-                    height={586}
-                    loading="lazy"
-                    draggable={false}
-                />
-            </div>
         </div>
     );
 }

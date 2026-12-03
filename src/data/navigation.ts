@@ -1,4 +1,4 @@
-import { routes } from '@/app/routes';
+import { sectionPaths } from '@/app/routes';
 
 import type { NavigationItem } from '@/types/navigation';
 
@@ -6,31 +6,26 @@ export const navigationItems: readonly NavigationItem[] = [
     {
         id: 'home',
         label: 'Home',
-        path: routes.home,
-        end: true,
+        path: sectionPaths.home,
     },
     {
         id: 'projects',
         label: 'Projects',
-        path: routes.projects,
-        end: false,
+        path: sectionPaths.projects,
     },
     {
         id: 'skills',
         label: 'Skills',
-        path: routes.skills,
-        end: true,
+        path: sectionPaths.skills,
     },
     {
         id: 'about',
         label: 'About',
-        path: routes.about,
-        end: true,
+        path: sectionPaths.about,
     },
     {
         id: 'contact',
         label: 'Contact',
-        path: routes.contact,
-        end: true,
+        path: sectionPaths.contact,
     },
 ];

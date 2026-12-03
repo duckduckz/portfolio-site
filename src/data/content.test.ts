@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { routes } from '@/app/routes';
+import { getProjectPath, routes, sectionPaths } from '@/app/routes';
 import { education } from '@/data/education';
 import { experiences } from '@/data/experiences';
 import { navigationItems } from '@/data/navigation';
@@ -59,11 +59,11 @@ describe('Portfolio content', () => {
         ]);
 
         expect(navigationItems.map((item) => item.path)).toEqual([
-            routes.home,
-            routes.projects,
-            routes.skills,
-            routes.about,
-            routes.contact,
+            sectionPaths.home,
+            sectionPaths.projects,
+            sectionPaths.skills,
+            sectionPaths.about,
+            sectionPaths.contact,
         ]);
 
         const ids = navigationItems.map((item) => item.id);
@@ -75,16 +75,22 @@ describe('Portfolio content', () => {
         expect(new Set(paths).size).toBe(paths.length);
     });
 
-    it('keeps projects active on nested project routes', () => {
-        for (const item of navigationItems) {
-            expect(item.end).toBe(item.id !== 'projects');
-        }
+    it('defines five sections within the continuous portfolio', () => {
+        expect(routes.home).toBe('/');
+
+        expect(Object.values(sectionPaths)).toEqual([
+            '/#home',
+            '/#projects',
+            '/#skills',
+            '/#about',
+            '/#contact',
+        ]);
     });
 
-    it('defines independent home and about routes', () => {
-        expect(routes.home).toBe('/');
-        expect(routes.about).toBe('/about');
-        expect(routes.home).not.toBe(routes.about);
+    it('preserves independent project detail routes', () => {
+        expect(routes.projectDetails).toBe('/projects/:slug');
+
+        expect(getProjectPath('cloudboard-arena')).toBe('/projects/cloudboard-arena');
     });
 
     it('defines the five skill categories in order', () => {
