@@ -1,5 +1,7 @@
 import { profile } from '@/data/profile';
 
+import { getSiteOrigin, homeSeo } from '@/data/seoPages';
+
 interface SiteMetadata {
     readonly name: string;
 
@@ -15,9 +17,11 @@ interface SiteMetadata {
 export const siteMetadata: SiteMetadata = {
     name: profile.name,
 
-    title: `${profile.name} | Full-Stack Engineer`,
+    title: homeSeo.title,
 
-    description: `Personal portfolio of ${profile.name}, showcasing full-stack development, backend systems, AI applications and independent software projects.`,
+    description: homeSeo.description,
 
     language: 'en',
+
+    canonicalOrigin: getSiteOrigin(import.meta.env.VITE_SITE_ORIGIN),
 };

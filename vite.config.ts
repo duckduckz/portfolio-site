@@ -6,9 +6,7 @@ import react from '@vitejs/plugin-react';
 
 import { defineConfig } from 'vite';
 
-const resumePath = fileURLToPath(
-    new URL('./public/assets/documents/resume.pdf', import.meta.url),
-);
+const resumePath = fileURLToPath(new URL('./public/assets/documents/resume.pdf', import.meta.url));
 
 export default defineConfig({
     plugins: [react()],
@@ -20,9 +18,7 @@ export default defineConfig({
     },
 
     define: {
-        __HAS_PUBLIC_RESUME__: JSON.stringify(
-            existsSync(resumePath),
-        ),
+        __HAS_PUBLIC_RESUME__: JSON.stringify(existsSync(resumePath)),
     },
 
     build: {

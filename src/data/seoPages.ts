@@ -1,0 +1,98 @@
+export interface PageSeo {
+    readonly path?: string;
+
+    readonly title: string;
+
+    readonly description: string;
+}
+
+export const homeSeo = {
+    path: '/',
+
+    title: 'Yaya Zhang | Full-Stack Engineer',
+
+    description:
+        'Software engineering portfolio of Yaya Zhang, showcasing full-stack development, backend systems, real-time applications and applied AI.',
+} as const satisfies PageSeo;
+
+export const projectSeo = [
+    {
+        path: '/projects/cloudboard-arena',
+
+        title: 'CloudBoard Arena | Yaya Zhang',
+
+        description:
+            'A full-stack Gomoku platform featuring real-time multiplayer gameplay, ASP.NET Core, React, PostgreSQL and SignalR.',
+    },
+    {
+        path: '/projects/history-assistant',
+
+        title: 'HistoryAssistant | Yaya Zhang',
+
+        description:
+            'An AI-assisted analytics project developed during an internship at Televic Healthcare, combining structured planning and historical data analysis.',
+    },
+    {
+        path: '/projects/craftpattern-ai',
+
+        title: 'CraftPattern AI | Yaya Zhang',
+
+        description:
+            'An AI-assisted application for craft pattern creation, adaptation and structured pattern calculations.',
+    },
+    {
+        path: '/projects/mtg-rules-assistant',
+
+        title: 'MTG Rules Assistant | Yaya Zhang',
+
+        description:
+            'A retrieval-augmented question-answering application for Magic: The Gathering rules and card interactions.',
+    },
+    {
+        path: '/projects/invariant-guardian',
+
+        title: 'Invariant Guardian | Yaya Zhang',
+
+        description:
+            'An AI-assisted software verification project focused on system-wide invariants and cross-component consistency.',
+    },
+] as const satisfies readonly PageSeo[];
+
+export const publicSeoPages = [homeSeo, ...projectSeo] as const;
+
+export const notFoundSeo: PageSeo = {
+    title: 'Page not found | Yaya Zhang',
+
+    description: 'The requested portfolio page could not be found.',
+};
+
+export function getPageSeo(pathname: string): PageSeo {
+    const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+
+    return publicSeoPages.find((page) => page.path === normalizedPath) ?? notFoundSeo;
+}
+
+export function getSiteOrigin(value: unknown): string | undefined {
+    if (typeof value !== 'string' || !value.trim()) {
+        return undefined;
+    }
+
+    try {
+        const url = new URL(value.trim());
+
+        if (
+            url.protocol !== 'https:' ||
+            url.pathname !== '/' ||
+            url.search ||
+            url.hash ||
+            url.username ||
+            url.password
+        ) {
+            return undefined;
+        }
+
+        return url.origin;
+    } catch {
+        return undefined;
+    }
+}

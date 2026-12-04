@@ -27,7 +27,5 @@ export const profile: Profile = {
     heroIllustrationWidth: 1536,
 
     heroIllustrationHeight: 1024,
-    resumeUrl: __HAS_PUBLIC_RESUME__
-        ? assets.documents.resume
-        : undefined,
+    resumeUrl: __HAS_PUBLIC_RESUME__ ? assets.documents.resume : undefined,
 };

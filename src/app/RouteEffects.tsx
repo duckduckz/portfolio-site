@@ -1,37 +1,10 @@
 import { useEffect, useRef } from 'react';
 
-import { matchPath, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
 
 import { getSectionId, routes } from '@/app/routes';
 
-import { profile } from '@/data/profile';
-import { siteMetadata } from '@/data/siteMetadata';
-
-import { findProjectBySlug } from '@/features/projects/utils/findProjectBySlug';
-
-function getPageTitle(pathname: string): string {
-    if (pathname === routes.home) {
-        return siteMetadata.title;
-    }
-
-    const projectMatch = matchPath(
-        {
-            path: routes.projectDetails,
-            end: true,
-        },
-        pathname,
-    );
-
-    if (projectMatch) {
-        const project = findProjectBySlug(projectMatch.params.slug ?? '');
-
-        if (project) {
-            return `${project.name} | ${profile.name}`;
-        }
-    }
-
-    return `Page not found | ${profile.name}`;
-}
+import { applyPageMetadata } from '@/lib/pageMetadata';
 
 export function RouteEffects() {
     const { pathname, hash, key } = useLocation();
@@ -49,7 +22,8 @@ export function RouteEffects() {
     }, []);
 
     useEffect(() => {
-        document.title = getPageTitle(pathname);
+        // update metadata for the current route
+        applyPageMetadata(pathname);
 
         const frameId = window.requestAnimationFrame(() => {
             const isNavigation =
@@ -59,6 +33,7 @@ export function RouteEffects() {
 
             const sectionId = pathname === routes.home ? getSectionId(hash) : undefined;
 
+            // scroll to the requested portfolio section
             if (sectionId) {
                 const section = document.getElementById(sectionId);
 
@@ -76,12 +51,14 @@ export function RouteEffects() {
                 }
             }
 
+            // restore the scroll position for independent pages
             window.scrollTo({
                 top: 0,
                 left: 0,
                 behavior: 'instant',
             });
 
+            // restore main content focus after navigation
             if (isNavigation) {
                 document.getElementById('main-content')?.focus({
                     preventScroll: true,
