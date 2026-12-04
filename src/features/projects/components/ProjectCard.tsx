@@ -24,6 +24,8 @@ export function ProjectCard({ project, isActive, onSelect }: ProjectCardProps) {
                     src={project.illustration}
                     alt={project.illustrationAlt}
                     className={styles.projectImage}
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                 />
             </div>
