@@ -292,4 +292,15 @@ describe('getProjectLinks', () => {
             expect(project.headerIllustration.alt.trim().length).toBeGreaterThan(0);
         }
     });
+
+    // enable this test after configuring individual project urls
+    it.skip('does not reuse external URLs across unrelated projects', () => {
+        const urls = projects.flatMap((project) =>
+            [project.githubUrl, project.liveUrl].filter((url): url is string => Boolean(url)),
+        );
+
+        const normalizedUrls = urls.map((url) => new URL(url).href.replace(/\/$/, ''));
+
+        expect(new Set(normalizedUrls).size).toBe(normalizedUrls.length);
+    });
 });
