@@ -100,6 +100,33 @@ vertical separators on desktop.
 Avoid separate background cards, unnecessary animations
 and fixed-height content containers.
 
+### Contact section
+
+The Contact section uses an editorial three-part
+desktop composition:
+
+- Message form.
+- Direct contact information.
+- Monochrome illustration.
+
+Use thin input borders, white backgrounds and a black
+primary submission button.
+
+Keep field labels visible and associate validation
+messages with their corresponding inputs.
+
+Use text feedback for submission states rather than
+decorative notification panels.
+
+The form must preserve user input when submission
+fails.
+
+On tablet and mobile screens, content stacks naturally
+without horizontal overflow.
+
+The shared portfolio footer remains outside the
+Contact section.
+
 ## Page composition
 
 Home uses a split introduction and illustration layout.

@@ -137,15 +137,38 @@ portfolio at the root route.
 
 ## Contact architecture
 
-The portfolio frontend submits contact messages through a configured
-contact endpoint.
+The Contact section provides a message form and direct
+contact links.
 
-The delivery provider will be selected during contact implementation.
+The form collects a name, email address and message.
 
-Private email credentials must never be exposed in frontend code.
+Contact submission is separated into:
 
-The receiving service is responsible for validation, spam protection
-and email delivery.
+- Contact configuration.
+- Input normalization and validation.
+- Submission service.
+- Form presentation and feedback.
+
+The frontend submits validated messages through a
+configured Formspree endpoint using HTTPS.
+
+The receiving service handles message processing,
+server-side validation, spam protection and email
+notifications.
+
+The form supports loading, success, failure and
+unavailable-service states.
+
+Failed submissions preserve the visitor's input.
+
+Private credentials must never be exposed in frontend
+configuration.
+
+Direct email, GitHub and LinkedIn links remain available
+independently of the form submission service.
+
+The Contact section is rendered within the continuous
+portfolio at the root route.
 
 ## Content management
 

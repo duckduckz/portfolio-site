@@ -24,7 +24,7 @@
 - [x] Phase 9D: HistoryAssistant internship project
 - [x] Phase 10: Skills section and interactive constellation
 - [x] Phase 11: About section
-- [ ] Phase 12: Contact section and resume download
+- [x] Phase 12: Contact section and resume download
 
 ## Quality and optimization
 
