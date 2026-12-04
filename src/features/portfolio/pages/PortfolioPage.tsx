@@ -6,7 +6,7 @@ import { SkillsPage } from '@/features/skills/pages/SkillsPage';
 
 import { AboutPage } from '@/features/about/pages/AboutPage';
 
-import { ContactPlaceholder } from '@/features/PlaceholderPages';
+import { ContactPage } from '@/features/contact/pages/ContactPage';
 
 import styles from './PortfolioPage.module.css';
 
@@ -35,7 +35,7 @@ export function PortfolioPage() {
             </section>
 
             <section id="contact" aria-label="Contact" tabIndex={-1} className={styles.section}>
-                <ContactPlaceholder />
+                <ContactPage />
             </section>
         </div>
     );

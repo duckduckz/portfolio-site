@@ -1,7 +1,4 @@
-import type {
-    ContactMessage,
-    ContactSubmissionResult,
-} from '@/types/contact';
+import type { ContactMessage, ContactSubmissionResult } from '@/types/contact';
 
 import { normalizeContactMessage } from '../utils/validateContact';
 

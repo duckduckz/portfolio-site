@@ -18,9 +18,7 @@ export const contactLimits = {
     message: 3000,
 } as const;
 
-export function getContactEndpoint(
-    formId: unknown,
-): string | undefined {
+export function getContactEndpoint(formId: unknown): string | undefined {
     if (typeof formId !== 'string') {
         return undefined;
     }
@@ -35,6 +33,4 @@ export function getContactEndpoint(
     return `https://formspree.io/f/${normalizedId}`;
 }
 
-export const contactEndpoint = getContactEndpoint(
-    import.meta.env.VITE_CONTACT_FORM_ID,
-);
+export const contactEndpoint = getContactEndpoint(import.meta.env.VITE_CONTACT_FORM_ID);
