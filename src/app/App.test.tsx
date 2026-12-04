@@ -20,6 +20,8 @@ import { contactContent } from '@/data/contact';
 
 import { socialLinks } from '@/data/socialLinks';
 
+import userEvent from '@testing-library/user-event';
+
 describe('App', () => {
     it('renders the shared application layout', () => {
         renderWithRouter(<App />);
@@ -256,5 +258,23 @@ describe('App', () => {
         renderWithRouter(<App />);
 
         expect(screen.getAllByRole('contentinfo')).toHaveLength(1);
+    });
+
+    it('allows keyboard users to skip to the main content', async () => {
+        const user = userEvent.setup();
+
+        renderWithRouter(<App />);
+
+        await user.tab();
+
+        const skipLink = screen.getByRole('link', {
+            name: 'Skip to main content',
+        });
+
+        expect(skipLink).toHaveFocus();
+
+        await user.keyboard('{Enter}');
+
+        expect(screen.getByRole('main')).toHaveFocus();
     });
 });

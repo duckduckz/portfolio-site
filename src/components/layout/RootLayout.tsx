@@ -18,7 +18,16 @@ export function RootLayout() {
                 onClick={(event) => {
                     event.preventDefault();
 
-                    document.getElementById('main-content')?.focus();
+                    const main = document.getElementById('main-content');
+
+                    main?.focus({
+                        preventScroll: true,
+                    });
+
+                    main?.scrollIntoView({
+                        behavior: 'instant',
+                        block: 'start',
+                    });
                 }}
             >
                 Skip to main content

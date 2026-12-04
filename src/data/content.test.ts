@@ -288,9 +288,7 @@ describe('Portfolio content', () => {
 
     it('references the registered resume asset when configured', () => {
         if (profile.resumeUrl) {
-            expect(profile.resumeUrl).toBe(
-                assets.documents.resume,
-            );
+            expect(profile.resumeUrl).toBe(assets.documents.resume);
         }
     });
 });

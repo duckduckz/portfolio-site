@@ -113,7 +113,11 @@ export function useSkillInteraction() {
             return;
         }
 
-        const origin = positions[id];
+        const origin: Position = {
+            x: ((groupRect.left + groupRect.width / 2 - stageRect.left) / stageRect.width) * 100,
+
+            y: ((groupRect.top + groupRect.height / 2 - stageRect.top) / stageRect.height) * 100,
+        };
 
         dragSession.current = {
             id,

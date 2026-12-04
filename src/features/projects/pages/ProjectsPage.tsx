@@ -7,6 +7,7 @@ import { PageHeading } from '@/components/ui/PageHeading';
 import { ProjectCarousel } from '../components/ProjectCarousel';
 
 import styles from './ProjectsPage.module.css';
+import { ProjectDirectory } from '../components/ProjectDirectory';
 
 export function ProjectsPage() {
     return (
@@ -24,6 +25,8 @@ export function ProjectsPage() {
             />
 
             <ProjectCarousel projects={projects} />
+
+            <ProjectDirectory projects={projects} />
         </div>
     );
 }

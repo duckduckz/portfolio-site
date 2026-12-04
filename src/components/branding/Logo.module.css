@@ -37,3 +37,10 @@
         font-size: 1.375rem;
     }
 }
+
+/* preserve space for mobile navigation controls */
+@media (max-width: 419px) {
+    .name {
+        display: none;
+    }
+}

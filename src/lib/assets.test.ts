@@ -80,8 +80,6 @@ describe('assets', () => {
     });
 
     it('defines the public resume document path', () => {
-        expect(assets.documents.resume).toBe(
-            `${assetBasePath}/documents/resume.pdf`,
-        );
+        expect(assets.documents.resume).toBe(`${assetBasePath}/documents/resume.pdf`);
     });
 });

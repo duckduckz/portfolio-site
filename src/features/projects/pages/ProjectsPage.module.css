@@ -7,6 +7,46 @@
     min-width: 0;
 }
 
+/* provide direct links outside the interactive carousel */
+.directory {
+    min-width: 0;
+
+    padding-block: var(--space-2);
+}
+
+.directoryList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2) var(--space-5);
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.directoryList a {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 2rem;
+    max-width: 100%;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-small);
+
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+
+    overflow-wrap: anywhere;
+}
+
+.directoryList a:hover {
+    color: var(--color-text);
+}
+
 /* adjust spacing for wider screens */
 @media (min-width: 768px) {
     .page {

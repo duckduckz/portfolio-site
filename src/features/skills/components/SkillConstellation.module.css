@@ -6,6 +6,7 @@
 
     width: 100%;
     min-width: 0;
+    container-type: inline-size;
 }
 
 .toolbar {
@@ -91,8 +92,14 @@
 .group {
     position: absolute;
 
-    top: var(--group-y);
-    left: var(--group-x);
+    --group-width: min(44%, 14rem);
+    --group-height: 5rem;
+
+    top: clamp(
+        calc(var(--group-height) / 2 + 4px),
+        var(--group-y),
+        calc(100% - var(--group-height) / 2 - 4px)
+    );
 
     z-index: 2;
 
@@ -100,8 +107,8 @@
     align-items: center;
     justify-content: center;
 
-    width: min(44%, 14rem);
-    height: 5rem;
+    width: var(--group-width);
+    height: var(--group-height);
 
     padding: var(--space-2);
 
@@ -270,7 +277,7 @@
 }
 
 /* desktop radial constellation */
-@media (min-width: 900px) {
+@container (min-width: 1000px) {
     .stage {
         height: 32rem;
     }
@@ -282,8 +289,8 @@
     }
 
     .group {
-        width: min(25%, 15rem);
-        height: 5.5rem;
+        --group-width: min(25%, 15rem);
+        --group-height: 5.5rem;
     }
 
     .groupContent {
@@ -349,5 +356,34 @@
 
     .groupContent {
         animation: none;
+    }
+}
+
+/* keep category labels readable on compact containers */
+@container (max-width: 319px) {
+    .stage {
+        height: 29rem;
+    }
+
+    .group {
+        --group-height: 6rem;
+    }
+
+    .groupTitle {
+        font-size: 0.8125rem;
+    }
+
+    .stage[data-expanded='true'] {
+        height: auto;
+
+        padding-top: 8rem;
+    }
+
+    .stage[data-expanded='true'] .group {
+        top: 4rem;
+    }
+
+    .nodes {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
