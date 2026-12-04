@@ -27,4 +27,5 @@ export const profile: Profile = {
     heroIllustrationWidth: 1536,
 
     heroIllustrationHeight: 1024,
+    resumeUrl: assets.documents.resume,
 };

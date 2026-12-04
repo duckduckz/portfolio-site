@@ -11,6 +11,7 @@ import { socialLinks } from '@/data/socialLinks';
 import { engineeringHighlights } from '@/data/highlights';
 import { interests } from '@/data/interests';
 import { projects } from '@/data/projects';
+import { assets } from '@/lib/assets';
 
 const monthPattern = /^\d{4}-(0[1-9]|1[0-2])$/;
 
@@ -282,6 +283,14 @@ describe('Portfolio content', () => {
             expect(highlight.label.trim().length).toBeGreaterThan(0);
 
             expect(highlight.icon.trim().length).toBeGreaterThan(0);
+        }
+    });
+
+    it('references the registered resume asset when configured', () => {
+        if (profile.resumeUrl) {
+            expect(profile.resumeUrl).toBe(
+                assets.documents.resume,
+            );
         }
     });
 });

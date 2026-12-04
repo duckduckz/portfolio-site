@@ -42,4 +42,8 @@ export const assets = {
     projectDiagrams: {
         historyAssistant: `${assetBasePath}/diagrams/history-assistant-architecture.svg`,
     },
+
+    documents: {
+        resume: `${assetBasePath}/documents/resume.pdf`,
+    },
 } as const;

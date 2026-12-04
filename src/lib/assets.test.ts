@@ -78,4 +78,10 @@ describe('assets', () => {
             `${assetBasePath}/diagrams/history-assistant-architecture.svg`,
         );
     });
+
+    it('defines the public resume document path', () => {
+        expect(assets.documents.resume).toBe(
+            `${assetBasePath}/documents/resume.pdf`,
+        );
+    });
 });
