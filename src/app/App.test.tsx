@@ -16,6 +16,10 @@ import { skillCategories } from '@/data/skills';
 
 import { interests } from '@/data/interests';
 
+import { contactContent } from '@/data/contact';
+
+import { socialLinks } from '@/data/socialLinks';
+
 describe('App', () => {
     it('renders the shared application layout', () => {
         renderWithRouter(<App />);
@@ -199,5 +203,58 @@ describe('App', () => {
                 name: 'HistoryAssistant',
             }),
         ).toHaveAttribute('href', '/projects/history-assistant');
+    });
+
+    it('renders the complete contact section', () => {
+        renderWithRouter(<App />);
+
+        const contact = screen.getByRole('region', {
+            name: 'Contact',
+        });
+
+        expect(
+            within(contact).getByRole('heading', {
+                level: 2,
+                name: contactContent.title,
+            }),
+        ).toBeInTheDocument();
+
+        const form = within(contact).getByRole('form', {
+            name: 'Contact form',
+        });
+
+        for (const name of ['Name', 'Email', 'Message']) {
+            expect(
+                within(form).getByRole('textbox', {
+                    name,
+                }),
+            ).toBeInTheDocument();
+        }
+    });
+
+    it('renders contact links inside the contact section', () => {
+        renderWithRouter(<App />);
+
+        const contact = screen.getByRole('region', {
+            name: 'Contact',
+        });
+
+        const methods = within(contact).getByRole('list', {
+            name: 'Contact methods',
+        });
+
+        for (const link of socialLinks) {
+            expect(
+                within(methods).getByRole('link', {
+                    name: new RegExp(`^${link.label}`),
+                }),
+            ).toHaveAttribute('href', link.href);
+        }
+    });
+
+    it('preserves a single shared footer', () => {
+        renderWithRouter(<App />);
+
+        expect(screen.getAllByRole('contentinfo')).toHaveLength(1);
     });
 });

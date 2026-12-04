@@ -6,8 +6,7 @@ export const contactContent = {
     introduction:
         'Feel free to reach out for collaboration, opportunities or just a technical discussion.',
 
-    privacyNotice:
-        'Your name, email and message are processed by Formspree and used to respond to your enquiry. Please do not include sensitive information.',
+    privacyNotice: '',
 } as const;
 
 export const contactLimits = {
