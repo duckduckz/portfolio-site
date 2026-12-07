@@ -1,1 +1,172 @@
+name: Portfolio CI
 
+on:
+    push:
+        branches:
+            - main
+
+    pull_request:
+        branches:
+            - main
+
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: portfolio-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    quality:
+        name: Code quality
+
+        runs-on: ubuntu-latest
+
+        timeout-minutes: 20
+
+        env:
+            CI: 'true'
+            VITE_CONTACT_FORM_ID: ''
+            VITE_SITE_ORIGIN: ''
+            VCS_REF: ${{ github.sha }}
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+
+            - name: Setup Node.js
+              uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+
+            - name: Verify development environment
+              run: |
+                  node --version
+                  npm --version
+                  docker --version
+                  docker compose version
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Run quality checks
+              run: npm run check
+
+            - name: Validate Docker Compose configuration
+              run: docker compose config --quiet
+
+            - name: Build pull request container
+              if: github.event_name == 'pull_request'
+              run: docker compose up -d --build
+
+            - name: Verify pull request container
+              if: github.event_name == 'pull_request'
+              run: npm run smoke:http
+
+            - name: Show container logs on failure
+              if: failure() && github.event_name == 'pull_request'
+              run: docker compose logs portfolio
+
+            - name: Stop pull request container
+              if: always() && github.event_name == 'pull_request'
+              run: docker compose down --remove-orphans
+
+    image:
+        name: Build and publish image
+
+        needs: quality
+
+        if: >
+            github.ref == 'refs/heads/main' &&
+            (github.event_name == 'push' ||
+            github.event_name == 'workflow_dispatch')
+
+        runs-on: ubuntu-latest
+
+        timeout-minutes: 25
+
+        permissions:
+            contents: read
+            packages: write
+
+        env:
+            CI: 'true'
+            VITE_CONTACT_FORM_ID: ${{ vars.VITE_CONTACT_FORM_ID }}
+            VITE_SITE_ORIGIN: ${{ vars.VITE_SITE_ORIGIN }}
+            VCS_REF: ${{ github.sha }}
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+
+            - name: Setup Node.js
+              uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+              with:
+                  node-version-file: .nvmrc
+                  package-manager-cache: false
+
+            - name: Validate Docker Compose configuration
+              run: docker compose config --quiet
+
+            - name: Build production container
+              run: docker compose up -d --build
+
+            - name: Verify production container
+              run: npm run smoke:http
+
+            - name: Login to GitHub Container Registry
+              env:
+                  GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  printf '%s' "$GHCR_TOKEN" |
+                      docker login ghcr.io \
+                          --username "$GITHUB_ACTOR" \
+                          --password-stdin
+
+            - name: Publish verified image
+              shell: bash
+              run: |
+                  set -euo pipefail
+
+                  image="ghcr.io/${GITHUB_REPOSITORY,,}"
+
+                  version="sha-${GITHUB_SHA:0:12}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+                  destination="$image:$version"
+
+                  docker tag portfolio-site:local "$destination"
+
+                  docker push "$destination"
+
+                  digest="$(docker image inspect \
+                      --format '{{index .RepoDigests 0}}' \
+                      "$destination")"
+
+                  printf 'Published image: %s\n' "$destination"
+                  printf 'Image digest: %s\n' "$digest"
+
+                  {
+                      printf '## Published portfolio image\n\n'
+                      printf 'Tag: `%s`\n\n' "$destination"
+                      printf 'Digest: `%s`\n\n' "$digest"
+                      printf 'Source commit: `%s`\n' "$GITHUB_SHA"
+                  } >> "$GITHUB_STEP_SUMMARY"
+
+            - name: Show container logs on failure
+              if: failure()
+              run: docker compose logs portfolio
+
+            - name: Stop production container
+              if: always()
+              run: docker compose down --remove-orphans
+
+            - name: Logout from container registry
+              if: always()
+              run: docker logout ghcr.io
