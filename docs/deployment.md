@@ -1,35 +1,223 @@
-## Contact form configuration
+# Deployment
 
-The portfolio uses Formspree for contact message delivery.
+## Production architecture
 
-Configure the following public build-time environment
-variable:
+The portfolio is a static React application built with
+TypeScript and Vite.
 
-`VITE_CONTACT_FORM_ID`
+Node.js is used during compilation. Caddy serves the
+generated production files without requiring a Node.js
+runtime or dedicated database.
 
-The value must contain only the configured Formspree
-form identifier.
+The production container listens on internal HTTP port 8080.
 
-If the identifier is absent, the contact form disables
-submission while retaining direct contact links.
+A shared public Caddy gateway will handle HTTPS during
+VPS deployment.
 
-Production deployment must provide the variable before
-the Vite build is executed.
+## Local production environment
 
-Do not place SMTP credentials, API secrets or private
-tokens in Vite environment variables.
+Requirements:
 
-Configure spam protection and verify email delivery
-after deploying the website.
+- Docker Desktop with Linux containers
+- Docker Compose
+- Node.js 24 LTS
+
+Build and start the production container:
+
+    docker compose up -d --build
+
+When local build configuration is available:
+
+    docker compose --env-file .env.local up -d --build
+
+The local production website is available at:
+
+http://127.0.0.1:8081/
+
+Inspect the container:
+
+    docker compose ps
+    docker compose logs portfolio
+
+Run production HTTP verification:
+
+    npm run smoke:http
+
+Stop the container:
+
+    docker compose down
+
+## Public build configuration
+
+The frontend supports the following public build variables:
+
+- VITE_CONTACT_FORM_ID
+- VITE_SITE_ORIGIN
+
+The contact form identifier configures the Formspree
+submission endpoint.
+
+The site origin configures canonical URLs, sitemap
+generation and production indexing metadata.
+
+An empty site origin produces a non-indexable build.
+
+These values must be supplied before Vite compiles the
+application. Changing runtime environment variables does
+not update an already compiled frontend.
+
+Private credentials must never be exposed through Vite
+environment variables.
 
 ## Resume document
 
-The public resume is available at:
+The optional public resume is available at:
 
-`/assets/documents/resume.pdf`
+/assets/documents/resume.pdf
 
-The approved public PDF must exist before building
-the production application.
+The resume button is enabled only when the PDF exists
+during compilation.
 
-Never include confidential documents in the public
-asset directory.
+The local PDF is currently excluded from Git.
+
+A clean checkout or registry build without the PDF
+will produce a disabled resume button.
+
+Only an approved public document may be included in
+the public asset directory.
+
+## Production verification
+
+The HTTP smoke checks validate:
+
+- server availability
+- homepage and project detail routes
+- legacy route redirects
+- trailing slash normalization
+- HTTP 404 responses
+- security headers
+- generated bundle caching
+- robots and sitemap configuration
+- resume availability
+
+The smoke checks do not submit real contact messages.
+
+Actual contact delivery and browser behavior must be
+verified separately.
+
+## VPS deployment
+
+Public domain configuration, HTTPS, shared Docker
+networking and remote container deployment are handled
+during Phase 18.# Deployment
+
+## Production architecture
+
+The portfolio is a static React application built with
+TypeScript and Vite.
+
+Node.js is used during compilation. Caddy serves the
+generated production files without requiring a Node.js
+runtime or dedicated database.
+
+The production container listens on internal HTTP port 8080.
+
+A shared public Caddy gateway will handle HTTPS during
+VPS deployment.
+
+## Local production environment
+
+Requirements:
+
+- Docker Desktop with Linux containers
+- Docker Compose
+- Node.js 24 LTS
+
+Build and start the production container:
+
+    docker compose up -d --build
+
+When local build configuration is available:
+
+    docker compose --env-file .env.local up -d --build
+
+The local production website is available at:
+
+http://127.0.0.1:8081/
+
+Inspect the container:
+
+    docker compose ps
+    docker compose logs portfolio
+
+Run production HTTP verification:
+
+    npm run smoke:http
+
+Stop the container:
+
+    docker compose down
+
+## Public build configuration
+
+The frontend supports the following public build variables:
+
+- VITE_CONTACT_FORM_ID
+- VITE_SITE_ORIGIN
+
+The contact form identifier configures the Formspree
+submission endpoint.
+
+The site origin configures canonical URLs, sitemap
+generation and production indexing metadata.
+
+An empty site origin produces a non-indexable build.
+
+These values must be supplied before Vite compiles the
+application. Changing runtime environment variables does
+not update an already compiled frontend.
+
+Private credentials must never be exposed through Vite
+environment variables.
+
+## Resume document
+
+The optional public resume is available at:
+
+/assets/documents/resume.pdf
+
+The resume button is enabled only when the PDF exists
+during compilation.
+
+The local PDF is currently excluded from Git.
+
+A clean checkout or registry build without the PDF
+will produce a disabled resume button.
+
+Only an approved public document may be included in
+the public asset directory.
+
+## Production verification
+
+The HTTP smoke checks validate:
+
+- server availability
+- homepage and project detail routes
+- legacy route redirects
+- trailing slash normalization
+- HTTP 404 responses
+- security headers
+- generated bundle caching
+- robots and sitemap configuration
+- resume availability
+
+The smoke checks do not submit real contact messages.
+
+Actual contact delivery and browser behavior must be
+verified separately.
+
+## VPS deployment
+
+Public domain configuration, HTTPS, shared Docker
+networking and remote container deployment are handled
+during Phase 18.

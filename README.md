@@ -7,18 +7,19 @@ software projects.
 The website uses a monochrome visual identity with hand-drawn
 developer and cat illustrations.
 
-## Planned features
+## Features
 
-- five independent navigation pages
+- continuous scrolling portfolio
 - interactive project carousel
-- dynamic project detail routes
-- synchronized resizable project panels
+- independent editorial project detail pages
 - categorized technical skills
-- optional interactive skill constellations
+- interactive skill constellation
 - personal introduction and interests
-- contact message submission
-- downloadable resume
-- responsive and accessible layouts
+- configurable contact message submission
+- optional downloadable resume
+- responsive and keyboard-accessible layouts
+- project-specific SEO metadata
+- production Docker configuration
 
 ## Featured projects
 
@@ -86,7 +87,7 @@ npm run test
 npm run test:coverage
 ```
 
-## Browser tests
+## Optional browser tests
 
 Install browser binaries:
 
@@ -108,10 +109,35 @@ npm run test:e2e:report
 
 ## Production build
 
-```powershell
-npm run build
-npm run preview
-```
+Build the production application:
+
+    npm run build
+
+Preview the generated application:
+
+    npm run preview
+
+Verify production asset budgets:
+
+    npm run check:build
+
+## Local production container
+
+Build and start the production Docker environment:
+
+    docker compose up -d --build
+
+The website is available at:
+
+http://127.0.0.1:8081/
+
+Run production HTTP checks:
+
+    npm run smoke:http
+
+Stop the production container:
+
+    docker compose down
 
 ## Project structure
 
@@ -131,18 +157,23 @@ npm run preview
 
 ## Development status
 
-The frontend foundation and V2 design migration are complete.
+All five main portfolio sections are implemented.
 
-The application includes five independent navigation destinations,
-dynamic project routes and a shared responsive header and footer.
+The application uses a continuous portfolio at the root
+route and independent routes for individual project
+details.
 
-The Home page is implemented with the updated hero illustration,
-professional introduction and engineering highlights.
+The primary automated quality checks use Vitest and
+React Testing Library.
 
-Projects, Skills, About and Contact currently use temporary page
-implementations.
+Production builds generate project-specific HTML entry
+documents and configurable SEO metadata.
 
-The next development phase introduces the interactive Projects carousel.
+The compiled application is served through a multi-stage
+Docker image using Caddy.
+
+Public deployment and automated container publishing
+are the next infrastructure milestones.
 
 ## Author
 
