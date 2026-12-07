@@ -236,10 +236,22 @@ if (robotsText.includes('Sitemap:')) {
     console.log('passed: noindex protection for unconfigured domain');
 }
 
-// verify the resume matches the local build input
+// verify resume availability using the expected build input
 const resume = await request('/assets/documents/resume.pdf');
 
-const expectResume = existsSync('public/assets/documents/resume.pdf');
+const resumeExpectation = process.env.SMOKE_EXPECT_RESUME;
+
+assert.ok(
+    resumeExpectation === undefined ||
+        resumeExpectation === 'present' ||
+        resumeExpectation === 'absent',
+    'SMOKE_EXPECT_RESUME must be present or absent',
+);
+
+const expectResume =
+    resumeExpectation === undefined
+        ? existsSync('public/assets/documents/resume.pdf')
+        : resumeExpectation === 'present';
 
 assert.equal(
     resume.status,
