@@ -10,8 +10,8 @@ export const invariantGuardian: Project = {
     name: 'Invariant Guardian',
 
     tagline: 'AI-assisted verification of system-wide software invariants.',
-    githubUrl: 'https://github.com/duckduckz/wuziqi',
-    liveUrl: 'https://cloudboard.yayazhang.dev',
+    githubUrl: '',
+    liveUrl: '',
 
     illustration: assets.projects.invariantGuardian,
 

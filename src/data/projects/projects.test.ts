@@ -294,7 +294,7 @@ describe('getProjectLinks', () => {
     });
 
     // enable this test after configuring individual project urls
-    it.skip('does not reuse external URLs across unrelated projects', () => {
+    it('does not reuse external URLs across unrelated projects', () => {
         const urls = projects.flatMap((project) =>
             [project.githubUrl, project.liveUrl].filter((url): url is string => Boolean(url)),
         );
