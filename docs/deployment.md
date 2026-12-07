@@ -111,6 +111,31 @@ Public domain configuration, HTTPS, shared Docker
 networking and remote container deployment are handled
 during Phase 18.# Deployment
 
+## Continuous integration and image publication
+
+GitHub Actions verifies code quality, unit tests,
+production compilation and Docker HTTP behavior.
+
+Successful main-branch workflows publish verified
+container images to GitHub Container Registry.
+
+Registry:
+
+    ghcr.io/duckduckz/portfolio-site
+
+Published images use versioned tags and can be deployed
+using immutable image digests.
+
+Private registry access requires appropriate package
+permissions.
+
+Local registry verification uses host port 8081 and
+container port 8080.
+
+The SMOKE_EXPECT_RESUME environment variable allows
+HTTP checks to verify images built without the local
+resume document.
+
 ## Production architecture
 
 The portfolio is a static React application built with

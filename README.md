@@ -172,8 +172,12 @@ documents and configurable SEO metadata.
 The compiled application is served through a multi-stage
 Docker image using Caddy.
 
-Public deployment and automated container publishing
-are the next infrastructure milestones.
+Automated continuous integration and container image
+publication are implemented using GitHub Actions
+and GitHub Container Registry.
+
+Public deployment to OVHcloud is the next infrastructure
+milestone.
 
 ## Author
 
