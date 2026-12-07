@@ -1,4 +1,4 @@
-import { getPageSeo } from '@/data/seoPages';
+import { getPageCanonicalUrl, getPageSeo } from '@/data/seoPages';
 
 import { siteMetadata } from '@/data/siteMetadata';
 
@@ -47,7 +47,12 @@ export function applyPageMetadata(pathname: string) {
 
     const origin = siteMetadata.canonicalOrigin;
 
-    const canonical = origin && page.path ? new URL(page.path, origin).href : undefined;
+    const canonical = getPageCanonicalUrl(
+        origin,
+        page.path,
+        import.meta.env.BASE_URL,
+        import.meta.env.VITE_DEPLOY_TARGET === 'pages',
+    );
 
     document.title = page.title;
 

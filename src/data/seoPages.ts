@@ -96,3 +96,22 @@ export function getSiteOrigin(value: unknown): string | undefined {
         return undefined;
     }
 }
+
+export function getPageCanonicalUrl(
+    origin: string | undefined,
+    path: string | undefined,
+    basePath = '/',
+    directoryRoutes = false,
+): string | undefined {
+    if (!origin || !path) {
+        return undefined;
+    }
+
+    const normalizedBase = `/${basePath.replace(/^\/+|\/+$/g, '')}`.replace(/\/+$/, '') + '/';
+
+    const normalizedPath = path.replace(/^\/+|\/+$/g, '');
+
+    const suffix = directoryRoutes && normalizedPath ? '/' : '';
+
+    return new URL(`${normalizedBase}${normalizedPath}${suffix}`, origin).href;
+}

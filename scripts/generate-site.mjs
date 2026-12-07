@@ -5,6 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { loadEnv } from 'vite';
 
 import {
+    getPageCanonicalUrl,
     getSiteOrigin,
     homeSeo,
     notFoundSeo,
@@ -24,6 +25,10 @@ const configuredOrigin = env.VITE_SITE_ORIGIN ?? '';
 
 const origin = getSiteOrigin(configuredOrigin);
 
+const basePath = process.env.VITE_BASE_PATH || '/';
+
+const isPagesDeployment = env.VITE_DEPLOY_TARGET === 'pages';
+
 if (configuredOrigin.trim() && !origin) {
     throw new Error('VITE_SITE_ORIGIN must be a valid HTTPS origin without a path.');
 }
@@ -38,7 +43,7 @@ function escapeHtml(value) {
 }
 
 function renderHtml(page) {
-    const canonical = origin && page.path ? new URL(page.path, origin).href : undefined;
+    const canonical = getPageCanonicalUrl(origin, page.path, basePath, isPagesDeployment);
 
     const title = escapeHtml(page.title);
 
@@ -91,6 +96,21 @@ for (const page of projectSeo) {
     writePage(target, page);
 }
 
+// generate legacy route entries for static hosting
+if (isPagesDeployment) {
+    const legacySections = ['projects', 'skills', 'about', 'contact'];
+
+    for (const section of legacySections) {
+        const target = resolve(dist, section, 'index.html');
+
+        writePage(target, {
+            title: homeSeo.title,
+
+            description: homeSeo.description,
+        });
+    }
+}
+
 // generate the not found entry document
 writePage(resolve(dist, '404.html'), notFoundSeo);
 
@@ -101,7 +121,7 @@ const robotsPath = resolve(dist, 'robots.txt');
 
 if (origin) {
     const entries = publicSeoPages.map((page) => {
-        const url = new URL(page.path, origin).href;
+        const url = getPageCanonicalUrl(origin, page.path, basePath, isPagesDeployment);
 
         return `    <url><loc>${escapeHtml(url)}</loc></url>`;
     });
@@ -120,7 +140,9 @@ if (origin) {
 
     writeFileSync(sitemapPath, sitemap, 'utf8');
 
-    writeFileSync(robotsPath, `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`, 'utf8');
+    const sitemapUrl = new URL(`${basePath}sitemap.xml`, origin).href;
+
+    writeFileSync(robotsPath, `User-agent: *\nAllow: /\nSitemap: ${sitemapUrl}\n`, 'utf8');
 } else {
     rmSync(sitemapPath, {
         force: true,

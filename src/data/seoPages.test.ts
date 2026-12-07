@@ -4,7 +4,14 @@ import { getProjectPath } from '@/app/routes';
 
 import { projects } from '@/data/projects';
 
-import { getPageSeo, getSiteOrigin, homeSeo, notFoundSeo, projectSeo } from './seoPages';
+import {
+    getPageCanonicalUrl,
+    getPageSeo,
+    getSiteOrigin,
+    homeSeo,
+    notFoundSeo,
+    projectSeo,
+} from './seoPages';
 
 describe('portfolio seo', () => {
     it('defines metadata for the homepage', () => {
@@ -52,5 +59,59 @@ describe('getSiteOrigin', () => {
         'https://user:password@example.com',
     ])('rejects invalid public origins: %s', (value) => {
         expect(getSiteOrigin(value)).toBeUndefined();
+    });
+});
+
+describe('getPageCanonicalUrl', () => {
+    it('generates the root homepage canonical url', () => {
+        expect(getPageCanonicalUrl('https://example.com', '/')).toBe('https://example.com/');
+    });
+
+    it('preserves docker project canonical urls', () => {
+        expect(getPageCanonicalUrl('https://example.com', '/projects/cloudboard-arena')).toBe(
+            'https://example.com/projects/cloudboard-arena',
+        );
+    });
+
+    it('includes the github pages repository base path', () => {
+        expect(
+            getPageCanonicalUrl('https://duckduckz.github.io', '/', '/portfolio-site/', true),
+        ).toBe('https://duckduckz.github.io/portfolio-site/');
+    });
+
+    it('generates directory urls for github pages projects', () => {
+        expect(
+            getPageCanonicalUrl(
+                'https://duckduckz.github.io',
+                '/projects/cloudboard-arena',
+                '/portfolio-site/',
+                true,
+            ),
+        ).toBe('https://duckduckz.github.io/portfolio-site/projects/cloudboard-arena/');
+    });
+
+    it('supports a custom domain on github pages', () => {
+        expect(
+            getPageCanonicalUrl('https://example.com', '/projects/cloudboard-arena', '/', true),
+        ).toBe('https://example.com/projects/cloudboard-arena/');
+    });
+
+    it('normalizes the base path and route', () => {
+        expect(
+            getPageCanonicalUrl(
+                'https://example.com',
+                '/projects/cloudboard-arena/',
+                '/portfolio-site',
+                true,
+            ),
+        ).toBe('https://example.com/portfolio-site/projects/cloudboard-arena/');
+    });
+
+    it('does not generate a canonical url without an origin', () => {
+        expect(getPageCanonicalUrl(undefined, '/')).toBeUndefined();
+    });
+
+    it('does not generate canonical urls for unknown pages', () => {
+        expect(getPageCanonicalUrl('https://example.com', undefined)).toBeUndefined();
     });
 });
