@@ -29,8 +29,9 @@ LABEL org.opencontainers.image.source="https://github.com/duckduckz/portfolio-si
 LABEL org.opencontainers.image.revision="${VCS_REF}"
 
 # remove capabilities needed only for privileged ports
-RUN apk add --no-cache libcap \
-    && if [ -n "$(getcap /usr/bin/caddy)" ]; then \
+RUN apk add --no-cache libcap-utils \
+    && capabilities="$(getcap /usr/bin/caddy)" \
+    && if [ -n "$capabilities" ]; then \
         setcap -r /usr/bin/caddy; \
     fi
 
