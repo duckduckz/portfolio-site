@@ -49,4 +49,8 @@ playwright/.auth/
 blob-report/
 
 docs/
-public/assets/documents
+# exclude private documents
+/public/assets/documents/*
+
+# allow the approved public resume
+!/public/assets/documents/resume.pdf
