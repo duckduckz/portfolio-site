@@ -1,0 +1,33 @@
+# exclude dependency and build directories
+node_modules
+dist
+dist-ssr
+coverage
+
+# exclude version control and editor files
+.git
+.github
+.vscode
+.idea
+
+# exclude local configuration
+.env
+.env.*
+!.env.example
+
+# exclude development reports
+playwright-report
+test-results
+blob-report
+
+# exclude temporary files
+*.log
+*.tsbuildinfo
+*.local
+
+# exclude documentation from the build context
+docs
+
+# include only the approved public resume
+public/assets/documents/*
+!public/assets/documents/resume.pdf

@@ -1,0 +1,74 @@
+{
+    admin off
+
+    auto_https off
+}
+
+:8080 {
+    root * /srv
+
+    encode zstd gzip
+
+    # set safe response headers
+    header {
+        -Server
+
+        X-Content-Type-Options "nosniff"
+
+        X-Frame-Options "DENY"
+
+        Referrer-Policy "strict-origin-when-cross-origin"
+
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://formspree.io"
+    }
+
+    # apply the default cache policy only when no policy exists
+    header ?Cache-Control "no-cache"
+
+    # expose an internal health endpoint
+    handle /healthz {
+        respond "ok" 200
+    }
+
+    # redirect legacy navigation routes
+    redir /projects "/#projects" 308
+    redir /skills "/#skills" 308
+    redir /about "/#about" 308
+    redir /contact "/#contact" 308
+
+    # normalize project detail URLs
+    @projectTrailingSlash path_regexp projectSlash ^/projects/([^/]+)/$
+
+    redir @projectTrailingSlash /projects/{re.projectSlash.1} 308
+
+    # serve generated project entry documents
+    handle /projects/* {
+        try_files {path}/index.html =404
+
+        file_server
+    }
+
+    # cache content-hashed production bundles
+    handle /bundles/* {
+        @existingBundle file
+
+        header @existingBundle Cache-Control "public, max-age=31536000, immutable"
+
+        file_server
+    }
+
+    # serve homepage and public assets
+    handle {
+        file_server
+    }
+
+    # preserve the correct not found status
+    handle_errors 404 {
+        header Cache-Control "no-cache"
+        rewrite * /404.html
+
+        file_server
+    }
+}
