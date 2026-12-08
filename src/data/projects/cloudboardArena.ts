@@ -11,7 +11,7 @@ export const cloudboardArena: Project = {
 
     tagline: 'Real-time multiplayer Gomoku platform.',
     githubUrl: 'https://github.com/duckduckz/wuziqi',
-    liveUrl: 'https://cloudboard.yayazhang.dev',
+    liveUrl: 'https://cloudboard.yayazhang.be/lobby',
 
     illustration: assets.projects.cloudboardArena,
 
