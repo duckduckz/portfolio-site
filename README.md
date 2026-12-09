@@ -1,11 +1,5 @@
 # Portfolio Website
-
-A personal software engineering portfolio showcasing full-stack
-development, backend systems, AI applications and independent
-software projects.
-
-The website uses a monochrome visual identity with hand-drawn
-developer and cat illustrations.
+![Portfolio](image.png)
 
 ## Features
 
@@ -155,30 +149,3 @@ Stop the production container:
 - `e2e`: browser tests
 - `docs`: technical documentation
 
-## Development status
-
-All five main portfolio sections are implemented.
-
-The application uses a continuous portfolio at the root
-route and independent routes for individual project
-details.
-
-The primary automated quality checks use Vitest and
-React Testing Library.
-
-Production builds generate project-specific HTML entry
-documents and configurable SEO metadata.
-
-The compiled application is served through a multi-stage
-Docker image using Caddy.
-
-Automated continuous integration and container image
-publication are implemented using GitHub Actions
-and GitHub Container Registry.
-
-Public deployment to OVHcloud is the next infrastructure
-milestone.
-
-## Author
-
-Yaya Zhang
