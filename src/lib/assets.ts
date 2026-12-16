@@ -41,6 +41,8 @@ export const assets = {
 
     projectDiagrams: {
         historyAssistant: `${assetBasePath}/diagrams/history-assistant-architecture.svg`,
+
+        craftPatternAi: `${assetBasePath}/diagrams/craftpattern-ai-architecture.svg`,
     },
 
     documents: {
