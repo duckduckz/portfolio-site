@@ -27,7 +27,7 @@ export const craftPatternAi: Project = {
 
     name: 'CraftPattern AI',
 
-    tagline: 'Compiler-driven crochet and knitting design with applied AI.',
+    tagline: 'Intelligent crochet and knitting design powered by computational engineering and AI',
 
     githubUrl: 'https://github.com/duckduckz/craftpattern-ai',
 
@@ -109,13 +109,13 @@ export const craftPatternAi: Project = {
     ],
 
     overview:
-        'CraftPattern AI is an intelligent crochet and knitting workspace that combines full-stack development, compiler engineering, computational garment design and applied artificial intelligence. Currently in V1 development, the project is evolving toward a craft design platform that will support pattern understanding, interactive chart editing, structural validation, parametric garment generation, pattern adaptation, bidirectional craft conversion and guided crafting. Its core architectural principle is to separate probabilistic AI interpretation from deterministic domain engines responsible for stitch calculations and structural correctness. The architecture and technology stack presented here include both the current application foundation and planned capabilities.',
+        'CraftPattern AI is an intelligent crochet and knitting design platform combining computational garment design, compiler engineering and applied artificial intelligence. Its system design encompasses multimodal pattern understanding, interactive symbol chart editing, structural pattern validation, parametric garment generation, measurement-based adaptation, bidirectional crochet and knitting conversion, and guided crafting. The architecture integrates probabilistic AI interpretation with deterministic domain engines to support consistent stitch calculations, structural correctness and pattern reconstruction. A unified workspace brings together pattern libraries, garment design, crafting resources, project management and offline-first progress tracking.',
 
     architecture: {
         status: 'design',
 
         description:
-            'The architecture uses a neuro-symbolic approach that combines multimodal AI interpretation with deterministic compiler and constraint-solving engines. User-provided documents, charts, written instructions and natural-language requirements are transformed into structured intermediate representations. Specialized crochet and knitting engines validate and reconstruct patterns before generating symbol charts, written instructions and executable crafting guidance.',
+            'CraftPattern AI follows a neuro-symbolic architecture that integrates multimodal AI interpretation, domain-specific compiler engineering and computational constraint solving. Documents, images, graphical charts, written instructions and natural-language requirements are represented through structured intermediate representations. Specialized crochet stitch graph and knitting live-loop engines provide deterministic structural processing, pattern reconstruction and validation. The architecture connects interactive design tools, semantic knowledge retrieval, parametric garment generation, cross-craft conversion and executable crafting guidance within a unified application environment.',
 
         image: {
             src: assets.projectDiagrams.craftPatternAi,
@@ -130,7 +130,7 @@ export const craftPatternAi: Project = {
                 name: 'Interactive Crafting Workspace',
 
                 description:
-                    'React and TypeScript interfaces for project management, pattern libraries, document reading, interactive chart editing and guided crafting.',
+                    'React and TypeScript workspace integrating project management, pattern libraries, document reading, interactive symbol chart editing, garment design and guided crafting.',
             },
             {
                 id: 'application-api',
@@ -138,7 +138,7 @@ export const craftPatternAi: Project = {
                 name: 'ASP.NET Core Application API',
 
                 description:
-                    'REST APIs coordinate authentication, project operations, pattern management, validation workflows and application services.',
+                    'REST APIs coordinate authentication, project management, pattern operations, garment design, structural validation, synchronization and application services.',
             },
             {
                 id: 'ai-understanding',
@@ -146,7 +146,7 @@ export const craftPatternAi: Project = {
                 name: 'Multimodal AI Understanding',
 
                 description:
-                    'A planned Python-based AI service interprets written instructions, PDF documents, images and graphical charts using existing multimodal models, document extraction and computer vision.',
+                    'Python-based multimodal AI service for interpreting written instructions, PDF documents, garment images and graphical charts through vision-language models, document extraction and computer vision.',
             },
             {
                 id: 'craft-design-ir',
@@ -154,7 +154,7 @@ export const craftPatternAi: Project = {
                 name: 'Craft Design IR',
 
                 description:
-                    'A planned craft-independent intermediate representation captures design intent, garment dimensions, geometry, motifs and structural requirements.',
+                    'Craft-independent intermediate representation for modeling design intent, garment dimensions, geometry, motifs, measurements and structural requirements.',
             },
             {
                 id: 'constraint-solver',
@@ -162,7 +162,7 @@ export const craftPatternAi: Project = {
                 name: 'Parametric Design and Constraint Solver',
 
                 description:
-                    'Planned computational algorithms and constraint solving translate measurements, gauge, shaping rules and garment requirements into valid pattern structures.',
+                    'Computational garment modeling and constraint solving based on body measurements, gauge, shaping rules, stitch requirements and geometric relationships.',
             },
             {
                 id: 'craft-pattern-ir',
@@ -170,7 +170,7 @@ export const craftPatternAi: Project = {
                 name: 'Craft Pattern IR',
 
                 description:
-                    'A planned structured pattern representation describes craft-specific stitches, rows, rounds, repetitions and execution instructions.',
+                    'Structured intermediate representation of craft-specific stitches, rows, rounds, repetitions, shaping operations and executable pattern instructions.',
             },
             {
                 id: 'crochet-engine',
@@ -178,7 +178,7 @@ export const craftPatternAi: Project = {
                 name: 'Crochet Stitch Graph Engine',
 
                 description:
-                    'A planned graph-based engine models crochet stitches, anchor relationships, connectivity and structural dependencies.',
+                    'Graph-based representation of crochet stitches, anchor relationships, connectivity, structural dependencies and supported stitch transformations.',
             },
             {
                 id: 'knitting-engine',
@@ -186,7 +186,7 @@ export const craftPatternAi: Project = {
                 name: 'Knitting Live-Loop Engine',
 
                 description:
-                    'A planned state-machine engine models active loops, stitch operations, increases, decreases and knitting state transitions.',
+                    'State-machine representation of active loops, stitch operations, increases, decreases, loop transformations and knitting state transitions.',
             },
             {
                 id: 'compiler-validator',
@@ -194,7 +194,7 @@ export const craftPatternAi: Project = {
                 name: 'Pattern Compiler and Validator',
 
                 description:
-                    'A planned domain-specific parser, syntax representation and validation engine transform pattern definitions into executable instructions and identify structural inconsistencies.',
+                    'Domain-specific parsing, syntax analysis, intermediate representations, semantic validation and compilation of pattern definitions into executable crafting instructions.',
             },
             {
                 id: 'knowledge-retrieval',
@@ -202,7 +202,7 @@ export const craftPatternAi: Project = {
                 name: 'Craft Knowledge and Semantic Retrieval',
 
                 description:
-                    'Planned retrieval-augmented generation combines stitch definitions, terminology, validated motifs and contextual pattern information with semantic search.',
+                    'Retrieval-augmented generation combining stitch definitions, crafting terminology, validated motifs and contextual pattern information through embeddings and semantic search.',
             },
             {
                 id: 'craft-output',
@@ -210,7 +210,7 @@ export const craftPatternAi: Project = {
                 name: 'Pattern Output and Craft Along',
 
                 description:
-                    'Planned output services generate symbol charts, written patterns, exportable documents and step-by-step crafting guidance.',
+                    'Pattern output services for symbol chart generation, written instructions, exportable documents, synchronized chart highlighting and step-by-step crafting guidance.',
             },
             {
                 id: 'persistence',
@@ -218,7 +218,7 @@ export const craftPatternAi: Project = {
                 name: 'Persistence and Offline Synchronization',
 
                 description:
-                    'PostgreSQL and Entity Framework Core provide application persistence, while planned IndexedDB-based offline storage and synchronization support continued crafting without a network connection.',
+                    'PostgreSQL and Entity Framework Core for server-side persistence, combined with IndexedDB-based local storage, versioned progress operations and conflict-aware offline synchronization.',
             },
         ],
     },
@@ -234,10 +234,10 @@ export const craftPatternAi: Project = {
             details: [
                 'Layered .NET application architecture separating domain, application, infrastructure and API responsibilities.',
                 'ASP.NET Core Identity, cookie authentication, account management and server-side session management.',
-                'Deterministic domain models for crafting projects, sections, progress counters, document locations and guide mappings.',
+                'Deterministic domain models for crafting projects, pattern structures, garment sections, progress counters and guide mappings.',
                 'Gauge normalization, unit conversion and reusable stitch, row and dimension calculations.',
-                'Private project management and pattern library foundations backed by PostgreSQL and Entity Framework Core.',
-                'React and TypeScript frontend with TanStack Query, Zustand and PDF.js integration.',
+                'Private project management and pattern libraries backed by PostgreSQL and Entity Framework Core.',
+                'React and TypeScript application architecture with TanStack Query, Zustand and PDF.js integration.',
             ],
         },
         {
@@ -248,7 +248,7 @@ export const craftPatternAi: Project = {
             status: 'planned',
 
             details: [
-                'Planned interpretation of PDF documents, images, written patterns and natural-language design requirements.',
+                'Interpretation of PDF documents, images, written patterns and natural-language design requirements.',
                 'Extraction of document text, tables and graphical pattern information using PyMuPDF and multimodal AI.',
                 'Recognition of supported graphical crochet and knitting symbols using computer vision and vision-language models.',
                 'Normalization of crafting terminology, stitch abbreviations and multilingual pattern instructions.',
@@ -263,7 +263,7 @@ export const craftPatternAi: Project = {
             status: 'planned',
 
             details: [
-                'Planned interactive SVG-based editors for crochet and knitting symbol charts.',
+                'Interactive SVG-based editors for crochet and knitting symbol charts.',
                 'Bidirectional conversion between supported written instructions and graphical charts.',
                 'Automatic symbol placement, pattern repetition, mirroring and reusable motif composition.',
                 'Natural-language design assistance and semantic or visual motif matching.',
@@ -278,7 +278,7 @@ export const craftPatternAi: Project = {
             status: 'planned',
 
             details: [
-                'Planned custom parser for supported crochet and knitting pattern instructions.',
+                'Custom parser for supported crochet and knitting pattern instructions.',
                 'Abstract Syntax Tree representation for stitch operations, repetitions and nested pattern structures.',
                 'Craft Design IR and Craft Pattern IR to separate design intent from craft-specific execution.',
                 'Compilation of structured pattern instructions into an executable representation for guided crafting.',
@@ -293,7 +293,7 @@ export const craftPatternAi: Project = {
             status: 'planned',
 
             details: [
-                'Planned crochet stitch graphs representing stitches, anchor relationships and structural dependencies.',
+                'Crochet stitch graphs representing stitches, anchor relationships and structural dependencies.',
                 'Knitting live-loop models that track active stitches and valid state transitions.',
                 'Graph-based analysis of stitch connectivity and supported structural relationships.',
                 'State-machine processing of knitting operations, increases, decreases and loop transformations.',
@@ -308,7 +308,7 @@ export const craftPatternAi: Project = {
             status: 'planned',
 
             details: [
-                'Planned validation of stitch counts, row counts, repeat structures and shaping operations.',
+                'Validation of stitch counts, row counts, repeat structures and shaping operations.',
                 'Connectivity checks for crochet stitch anchors and knitting live-loop consistency.',
                 'Compatibility validation between garment sections and supported stitch structures.',
                 'Rule-based diagnostics for invalid or inconsistent pattern instructions.',
@@ -323,7 +323,7 @@ export const craftPatternAi: Project = {
             status: 'planned',
 
             details: [
-                'Planned parametric garment generation based on body measurements, gauge and supported garment structures.',
+                'Parametric garment generation based on body measurements, gauge and supported garment structures.',
                 'Constraint-based generation of stitch counts, row counts and shaping instructions using Google OR-Tools.',
                 'Multi-size pattern generation and automatic recalculation of garment dimensions.',
                 'Gauge-based resizing, yarn and needle substitution, neckline adjustment and sleeve modification.',
@@ -339,7 +339,7 @@ export const craftPatternAi: Project = {
             status: 'planned',
 
             details: [
-                'Planned conversion between supported crochet and knitting designs.',
+                'Conversion between supported crochet and knitting designs.',
                 'Craft-independent design representation that preserves geometry, dimensions and motif intent.',
                 'Semantic and visual matching of motifs available in the target craft.',
                 'Constraint-based reconstruction of feasible target patterns rather than direct stitch substitution.',
@@ -354,7 +354,7 @@ export const craftPatternAi: Project = {
             status: 'planned',
 
             details: [
-                'Planned integration with existing LLM and vision-language model APIs without custom large-model training.',
+                'Integration with existing LLM and vision-language model APIs without custom large-model training.',
                 'Retrieval-augmented generation using PostgreSQL, pgvector, embeddings and semantic search.',
                 'Context-aware question answering grounded in stitch definitions, crafting terminology and pattern information.',
                 'Structured model outputs and tool calling for interaction with deterministic crafting services.',
@@ -370,7 +370,7 @@ export const craftPatternAi: Project = {
             status: 'planned',
 
             details: [
-                'Planned row-by-row, round-by-round and stitch-by-stitch guidance from executable pattern representations.',
+                'Row-by-row, round-by-round and stitch-by-stitch guidance from executable pattern representations.',
                 'Automatic chart highlighting and synchronization between instructions and crafting progress.',
                 'Voice-controlled navigation using the Web Speech API.',
                 'Repeat tracking and independent progress management for garment sections.',
@@ -385,7 +385,7 @@ export const craftPatternAi: Project = {
             status: 'planned',
 
             details: [
-                'Planned Progressive Web App support for crafting without continuous network access.',
+                'Progressive Web App support for crafting without continuous network access.',
                 'IndexedDB-based local storage using Dexie.js for supported offline data and progress operations.',
                 'Versioned progress updates and operation identities to support synchronization.',
                 'Conflict detection and resolution when local changes differ from server-side state.',
@@ -400,10 +400,12 @@ export const craftPatternAi: Project = {
             status: 'reported',
 
             details: [
-                'Project lifecycle and section-management foundations for crochet and knitting workflows.',
-                'Private pattern library and pattern-document management.',
-                'Project notes, photographs, pattern annotations and reading-position APIs.',
-                'Planned extensions for yarn inventory, tool inventory, gauge swatches and body measurement profiles.',
+                'Project lifecycle and section management for crochet and knitting workflows.',
+                'Personal pattern libraries and pattern-document management.',
+                'Project notes, photographs, pattern annotations and synchronized reading positions.',
+                'Yarn inventory, crafting tool inventory and material consumption management.',
+                'Reusable gauge swatches and personalized body measurement profiles.',
+                'Project organization, pattern version management and independent progress tracking.',
             ],
         },
         {
@@ -414,14 +416,15 @@ export const craftPatternAi: Project = {
             status: 'reported',
 
             details: [
-                'Backend domain, application and API integration tests using xUnit.',
+                'Backend domain, application and API integration testing using xUnit.',
                 'Frontend component and application testing using Vitest.',
                 'Shared behavioral fixtures for consistent crafting-domain validation.',
-                'Docker Compose development environments with PostgreSQL and supporting services.',
-                'GitHub Actions workflows for backend, frontend and shared-fixture verification.',
-                'Planned property-based testing using FsCheck and Python AI-service testing using pytest.',
-                'Planned AI evaluation datasets for measuring interpretation, retrieval and structured-output quality.',
-                'Planned multi-service production deployment using Docker Compose, Caddy and a VPS.',
+                'Property-based testing using FsCheck for compiler and domain invariants.',
+                'Python AI-service testing using pytest.',
+                'AI evaluation datasets for measuring interpretation, retrieval and structured-output quality.',
+                'Docker Compose environments for application services, PostgreSQL and supporting infrastructure.',
+                'GitHub Actions workflows for automated backend, frontend and shared-fixture verification.',
+                'Multi-service production deployment architecture using Docker Compose, Caddy and Linux-based VPS infrastructure.',
             ],
         },
     ],

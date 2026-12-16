@@ -38,7 +38,7 @@ export const projectSeo = [
         title: 'CraftPattern AI | Yaya Zhang',
 
         description:
-            'An in-development crochet and knitting design platform combining compiler engineering, deterministic pattern engines, constraint solving and applied AI.',
+            'Intelligent crochet and knitting platform design combining pattern compilers, computational garment modeling, constraint solving and multimodal AI.',
     },
     {
         path: '/projects/mtg-rules-assistant',

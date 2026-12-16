@@ -38,6 +38,27 @@ describe('Portfolio projects', () => {
         expect(projects).toContain(historyAssistant);
     });
 
+    it('uses version-independent CraftPattern AI descriptions', () => {
+        const descriptions = [
+            craftPatternAi.tagline,
+            craftPatternAi.overview,
+            craftPatternAi.architecture.description,
+            craftPatternAi.architecture.image?.alt ?? '',
+            ...craftPatternAi.architecture.components.map((component) => component.description),
+            ...craftPatternAi.implementation.flatMap((section) => section.details),
+            ...craftPatternAi.engineeringFocus.map((item) => item.description),
+        ];
+
+        const invalidDescriptions = descriptions.filter((description) =>
+            /\bV[123]\b|\bplanned\b|in-development|currently in development/i.test(description),
+        );
+
+        expect(
+            invalidDescriptions,
+            'CraftPattern AI descriptions must be version-independent',
+        ).toEqual([]);
+    });
+
     it('defines the HistoryAssistant internship information', () => {
         expect(historyAssistant.internship).toEqual({
             organization: 'Televic Healthcare',
@@ -172,10 +193,16 @@ describe('Portfolio projects', () => {
         expect(projects[0]?.slug).toBe('cloudboard-arena');
     });
 
-    it('defines CraftPattern AI as an in-development project', () => {
-        expect(craftPatternAi.status).toBe('in-development');
+    it('defines the complete CraftPattern AI product design', () => {
+        expect(craftPatternAi.overview).toContain('computational garment design');
 
-        expect(craftPatternAi.overview).toContain('Currently in V1 development');
+        expect(craftPatternAi.overview).toContain('compiler engineering');
+
+        expect(craftPatternAi.overview).toContain('parametric garment generation');
+
+        expect(craftPatternAi.overview).toContain('bidirectional crochet and knitting conversion');
+
+        expect(craftPatternAi.overview).not.toMatch(/\bV[123]\b/i);
     });
 
     it('defines the CraftPattern AI repository URL', () => {
