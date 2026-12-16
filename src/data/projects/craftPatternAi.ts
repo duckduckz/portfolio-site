@@ -109,18 +109,18 @@ export const craftPatternAi: Project = {
     ],
 
     overview:
-        'CraftPattern AI is an intelligent crochet and knitting workspace that combines full-stack development, compiler engineering, computational garment design and applied artificial intelligence. Currently in V1 development, the project is evolving toward a V3 craft design platform that will support pattern understanding, interactive chart editing, structural validation, parametric garment generation, pattern adaptation, bidirectional craft conversion and guided crafting. Its core architectural principle is to separate probabilistic AI interpretation from deterministic domain engines responsible for stitch calculations and structural correctness. The architecture and technology stack presented here include both the current application foundation and planned V3 capabilities.',
+        'CraftPattern AI is an intelligent crochet and knitting workspace that combines full-stack development, compiler engineering, computational garment design and applied artificial intelligence. Currently in V1 development, the project is evolving toward a craft design platform that will support pattern understanding, interactive chart editing, structural validation, parametric garment generation, pattern adaptation, bidirectional craft conversion and guided crafting. Its core architectural principle is to separate probabilistic AI interpretation from deterministic domain engines responsible for stitch calculations and structural correctness. The architecture and technology stack presented here include both the current application foundation and planned capabilities.',
 
     architecture: {
         status: 'design',
 
         description:
-            'The planned V3 architecture uses a neuro-symbolic approach that combines multimodal AI interpretation with deterministic compiler and constraint-solving engines. User-provided documents, charts, written instructions and natural-language requirements are transformed into structured intermediate representations. Specialized crochet and knitting engines validate and reconstruct patterns before generating symbol charts, written instructions and executable crafting guidance.',
+            'The architecture uses a neuro-symbolic approach that combines multimodal AI interpretation with deterministic compiler and constraint-solving engines. User-provided documents, charts, written instructions and natural-language requirements are transformed into structured intermediate representations. Specialized crochet and knitting engines validate and reconstruct patterns before generating symbol charts, written instructions and executable crafting guidance.',
 
         image: {
             src: assets.projectDiagrams.craftPatternAi,
 
-            alt: 'Conceptual CraftPattern AI V3 architecture showing multimodal input, AI interpretation, craft design representation, constraint solving, crochet and knitting engines, pattern validation and crafting outputs',
+            alt: 'Conceptual CraftPattern AI architecture showing multimodal input, AI interpretation, craft design representation, constraint solving, crochet and knitting engines, pattern validation and crafting outputs',
         },
 
         components: [

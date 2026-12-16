@@ -303,7 +303,7 @@ describe('ProjectDetailsPage', () => {
         });
 
         const diagram = within(architecture).getByRole('img', {
-            name: /Conceptual CraftPattern AI V3 architecture/i,
+            name: /Conceptual CraftPattern AI architecture/i,
         });
 
         expect(diagram).toHaveAttribute('src', craftPatternAi.architecture.image?.src);
