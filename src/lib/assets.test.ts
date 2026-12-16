@@ -82,4 +82,10 @@ describe('assets', () => {
     it('defines the public resume document path', () => {
         expect(assets.documents.resume).toBe(`${assetBasePath}/documents/resume.pdf`);
     });
+
+    it('defines the MTG Rules Assistant architecture diagram', () => {
+        expect(assets.projectDiagrams.mtgRulesAssistant).toBe(
+            `${assetBasePath}/diagrams/mtg-rules-assistant-architecture.svg`,
+        );
+    });
 });

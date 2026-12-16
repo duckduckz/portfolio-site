@@ -46,7 +46,7 @@ export const projectSeo = [
         title: 'MTG Rules Assistant | Yaya Zhang',
 
         description:
-            'A retrieval-augmented question-answering application for Magic: The Gathering rules and card interactions.',
+            'Bachelor’s thesis on cost-efficient, authority-aware RAG for Magic: The Gathering, combining hybrid retrieval, citation validation and quantitative AI evaluation.',
     },
     {
         path: '/projects/invariant-guardian',

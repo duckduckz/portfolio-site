@@ -17,6 +17,7 @@ import { renderWithRouter } from '@/test/renderWithRouter';
 import { ProjectDetailsPage } from './ProjectDetailsPage';
 import { historyAssistant } from '@/data/projects/historyAssistant';
 import { craftPatternAi } from '@/data/projects/craftPatternAi';
+import { mtgRulesAssistant } from '@/data/projects/mtgRulesAssistant';
 
 function renderProjectPage(slug: string) {
     return renderWithRouter(
@@ -430,5 +431,102 @@ describe('ProjectDetailsPage', () => {
         });
 
         expect(within(aiTechnologies).getByText('Heuristic AI')).toBeInTheDocument();
+    });
+
+    it('renders the MTG bachelor thesis overview', () => {
+        renderProjectPage('mtg-rules-assistant');
+
+        const overview = screen.getByRole('region', {
+            name: 'Overview',
+        });
+
+        expect(within(overview).getByText(mtgRulesAssistant.overview)).toBeInTheDocument();
+    });
+
+    it('renders the MTG Rules Assistant architecture image', () => {
+        renderProjectPage('mtg-rules-assistant');
+
+        const architecture = screen.getByRole('region', {
+            name: 'System Architecture',
+        });
+
+        const diagram = within(architecture).getByRole('img', {
+            name: /Conceptual MTG Rules Assistant architecture/i,
+        });
+
+        expect(diagram).toHaveAttribute('src', mtgRulesAssistant.architecture.image?.src);
+    });
+
+    it('renders the MTG research implementation sections', () => {
+        renderProjectPage('mtg-rules-assistant');
+
+        const implementation = screen.getByRole('region', {
+            name: 'Implementation Details',
+        });
+
+        for (const section of mtgRulesAssistant.implementation) {
+            expect(
+                within(implementation).getByText(section.title, {
+                    exact: true,
+                }),
+            ).toBeInTheDocument();
+        }
+    });
+
+    it('renders the MTG hybrid retrieval technologies', () => {
+        renderProjectPage('mtg-rules-assistant');
+
+        const techStack = screen.getByRole('region', {
+            name: 'Tech Stack',
+        });
+
+        const aiTechnologies = within(techStack).getByRole('list', {
+            name: 'AI technologies',
+        });
+
+        for (const name of ['RAG', 'BM25', 'Reciprocal Rank Fusion', 'Sentence Transformers']) {
+            expect(
+                within(aiTechnologies).getByText(name, {
+                    exact: true,
+                }),
+            ).toBeInTheDocument();
+        }
+    });
+
+    it('renders the MTG engineering focus items', () => {
+        renderProjectPage('mtg-rules-assistant');
+
+        const focus = screen.getByRole('region', {
+            name: 'Engineering Focus',
+        });
+
+        expect(within(focus).getAllByRole('listitem')).toHaveLength(
+            mtgRulesAssistant.engineeringFocus.length,
+        );
+
+        for (const item of mtgRulesAssistant.engineeringFocus) {
+            expect(
+                within(focus).getByRole('heading', {
+                    level: 3,
+                    name: item.title,
+                }),
+            ).toBeInTheDocument();
+        }
+    });
+
+    it('renders the MTG github link without a live website link', () => {
+        renderProjectPage('mtg-rules-assistant');
+
+        expect(
+            screen.getByRole('link', {
+                name: 'GitHub',
+            }),
+        ).toHaveAttribute('href', mtgRulesAssistant.githubUrl);
+
+        expect(
+            screen.queryByRole('link', {
+                name: 'Live Website',
+            }),
+        ).not.toBeInTheDocument();
     });
 });

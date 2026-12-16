@@ -9,6 +9,7 @@ import { getProjectLinks } from '@/lib/projectLinks';
 import type { Project } from '@/types/project';
 import { historyAssistant } from '@/data/projects/historyAssistant';
 import { craftPatternAi } from '@/data/projects/craftPatternAi';
+import { mtgRulesAssistant } from '@/data/projects/mtgRulesAssistant';
 
 describe('Portfolio projects', () => {
     it('defines unique project identifiers and valid slugs', () => {
@@ -517,5 +518,116 @@ describe('getProjectLinks', () => {
         const normalizedUrls = urls.map((url) => new URL(url).href.replace(/\/$/, ''));
 
         expect(new Set(normalizedUrls).size).toBe(normalizedUrls.length);
+    });
+
+    it('identifies MTG Rules Assistant as a completed research project', () => {
+        expect(mtgRulesAssistant.status).toBe('completed');
+
+        expect(mtgRulesAssistant.overview).toContain("bachelor's thesis");
+
+        expect(mtgRulesAssistant.overview).toContain('Howest');
+
+        expect(mtgRulesAssistant.overview).toContain('research prototype');
+    });
+
+    it('defines the MTG Rules Assistant repository URL', () => {
+        expect(mtgRulesAssistant.githubUrl).toBe(
+            'https://github.com/duckduckz/mtg-reasoning-assistant',
+        );
+
+        expect(mtgRulesAssistant.liveUrl).toBeUndefined();
+    });
+
+    it('returns only the github link for MTG Rules Assistant', () => {
+        expect(getProjectLinks(mtgRulesAssistant)).toEqual([
+            {
+                kind: 'github',
+
+                label: 'GitHub',
+
+                href: 'https://github.com/duckduckz/mtg-reasoning-assistant',
+            },
+        ]);
+    });
+
+    it('defines the MTG Rules Assistant architecture illustration', () => {
+        expect(mtgRulesAssistant.architecture.image?.src).toBe(
+            assets.projectDiagrams.mtgRulesAssistant,
+        );
+
+        expect(mtgRulesAssistant.architecture.image?.alt.trim().length).toBeGreaterThan(0);
+
+        expect(mtgRulesAssistant.architecture.status).toBe('design');
+    });
+
+    it('defines the main MTG retrieval and generation components', () => {
+        const expectedComponents = [
+            'ingestion',
+            'qa-hints',
+            'sparse-retrieval',
+            'vector-store',
+            'retrieval',
+            'authority-selection',
+            'generation',
+            'model-providers',
+            'repair',
+            'evidence-gate',
+            'evaluation',
+        ];
+
+        for (const id of expectedComponents) {
+            expect(mtgRulesAssistant.architecture.components).toContainEqual(
+                expect.objectContaining({
+                    id,
+                }),
+            );
+        }
+    });
+
+    it('includes the main MTG research technologies', () => {
+        const expectedTechnologies = [
+            'Python',
+            'FastAPI',
+            'Qdrant',
+            'RAG',
+            'BM25',
+            'Reciprocal Rank Fusion',
+            'Sentence Transformers',
+            'all-MiniLM-L6-v2',
+        ];
+
+        const technologyNames = mtgRulesAssistant.technologies.map((technology) => technology.name);
+
+        for (const name of expectedTechnologies) {
+            expect(technologyNames).toContain(name);
+        }
+    });
+
+    it('documents retrieval and generation evaluation separately', () => {
+        const evaluation = mtgRulesAssistant.implementation.find(
+            (section) => section.id === 'evaluation',
+        );
+
+        expect(evaluation).toBeDefined();
+
+        const details = evaluation?.details.join(' ');
+
+        expect(details).toContain('50-question');
+
+        expect(details).toContain('92–96%');
+
+        expect(details).toContain('Answer completeness');
+
+        expect(details).toContain('Timing completeness');
+    });
+
+    it('documents the limitations of the MTG research prototype', () => {
+        const limitations = mtgRulesAssistant.implementation.find(
+            (section) => section.id === 'research-limitations',
+        );
+
+        expect(limitations).toBeDefined();
+
+        expect(limitations?.details.join(' ')).toContain('do not guarantee semantic correctness');
     });
 });

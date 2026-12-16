@@ -1,0 +1,224 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 640 520"
+    width="640"
+    height="520"
+    role="img"
+    aria-labelledby="title description"
+>
+    <title id="title">
+        MTG Rules Assistant conceptual system architecture
+    </title>
+
+    <desc id="description">
+        A three-pass retrieval-augmented generation pipeline.
+        Community QA provides retrieval hints. Hybrid search
+        retrieves official rules, card text and rulings.
+        Authority-aware evidence selection supports language-model
+        generation, followed by repair and deterministic
+        evidence validation.
+    </desc>
+
+    <defs>
+        <marker
+            id="arrow"
+            markerWidth="8"
+            markerHeight="8"
+            refX="7"
+            refY="4"
+            orient="auto-start-reverse"
+        >
+            <path
+                d="M1 1 L7 4 L1 7"
+                fill="none"
+                stroke="#525252"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+        </marker>
+    </defs>
+
+    <rect
+        width="640"
+        height="520"
+        fill="#ffffff"
+    />
+
+    <!-- define processing components -->
+    <g
+        fill="#ffffff"
+        stroke="#525252"
+        stroke-width="1.2"
+    >
+        <rect x="180" y="12" width="280" height="48" rx="5"/>
+
+        <rect x="180" y="86" width="280" height="48" rx="5"/>
+
+        <rect
+            x="12"
+            y="86"
+            width="140"
+            height="48"
+            rx="5"
+            stroke-dasharray="4 3"
+        />
+
+        <rect x="180" y="160" width="280" height="56" rx="5"/>
+
+        <rect x="12" y="160" width="140" height="56" rx="5"/>
+
+        <rect x="488" y="160" width="140" height="56" rx="5"/>
+
+        <rect x="180" y="242" width="280" height="48" rx="5"/>
+
+        <rect x="488" y="242" width="140" height="48" rx="5"/>
+
+        <rect x="180" y="316" width="280" height="48" rx="5"/>
+
+        <rect x="180" y="390" width="280" height="48" rx="5"/>
+
+        <rect x="180" y="464" width="280" height="44" rx="5"/>
+    </g>
+
+    <!-- connect retrieval and generation stages -->
+    <g
+        fill="none"
+        stroke="#525252"
+        stroke-width="1.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        marker-end="url(#arrow)"
+    >
+        <path d="M320 60 V86"/>
+
+        <path d="M152 110 H180"/>
+
+        <path d="M320 134 V160"/>
+
+        <path d="M152 188 H180"/>
+
+        <path d="M488 188 H460"/>
+
+        <path d="M320 216 V242"/>
+
+        <path
+            d="M460 266 H488"
+            marker-start="url(#arrow)"
+        />
+
+        <path d="M320 290 V316"/>
+
+        <path d="M320 364 V390"/>
+
+        <path d="M320 438 V464"/>
+    </g>
+
+    <!-- render component labels -->
+    <g
+        fill="#0a0a0a"
+        font-family="Inter, Arial, sans-serif"
+        font-size="13"
+        text-anchor="middle"
+    >
+        <text x="320" y="31" font-weight="600">
+            Chat Interface / CLI
+        </text>
+
+        <text x="320" y="47" font-size="11">
+            FastAPI · Chat Orchestration
+        </text>
+
+        <text x="320" y="105" font-weight="600">
+            Pass A — QA Hint Extraction
+        </text>
+
+        <text x="320" y="121" font-size="11">
+            Rule references · Card names
+        </text>
+
+        <text x="82" y="105" font-weight="600">
+            Community QA
+        </text>
+
+        <text x="82" y="121" font-size="11">
+            Hints only
+        </text>
+
+        <text x="320" y="180" font-weight="600">
+            Pass B — Official Retrieval
+        </text>
+
+        <text x="320" y="195" font-size="11">
+            BM25 · Qdrant · RRF
+        </text>
+
+        <text x="320" y="208" font-size="10">
+            Authority-aware selection
+        </text>
+
+        <text x="82" y="178" font-weight="600">
+            Official Corpus
+        </text>
+
+        <text x="82" y="193" font-size="11">
+            CR · Oracle
+        </text>
+
+        <text x="82" y="206" font-size="11">
+            Official rulings
+        </text>
+
+        <text x="558" y="180" font-weight="600">
+            Retrieval Priors
+        </text>
+
+        <text x="558" y="195" font-size="11">
+            Concept mappings
+        </text>
+
+        <text x="558" y="208" font-size="11">
+            Rule hierarchy
+        </text>
+
+        <text x="320" y="261" font-weight="600">
+            Pass C — Grounded Generation
+        </text>
+
+        <text x="320" y="277" font-size="11">
+            Prompt · Evidence IDs · Schema
+        </text>
+
+        <text x="558" y="260" font-weight="600">
+            LLM Providers
+        </text>
+
+        <text x="558" y="276" font-size="11">
+            OpenAI / Remote
+        </text>
+
+        <text x="320" y="335" font-weight="600">
+            Post-Generation Repair
+        </text>
+
+        <text x="320" y="351" font-size="11">
+            Citation · Incomplete · Cautious
+        </text>
+
+        <text x="320" y="409" font-weight="600">
+            Deterministic Evidence Gate
+        </text>
+
+        <text x="320" y="425" font-size="11">
+            Citation validation · Normalization
+        </text>
+
+        <text x="320" y="482" font-weight="600">
+            Structured Final Answer
+        </text>
+
+        <text x="320" y="497" font-size="11">
+            Citations · Confidence · Evidence sufficiency
+        </text>
+    </g>
+</svg>

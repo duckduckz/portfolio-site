@@ -14,6 +14,8 @@ import { SystemArchitecture } from './SystemArchitecture';
 
 import { historyAssistant } from '@/data/projects/historyAssistant';
 
+import { mtgRulesAssistant } from '@/data/projects/mtgRulesAssistant';
+
 describe('SystemArchitecture', () => {
     it('renders the CloudBoard Arena architecture diagram', () => {
         render(<SystemArchitecture project={cloudboardArena} />);
@@ -133,5 +135,43 @@ describe('SystemArchitecture', () => {
         expect(screen.getByText('Architecture notes').closest('details')).not.toHaveAttribute(
             'open',
         );
+    });
+
+    it('renders the MTG Rules Assistant conceptual architecture', () => {
+        render(<SystemArchitecture project={mtgRulesAssistant} />);
+
+        const diagram = screen.getByRole('img', {
+            name: /Conceptual MTG Rules Assistant architecture/i,
+        });
+
+        expect(diagram).toBeInTheDocument();
+
+        expect(diagram).toHaveAttribute('src', mtgRulesAssistant.architecture.image?.src);
+
+        expect(screen.getByText('Conceptual architecture')).toBeInTheDocument();
+
+        expect(screen.getByText('Architecture notes').closest('details')).not.toHaveAttribute(
+            'open',
+        );
+    });
+
+    it('expands the MTG architecture notes when selected', async () => {
+        const user = userEvent.setup();
+
+        render(<SystemArchitecture project={mtgRulesAssistant} />);
+
+        const notes = screen.getByText('Architecture notes');
+
+        await user.click(notes);
+
+        expect(notes.closest('details')).toHaveAttribute('open');
+
+        expect(screen.getByText(mtgRulesAssistant.architecture.description)).toBeVisible();
+
+        expect(
+            screen.getByText('Deterministic Evidence Gate', {
+                exact: true,
+            }),
+        ).toBeVisible();
     });
 });
