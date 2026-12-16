@@ -24,6 +24,12 @@ describe('groupTechnologies', () => {
             'React',
             'TypeScript',
             'Vite',
+            'TanStack Query',
+            'Zustand',
+            'React Router',
+            'React Hook Form',
+            'Zod',
+            'Axios',
         ]);
     });
 
@@ -46,8 +52,12 @@ describe('groupTechnologies', () => {
 
         expect(backend?.technologies.map((technology) => technology.name)).toEqual([
             'C#',
+            '.NET 10',
             'ASP.NET Core',
+            'ASP.NET Core Identity',
             'Entity Framework Core',
+            'REST API',
+            'JWT',
             'SignalR',
         ]);
     });
@@ -80,6 +90,7 @@ describe('groupTechnologies', () => {
             'styling',
             'backend',
             'database',
+            'ai',
             'infrastructure',
             'testing',
         ]);
