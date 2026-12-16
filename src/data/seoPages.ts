@@ -22,7 +22,7 @@ export const projectSeo = [
         title: 'CloudBoard Arena | Yaya Zhang',
 
         description:
-            'A full-stack Gomoku platform featuring real-time multiplayer gameplay, ASP.NET Core, React, PostgreSQL and SignalR.',
+            'A real-time Gomoku platform featuring server-authoritative gameplay, heuristic AI, Elo rankings, ASP.NET Core, SignalR and PostgreSQL.',
     },
     {
         path: '/projects/history-assistant',
