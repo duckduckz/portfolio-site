@@ -8,6 +8,7 @@ import { getProjectLinks } from '@/lib/projectLinks';
 
 import type { Project } from '@/types/project';
 import { historyAssistant } from '@/data/projects/historyAssistant';
+import { craftPatternAi } from '@/data/projects/craftPatternAi';
 
 describe('Portfolio projects', () => {
     it('defines unique project identifiers and valid slugs', () => {
@@ -168,6 +169,116 @@ describe('Portfolio projects', () => {
 
     it('uses CloudBoard Arena as the initial project', () => {
         expect(projects[0]?.slug).toBe('cloudboard-arena');
+    });
+
+    it('defines CraftPattern AI as an in-development project', () => {
+        expect(craftPatternAi.status).toBe('in-development');
+
+        expect(craftPatternAi.overview).toContain('Currently in V1 development');
+    });
+
+    it('defines the CraftPattern AI repository URL', () => {
+        expect(craftPatternAi.githubUrl).toBe('https://github.com/duckduckz/craftpattern-ai');
+
+        expect(craftPatternAi.liveUrl).toBeUndefined();
+    });
+
+    it('returns only the github link for CraftPattern AI', () => {
+        expect(getProjectLinks(craftPatternAi)).toEqual([
+            {
+                kind: 'github',
+
+                label: 'GitHub',
+
+                href: 'https://github.com/duckduckz/craftpattern-ai',
+            },
+        ]);
+    });
+
+    it('defines the CraftPattern AI architecture illustration', () => {
+        expect(craftPatternAi.architecture.image?.src).toBe(assets.projectDiagrams.craftPatternAi);
+
+        expect(craftPatternAi.architecture.image?.alt.trim().length).toBeGreaterThan(0);
+
+        expect(craftPatternAi.architecture.status).toBe('design');
+    });
+
+    it('distinguishes current and planned CraftPattern AI technologies', () => {
+        const expectedCurrentTechnologies = [
+            'React',
+            'C#',
+            'ASP.NET Core',
+            'PostgreSQL',
+            'xUnit',
+            'Vitest',
+        ];
+
+        for (const name of expectedCurrentTechnologies) {
+            expect(craftPatternAi.technologies).toContainEqual(
+                expect.objectContaining({
+                    name,
+                    status: 'reported',
+                }),
+            );
+        }
+
+        const expectedPlannedTechnologies = [
+            'Python',
+            'FastAPI',
+            'Google OR-Tools',
+            'pgvector',
+            'OpenCV',
+            'RAG',
+        ];
+
+        for (const name of expectedPlannedTechnologies) {
+            expect(craftPatternAi.technologies).toContainEqual(
+                expect.objectContaining({
+                    name,
+                    status: 'planned',
+                }),
+            );
+        }
+    });
+
+    it('defines the planned CraftPattern AI domain engines', () => {
+        const expectedComponents = [
+            'craft-design-ir',
+            'craft-pattern-ir',
+            'constraint-solver',
+            'crochet-engine',
+            'knitting-engine',
+            'compiler-validator',
+        ];
+
+        for (const id of expectedComponents) {
+            expect(craftPatternAi.architecture.components).toContainEqual(
+                expect.objectContaining({
+                    id,
+                }),
+            );
+        }
+    });
+
+    it('defines the planned CraftPattern AI engineering modules', () => {
+        const expectedSections = [
+            'pattern-compiler',
+            'crafting-engines',
+            'pattern-validation',
+            'computational-design',
+            'cross-craft-conversion',
+            'ai-assistance',
+            'offline-synchronization',
+        ];
+
+        for (const id of expectedSections) {
+            expect(craftPatternAi.implementation).toContainEqual(
+                expect.objectContaining({
+                    id,
+                    status: 'planned',
+                }),
+            );
+        }
     });
 });
 

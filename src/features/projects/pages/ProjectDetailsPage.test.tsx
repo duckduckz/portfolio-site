@@ -16,6 +16,7 @@ import { renderWithRouter } from '@/test/renderWithRouter';
 
 import { ProjectDetailsPage } from './ProjectDetailsPage';
 import { historyAssistant } from '@/data/projects/historyAssistant';
+import { craftPatternAi } from '@/data/projects/craftPatternAi';
 
 function renderProjectPage(slug: string) {
     return renderWithRouter(
@@ -281,5 +282,100 @@ describe('ProjectDetailsPage', () => {
                 name: 'Page not found.',
             }),
         ).toBeInTheDocument();
+    });
+
+    it('renders the CraftPattern AI overview', () => {
+        renderProjectPage('craftpattern-ai');
+
+        const overview = screen.getByRole('region', {
+            name: 'Overview',
+        });
+
+        expect(within(overview).getByText(craftPatternAi.overview)).toBeInTheDocument();
+    });
+
+    it('renders the CraftPattern AI conceptual architecture', () => {
+        renderProjectPage('craftpattern-ai');
+
+        const architecture = screen.getByRole('region', {
+            name: 'System Architecture',
+        });
+
+        const diagram = within(architecture).getByRole('img', {
+            name: /Conceptual CraftPattern AI V3 architecture/i,
+        });
+
+        expect(diagram).toHaveAttribute('src', craftPatternAi.architecture.image?.src);
+
+        expect(within(architecture).getByText('Conceptual architecture')).toBeInTheDocument();
+    });
+
+    it('renders the CraftPattern AI technology stack', () => {
+        renderProjectPage('craftpattern-ai');
+
+        const techStack = screen.getByRole('region', {
+            name: 'Tech Stack',
+        });
+
+        for (const technology of craftPatternAi.technologies) {
+            expect(
+                within(techStack).getByText(technology.name, {
+                    exact: true,
+                }),
+            ).toBeInTheDocument();
+        }
+    });
+
+    it('renders the CraftPattern AI engineering focus', () => {
+        renderProjectPage('craftpattern-ai');
+
+        const focus = screen.getByRole('region', {
+            name: 'Engineering Focus',
+        });
+
+        expect(within(focus).getAllByRole('listitem')).toHaveLength(
+            craftPatternAi.engineeringFocus.length,
+        );
+
+        for (const item of craftPatternAi.engineeringFocus) {
+            expect(
+                within(focus).getByRole('heading', {
+                    level: 3,
+                    name: item.title,
+                }),
+            ).toBeInTheDocument();
+        }
+    });
+
+    it('renders the CraftPattern AI implementation sections', () => {
+        renderProjectPage('craftpattern-ai');
+
+        const implementation = screen.getByRole('region', {
+            name: 'Implementation Details',
+        });
+
+        for (const section of craftPatternAi.implementation) {
+            expect(
+                within(implementation).getByText(section.title, {
+                    exact: true,
+                }),
+            ).toBeInTheDocument();
+        }
+    });
+
+    it('renders the CraftPattern AI github link without a live website link', () => {
+        renderProjectPage('craftpattern-ai');
+
+        expect(
+            screen.getByRole('link', {
+                name: 'GitHub',
+            }),
+        ).toHaveAttribute('href', 'https://github.com/duckduckz/craftpattern-ai');
+
+        expect(
+            screen.queryByRole('link', {
+                name: 'Live Website',
+            }),
+        ).not.toBeInTheDocument();
     });
 });
