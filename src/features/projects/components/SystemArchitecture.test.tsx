@@ -18,11 +18,19 @@ describe('SystemArchitecture', () => {
     it('renders the CloudBoard Arena architecture diagram', () => {
         render(<SystemArchitecture project={cloudboardArena} />);
 
-        expect(
-            screen.getByRole('img', {
-                name: /Conceptual CloudBoard Arena architecture/i,
-            }),
-        ).toBeInTheDocument();
+        const diagram = screen.getByRole('img', {
+            name: /Conceptual CloudBoard Arena architecture/i,
+        });
+
+        expect(diagram).toBeInTheDocument();
+
+        expect(diagram).toHaveAttribute('src', cloudboardArena.architecture.image?.src);
+
+        expect(screen.getByText('Conceptual architecture')).toBeInTheDocument();
+
+        expect(screen.getByText('Architecture notes').closest('details')).not.toHaveAttribute(
+            'open',
+        );
     });
 
     it('identifies conceptual architecture', () => {

@@ -378,4 +378,57 @@ describe('ProjectDetailsPage', () => {
             }),
         ).not.toBeInTheDocument();
     });
+
+    it('renders the CloudBoard Arena architecture image', () => {
+        renderProjectPage('cloudboard-arena');
+
+        const architecture = screen.getByRole('region', {
+            name: 'System Architecture',
+        });
+
+        const diagram = within(architecture).getByRole('img', {
+            name: /Conceptual CloudBoard Arena architecture/i,
+        });
+
+        expect(diagram).toHaveAttribute('src', cloudboardArena.architecture.image?.src);
+    });
+
+    it('renders the expanded CloudBoard Arena implementation sections', () => {
+        renderProjectPage('cloudboard-arena');
+
+        const implementation = screen.getByRole('region', {
+            name: 'Implementation Details',
+        });
+
+        const expectedSections = [
+            'Concurrent Matchmaking',
+            'Heuristic AI Opponents',
+            'Elo Rating and Competitive Ranking',
+            'Guest Access and Casual Gameplay',
+            'Database Integrity and Concurrency',
+            'Moderation and Application Security',
+        ];
+
+        for (const title of expectedSections) {
+            expect(
+                within(implementation).getByText(title, {
+                    exact: true,
+                }),
+            ).toBeInTheDocument();
+        }
+    });
+
+    it('renders the CloudBoard Arena heuristic AI technology', () => {
+        renderProjectPage('cloudboard-arena');
+
+        const techStack = screen.getByRole('region', {
+            name: 'Tech Stack',
+        });
+
+        const aiTechnologies = within(techStack).getByRole('list', {
+            name: 'AI technologies',
+        });
+
+        expect(within(aiTechnologies).getByText('Heuristic AI')).toBeInTheDocument();
+    });
 });

@@ -280,6 +280,110 @@ describe('Portfolio projects', () => {
             );
         }
     });
+
+    it('defines the CloudBoard Arena repository and live website', () => {
+        expect(cloudboardArena.githubUrl).toBe('https://github.com/duckduckz/wuziqi');
+
+        expect(cloudboardArena.liveUrl).toBe('https://cloudboard.yayazhang.be/lobby');
+    });
+
+    it('defines the CloudBoard Arena featured technologies', () => {
+        expect(cloudboardArena.featuredTechnologies).toEqual([
+            'C#',
+            'ASP.NET Core',
+            'React',
+            'SignalR',
+        ]);
+    });
+
+    it('defines the CloudBoard Arena architecture illustration', () => {
+        expect(cloudboardArena.architecture.image?.src).toBe(
+            assets.projectDiagrams.cloudboardArena,
+        );
+
+        expect(cloudboardArena.architecture.image?.alt).toContain(
+            'Conceptual CloudBoard Arena architecture',
+        );
+
+        expect(cloudboardArena.architecture.status).toBe('design');
+    });
+
+    it('defines the main CloudBoard Arena architecture components', () => {
+        const expectedComponents = [
+            'frontend',
+            'gateway',
+            'api',
+            'realtime',
+            'application',
+            'domain',
+            'ai-engine',
+            'rating-engine',
+            'infrastructure',
+            'database',
+        ];
+
+        for (const id of expectedComponents) {
+            expect(cloudboardArena.architecture.components).toContainEqual(
+                expect.objectContaining({
+                    id,
+                }),
+            );
+        }
+    });
+
+    it('defines the main CloudBoard Arena engineering modules', () => {
+        const expectedSections = [
+            'authentication',
+            'game-engine',
+            'multiplayer',
+            'room-management',
+            'matchmaking',
+            'ai-opponents',
+            'competitive-ranking',
+            'guest-access',
+            'social',
+            'moderation',
+            'data-integrity',
+            'frontend-engineering',
+            'testing',
+            'production-release',
+        ];
+
+        for (const id of expectedSections) {
+            expect(cloudboardArena.implementation).toContainEqual(
+                expect.objectContaining({
+                    id,
+                    status: 'reported',
+                }),
+            );
+        }
+    });
+
+    it('identifies heuristic AI in the CloudBoard Arena technology stack', () => {
+        expect(cloudboardArena.technologies).toContainEqual({
+            name: 'Heuristic AI',
+            category: 'ai',
+            status: 'reported',
+        });
+    });
+
+    it('documents CloudBoard Arena guest and competitive gameplay separately', () => {
+        const guestAccess = cloudboardArena.implementation.find(
+            (section) => section.id === 'guest-access',
+        );
+
+        const competitiveRanking = cloudboardArena.implementation.find(
+            (section) => section.id === 'competitive-ranking',
+        );
+
+        expect(guestAccess).toBeDefined();
+
+        expect(competitiveRanking).toBeDefined();
+
+        expect(guestAccess?.details.join(' ')).toContain('casual games');
+
+        expect(competitiveRanking?.details.join(' ')).toContain('Elo rating');
+    });
 });
 
 describe('getProjectLinks', () => {

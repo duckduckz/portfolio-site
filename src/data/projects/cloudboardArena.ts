@@ -1,10 +1,6 @@
 import { assets } from '@/lib/assets';
 
-import type {
-    Project,
-    ProjectTechnology,
-    ProjectTechnologyCategory,
-} from '@/types/project';
+import type { Project, ProjectTechnology, ProjectTechnologyCategory } from '@/types/project';
 
 // create technology entries with a shared category
 function createTechnologies(
@@ -25,8 +21,7 @@ export const cloudboardArena: Project = {
 
     name: 'CloudBoard Arena',
 
-    tagline:
-        'A real-time multiplayer Gomoku platform with heuristic AI and competitive rankings.',
+    tagline: 'A real-time multiplayer Gomoku platform with heuristic AI and competitive rankings.',
 
     githubUrl: 'https://github.com/duckduckz/wuziqi',
 
@@ -34,17 +29,11 @@ export const cloudboardArena: Project = {
 
     illustration: assets.projects.cloudboardArena,
 
-    illustrationAlt:
-        'Black-and-white illustration representing an online Gomoku game',
+    illustrationAlt: 'Black-and-white illustration representing an online Gomoku game',
 
     status: 'completed',
 
-    featuredTechnologies: [
-        'C#',
-        'ASP.NET Core',
-        'React',
-        'SignalR',
-    ],
+    featuredTechnologies: ['C#', 'ASP.NET Core', 'React', 'SignalR'],
 
     technologies: [
         ...createTechnologies(
@@ -76,46 +65,18 @@ export const cloudboardArena: Project = {
             'backend',
         ),
 
-        ...createTechnologies(
-            [
-                'SignalR',
-            ],
-            'realtime',
-        ),
+        ...createTechnologies(['SignalR'], 'realtime'),
+
+        ...createTechnologies(['PostgreSQL'], 'database'),
+
+        ...createTechnologies(['Heuristic AI'], 'ai'),
 
         ...createTechnologies(
-            [
-                'PostgreSQL',
-            ],
-            'database',
-        ),
-
-        ...createTechnologies(
-            [
-                'Heuristic AI',
-            ],
-            'ai',
-        ),
-
-        ...createTechnologies(
-            [
-                'Docker',
-                'Docker Compose',
-                'Caddy',
-                'GitHub Actions',
-                'Linux',
-            ],
+            ['Docker', 'Docker Compose', 'Caddy', 'GitHub Actions', 'Linux'],
             'infrastructure',
         ),
 
-        ...createTechnologies(
-            [
-                'xUnit',
-                'Vitest',
-                'React Testing Library',
-            ],
-            'testing',
-        ),
+        ...createTechnologies(['xUnit', 'Vitest', 'React Testing Library'], 'testing'),
     ],
 
     overview:
@@ -130,8 +91,7 @@ export const cloudboardArena: Project = {
         image: {
             src: assets.projectDiagrams.cloudboardArena,
 
-            alt:
-                'Conceptual CloudBoard Arena architecture showing React, Caddy, REST APIs, SignalR, application services, domain engines, infrastructure and PostgreSQL',
+            alt: 'Conceptual CloudBoard Arena architecture showing React, Caddy, REST APIs, SignalR, application services, domain engines, infrastructure and PostgreSQL',
         },
 
         components: [
@@ -531,8 +491,7 @@ export const cloudboardArena: Project = {
 
             title: 'Competitive ranking algorithms',
 
-            description:
-                'Elo rating calculation, game settlement and persistent rating history.',
+            description: 'Elo rating calculation, game settlement and persistent rating history.',
 
             icon: 'rankings',
 
@@ -567,8 +526,7 @@ export const cloudboardArena: Project = {
 
             title: 'Automated software verification',
 
-            description:
-                'Domain, application, API integration and frontend component testing.',
+            description: 'Domain, application, API integration and frontend component testing.',
 
             icon: 'code',
 
