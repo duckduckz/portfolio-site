@@ -1,0 +1,311 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 640 440"
+    width="640"
+    height="440"
+    role="img"
+    aria-labelledby="title description"
+>
+    <title id="title">
+        CloudBoard Arena conceptual system architecture
+    </title>
+
+    <desc id="description">
+        A React browser client communicates through a Caddy
+        gateway. The gateway serves requests through the
+        frontend service or routes them to REST APIs and
+        SignalR hubs. Application services coordinate domain
+        logic and infrastructure services. PostgreSQL stores
+        persistent application data on a private network.
+    </desc>
+
+    <defs>
+        <marker
+            id="arrow"
+            markerWidth="8"
+            markerHeight="8"
+            refX="7"
+            refY="4"
+            orient="auto-start-reverse"
+        >
+            <path
+                d="M1 1 L7 4 L1 7"
+                fill="none"
+                stroke="#525252"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+        </marker>
+    </defs>
+
+    <rect
+        width="640"
+        height="440"
+        fill="#ffffff"
+    />
+
+    <!-- define architecture components -->
+    <g
+        fill="#ffffff"
+        stroke="#525252"
+        stroke-width="1.2"
+    >
+        <rect
+            x="200"
+            y="12"
+            width="240"
+            height="48"
+            rx="5"
+        />
+
+        <rect
+            x="200"
+            y="85"
+            width="240"
+            height="44"
+            rx="5"
+        />
+
+        <rect
+            x="18"
+            y="160"
+            width="160"
+            height="64"
+            rx="5"
+        />
+
+        <!-- define the backend container boundary -->
+        <rect
+            x="211"
+            y="150"
+            width="410"
+            height="218"
+            rx="7"
+            stroke-dasharray="4 3"
+        />
+
+        <rect
+            x="226"
+            y="181"
+            width="180"
+            height="40"
+            rx="4"
+        />
+
+        <rect
+            x="426"
+            y="181"
+            width="180"
+            height="40"
+            rx="4"
+        />
+
+        <rect
+            x="226"
+            y="245"
+            width="380"
+            height="37"
+            rx="4"
+        />
+
+        <rect
+            x="226"
+            y="305"
+            width="180"
+            height="45"
+            rx="4"
+        />
+
+        <rect
+            x="426"
+            y="305"
+            width="180"
+            height="45"
+            rx="4"
+        />
+
+        <rect
+            x="426"
+            y="392"
+            width="180"
+            height="36"
+            rx="5"
+        />
+    </g>
+
+    <!-- connect application services -->
+    <g
+        fill="none"
+        stroke="#525252"
+        stroke-width="1.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        marker-end="url(#arrow)"
+    >
+        <path
+            d="M320 60 V85"
+            marker-start="url(#arrow)"
+        />
+
+        <path d="M200 107 H98 V160"/>
+
+        <path d="M320 129 V181"/>
+
+        <path d="M390 129 V139 H516 V181"/>
+
+        <path d="M316 221 V245"/>
+
+        <path d="M516 221 V245"/>
+
+        <path d="M316 282 V305"/>
+
+        <path d="M516 282 V305"/>
+
+        <path d="M516 350 V392"/>
+    </g>
+
+    <!-- render architecture labels -->
+    <g
+        fill="#0a0a0a"
+        font-family="Inter, Arial, sans-serif"
+        font-size="12"
+        text-anchor="middle"
+    >
+        <text
+            x="320"
+            y="31"
+            font-weight="600"
+        >
+            Browser Client
+        </text>
+
+        <text
+            x="320"
+            y="47"
+            font-size="10"
+        >
+            React · TypeScript · SignalR Client
+        </text>
+
+        <text
+            x="320"
+            y="103"
+            font-weight="600"
+        >
+            Caddy Gateway
+        </text>
+
+        <text
+            x="320"
+            y="119"
+            font-size="10"
+        >
+            HTTPS / WSS
+        </text>
+
+        <text
+            x="98"
+            y="184"
+            font-weight="600"
+        >
+            Frontend Service
+        </text>
+
+        <text
+            x="98"
+            y="200"
+            font-size="10"
+        >
+            Caddy · Static Assets
+        </text>
+
+        <text
+            x="416"
+            y="166"
+            font-weight="600"
+        >
+            ASP.NET Core Backend
+        </text>
+
+        <text
+            x="316"
+            y="205"
+            font-weight="600"
+        >
+            REST API
+        </text>
+
+        <text
+            x="516"
+            y="205"
+            font-weight="600"
+        >
+            SignalR Hubs
+        </text>
+
+        <text
+            x="416"
+            y="268"
+            font-weight="600"
+        >
+            Application Services
+        </text>
+
+        <text
+            x="316"
+            y="322"
+            font-weight="600"
+        >
+            Domain Layer
+        </text>
+
+        <text
+            x="316"
+            y="337"
+            font-size="10"
+        >
+            Game Rules · AI · Elo
+        </text>
+
+        <text
+            x="516"
+            y="322"
+            font-weight="600"
+        >
+            Infrastructure
+        </text>
+
+        <text
+            x="516"
+            y="337"
+            font-size="10"
+        >
+            EF Core · Transactions · Locks
+        </text>
+
+        <text
+            x="516"
+            y="415"
+            font-weight="600"
+        >
+            PostgreSQL
+        </text>
+
+        <text
+            x="102"
+            y="144"
+            font-size="10"
+        >
+            Static files
+        </text>
+
+        <text
+            x="372"
+            y="418"
+            font-size="10"
+        >
+            Private network
+        </text>
+    </g>
+</svg>
